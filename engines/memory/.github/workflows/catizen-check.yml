@@ -1,0 +1,48 @@
+name: Catizen check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  locked-check-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out Catizen
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .node-version
+
+      - name: Install dependencies
+        run: |
+          npm install --global --ignore-scripts npm@12.2.3
+          npm ci --include=dev --ignore-scripts
+
+      - name: Build runner image and pinned p-queue subjects
+        env:
+          TARGET_DIR: ${{ runner.temp }}/p-queue
+        run: |
+          docker build -f packages/runner/Dockerfile -t catizen-runner:kickoff .
+          git clone --filter=blob:none https://github.com/sindresorhus/p-queue.git "$TARGET_DIR"
+          git -C "$TARGET_DIR" fetch --no-tags origin \
+            3bd13ea130b105d8521e0ba4115a68671967200d \
+            a64b31663680f975571b6d7003b4dec86012c536
+          node fixtures/cases/p-queue-241-queued-abort/qualify.ts "$TARGET_DIR"
+
+      - name: Verify locked CLI exit codes (1/0/2/3) and MCP stdio check
+        env:
+          TARGET_DIR: ${{ runner.temp }}/p-queue
+        run: |
+          node docs/demo/locked-checks.mjs "$TARGET_DIR"

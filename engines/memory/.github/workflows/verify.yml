@@ -1,0 +1,48 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  workspace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .node-version
+      - run: npm install --global --ignore-scripts npm@12.2.3
+      - run: npm ci --include=dev --ignore-scripts
+      - run: npm run verify
+      - name: Verify the API and leased worker against PostgreSQL
+        run: node --test apps/api/test/*.test.ts apps/worker/test/*.test.ts
+      - name: Verify runner isolation
+        run: |
+          docker build -f packages/runner/Dockerfile -t catizen-runner:ci .
+          node packages/runner/test/sandbox-smoke.ts "$(docker image inspect -f '{{.Id}}' catizen-runner:ci)"
+
+  deploy:
+    # Render's GitHub auto-deploy isn't firing for this repo, so deploy from CI once verification passes on main.
+    needs: workspace
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger Render deploys (API first, so migrations apply)
+        env:
+          API_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_API }}
+          MARKETPLACE_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_MARKETPLACE }}
+        run: |
+          test -n "$API_HOOK" && test -n "$MARKETPLACE_HOOK"
+          curl -fsS -X POST "$API_HOOK" > /dev/null
+          curl -fsS -X POST "$MARKETPLACE_HOOK" > /dev/null
+          echo "Render deploys triggered for ${GITHUB_SHA::7}"

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.0.0",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Adithyan Arun",
+    "email": "adithyanandan.aavani@gmail.com",
+    "description": "I maintain Catizen, an open-source developer tool built in India.",
+    "webpageUrl": {
+      "url": "https://github.com/aryanvishwakarma/catizen"
+    }
+  },
+  "projects": [
+    {
+      "guid": "catizen",
+      "name": "Catizen",
+      "description": "Catizen is an MIT-licensed toolkit for sharing reusable regression tests between JavaScript and TypeScript projects. Its prototype shows how repeatable checks for everyday failures such as stale results, cancellations and duplicate work can transfer between repositories.",
+      "webpageUrl": {
+        "url": "https://github.com/aryanvishwakarma/catizen"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/aryanvishwakarma/catizen"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "developer-tools",
+        "testing",
+        "ci",
+        "typescript"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "grant-contact",
+        "type": "other",
+        "address": "mailto:adithyanandan.aavani@gmail.com",
+        "description": "Contact the maintainer to arrange grant disbursement; no payment details are published."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "catizen-ci-pilot",
+        "status": "active",
+        "name": "Catizen open-source CI regression pilot",
+        "description": "Three months: ₹60,000 development and docs; ₹10,000 CI and test infrastructure; ₹5,000 pilot support and compatibility testing. Month 1: add non-security regression fixtures and document review. Month 2: publish a sample repo and model-free CI guide. Month 3: invite maintainers to test adoption and report what transferred, what failed, and where setup got stuck. Publish all outputs under MIT.",
+        "amount": 75000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "grant-contact"
+        ]
+      }
+    ]
+  }
+}

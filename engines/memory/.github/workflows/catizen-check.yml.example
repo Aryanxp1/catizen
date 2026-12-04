@@ -1,0 +1,93 @@
+# Example only: copy to .github/workflows/catizen-check.yml on the repository
+# and configure the job as a required status check where branch settings allow.
+#
+# Trust model:
+# - `pull_request` (not `pull_request_target`) so fork PRs get a read-only token and no secrets.
+# - The lock file and the Catizen CLI come from the trusted base commit.
+# - Only the PR head is checked out as the target repository under test.
+# - Exit codes follow docs/CHECKS.md: 0 pass, 1 confirmed violation, 2 denied or
+#   inconclusive, 3 invalid lock, repository revision, or runner setup.
+
+name: Catizen check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  catizen-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      CATIZEN_LOCK_PATH: .catizen/catizen.lock.json
+    steps:
+      - name: Check out trusted base commit (CLI and approved lock)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+
+      - name: Check out PR head (target under test)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: target
+          # Changed mode needs the base commit in the target's history.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js from the trusted base
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: trusted/.node-version
+
+      - name: Install trusted CLI dependencies
+        working-directory: trusted
+        run: npm ci --ignore-scripts
+
+      - name: Load the approved image for the PR revision
+        working-directory: trusted
+        # Supply this archive from your trusted image-build pipeline. Its image
+        # ID must match the lock and its source revision label must match HEAD_SHA.
+        run: docker image load --input .catizen/approved-runner.tar
+
+      - name: Run Catizen check
+        env:
+          TRUSTED_DIR: ${{ github.workspace }}/trusted
+          TARGET_DIR: ${{ github.workspace }}/target
+          RESULT_FILE: ${{ runner.temp }}/catizen-check.json
+        run: |
+          set +e
+          (
+            cd "$TRUSTED_DIR" && npm exec --offline -- catizen check \
+              --lock "$TRUSTED_DIR/$CATIZEN_LOCK_PATH" \
+              --repo "$TARGET_DIR" \
+              --revision "$HEAD_SHA" \
+              --changed \
+              --base "$BASE_SHA" \
+              --json
+          ) > "$RESULT_FILE"
+          status=$?
+          set -e
+          # The JSON output is redacted by the CLI; it is safe for the job log.
+          cat "$RESULT_FILE"
+          case "$status" in
+            0) echo "::notice::Catizen: required selected checks passed or had no affected paths" ;;
+            1) echo "::error::Catizen: a required check confirmed a behavioral violation" ;;
+            2) echo "::error::Catizen: a required check was denied or inconclusive" ;;
+            3) echo "::error::Catizen: the lock, repository revision, or runner setup is invalid" ;;
+            *) echo "::error::Catizen: unexpected exit code $status"; exit 2 ;;
+          esac
+          exit "$status"
+
+      - name: Run the target's existing suite
+        working-directory: target
+        # Replace with the target repository's own verification command.
+        run: |
+          npm ci --ignore-scripts
+          npm run verify

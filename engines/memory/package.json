@@ -1,0 +1,23 @@
+{
+  "name": "catizen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "^24.23.0 || ^26.0.0"
+  },
+  "packageManager": "npm@12.2.3",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import ./scripts/test-isolated-home.mjs --test \"packages/**/*.test.ts\" \"apps/marketplace/test/*.test.ts\"",
+    "pack:cli": "npm run build && node packages/cli/pack.mjs",
+    "verify": "npm run typecheck && npm run build && npm test && node -e \"console.log('Catizen verification passed')\""
+  },
+  "devDependencies": {
+    "@types/node": "24.13.2",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,118 @@
+name: Release CLI
+
+# Packs the unscoped `catizen` npm package, smoke-tests a clean install, and
+# publishes it with npm trusted publishing (OIDC, no NPM_TOKEN) and provenance.
+# Tag pushes (vX.Y.Z) publish and create a GitHub Release. Manual runs default to
+# dry_run, which packs and smoke-tests only.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        default: true
+        description: "Pack and smoke-test without publishing to npm"
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release-cli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.23.0"
+          registry-url: "https://registry.npmjs.org"
+          cache: "npm"
+
+      # Trusted publishing needs npm 11.5.1 or newer; pin the repository's npm version.
+      - name: Install pinned npm
+        run: npm install --global npm@12.2.3
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify workspace
+        run: npm run verify
+
+      - name: Pack CLI
+        run: npm run pack:cli
+
+      - name: Check tarball version matches tag
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          tarballs=(dist/catizen-*.tgz)
+          if [ "${#tarballs[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one dist/catizen-*.tgz, found ${#tarballs[@]}"
+            exit 1
+          fi
+          if [ "$REF_TYPE" = "tag" ]; then
+            if ! [[ "$REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "::error::Release tags must look like vX.Y.Z, got $REF_NAME"
+              exit 1
+            fi
+            version="${REF_NAME#v}"
+            expected="dist/catizen-${version}.tgz"
+            if [ "${tarballs[0]}" != "$expected" ]; then
+              echo "::error::Tag $REF_NAME expects $expected, but packing produced ${tarballs[0]}. Update packages/cli/package.json to $version."
+              exit 1
+            fi
+          fi
+          echo "Packed ${tarballs[0]}"
+
+      - name: Smoke-test clean install
+        env:
+          WORKSPACE: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          tarballs=("$WORKSPACE"/dist/catizen-*.tgz)
+          tgz="${tarballs[0]}"
+          rm -rf /tmp/catizen-smoke
+          mkdir -p /tmp/catizen-smoke
+          cd /tmp/catizen-smoke
+          npm init -y > /dev/null
+          npm install "$tgz"
+          ./node_modules/.bin/catizen --version
+          ./node_modules/.bin/catizen doctor --mcp --json
+
+      - name: Upload tarball artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: catizen-tarball
+          path: dist/catizen-*.tgz
+          if-no-files-found: error
+
+      - name: Publish to npm
+        if: github.event_name == 'push' || inputs.dry_run != true
+        # Authenticates through the npm trusted publisher for this workflow (id-token: write).
+        env:
+          WORKSPACE: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          tarballs=("$WORKSPACE"/dist/catizen-*.tgz)
+          npm publish "${tarballs[0]}" --provenance --access public
+
+      - name: Create GitHub Release
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REF_NAME: ${{ github.ref_name }}
+          WORKSPACE: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          tarballs=("$WORKSPACE"/dist/catizen-*.tgz)
+          gh release create "$REF_NAME" "${tarballs[0]}" --generate-notes

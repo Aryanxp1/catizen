@@ -1,0 +1,9 @@
+.git
+.unlazy
+.catizen
+**/node_modules
+**/dist
+**/.next
+**/.env
+**/.env.*
+docs

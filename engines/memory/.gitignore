@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.next/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.unlazy/
+.catizen/generated/
+.catizen/runs/
+.catizen/cache/
