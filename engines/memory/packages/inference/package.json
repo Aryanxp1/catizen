@@ -1,0 +1,35 @@
+{
+  "name": "@catizen/inference",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bounded SIE inference adapter for Catizen extraction, dense embedding and reranking",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "types": "./src/index.ts",
+  "files": [
+    "src",
+    "scripts",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "smoke": "node --experimental-strip-types scripts/live-smoke.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@superlinked/sie-sdk": "0.11.5"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  }
+}
