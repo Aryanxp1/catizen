@@ -1,0 +1,30 @@
+{
+  "name": "@catizen/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.ts"
+  },
+  "dependencies": {
+    "@catizen/engine": "0.1.0",
+    "@catizen/indexer": "0.1.0",
+    "@catizen/inference": "0.1.0",
+    "@catizen/protocol": "0.1.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "exports": {
+    ".": "./src/server.ts",
+    "./server": "./src/server.ts",
+    "./fix-sync": "./src/fix-sync.ts",
+    "./auth-store": "./src/auth-store.ts",
+    "./repo-immunity": "./src/repo-immunity.ts",
+    "./fix-store": "./src/fix-store.ts",
+    "./immunity-graph": "./src/immunity-graph.ts",
+    "./propagation": "./src/propagation.ts"
+  }
+}
