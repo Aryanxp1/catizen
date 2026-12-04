@@ -1,0 +1,18 @@
+{
+  "name": "@catizen/cli",
+  "version": "0.5.1",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "catizen": "./src/cli.ts"
+  },
+  "dependencies": {
+    "@catizen/engine": "0.1.0",
+    "@catizen/indexer": "0.1.0",
+    "@catizen/inference": "0.1.0",
+    "@catizen/ingest": "0.1.0",
+    "@catizen/mcp": "0.1.0",
+    "@catizen/protocol": "0.1.0",
+    "@catizen/runner": "0.1.0"
+  }
+}
