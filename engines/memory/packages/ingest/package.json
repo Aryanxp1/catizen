@@ -1,0 +1,11 @@
+{
+  "name": "@catizen/ingest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@catizen/inference": "0.1.0",
+    "@catizen/protocol": "0.1.0"
+  }
+}
