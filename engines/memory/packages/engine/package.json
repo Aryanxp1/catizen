@@ -1,0 +1,23 @@
+{
+  "name": "@catizen/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./match": "./src/match/index.ts",
+    "./immunity-memory": "./src/immunity-memory.ts",
+    "./lock-signing": "./src/lock-signing.ts",
+    "./preemptive": "./src/preemptive.ts",
+    "./check": "./src/check.ts",
+    "./match/corpus": "./src/match/corpus.ts"
+  },
+  "dependencies": {
+    "@catizen/indexer": "0.1.0",
+    "@catizen/inference": "0.1.0",
+    "@catizen/protocol": "0.1.0",
+    "@catizen/runner": "0.1.0",
+    "@sinclair/typebox": "0.34.52",
+    "typescript": "6.0.3"
+  }
+}
