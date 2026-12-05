@@ -1,0 +1,39 @@
+{
+  "applicability": {
+    "decision": "YES",
+    "evidence": [
+      "https://github.com/sindresorhus/p-queue/issues/241",
+      "Same reviewed adapter and pinned revisions as the 0.1.0 source qualification"
+    ]
+  },
+  "mutations": [
+    {
+      "kind": "reorder",
+      "max_variants": 4
+    },
+    {
+      "kind": "vary_input",
+      "max_variants": 1,
+      "step": "add",
+      "alternatives": [
+        [
+          false
+        ]
+      ]
+    },
+    {
+      "kind": "insert_rejection",
+      "max_variants": 1,
+      "before": "drain",
+      "steps": [
+        {
+          "id": "addAgain",
+          "op": "enqueue",
+          "args": [
+            true
+          ]
+        }
+      ]
+    }
+  ]
+}

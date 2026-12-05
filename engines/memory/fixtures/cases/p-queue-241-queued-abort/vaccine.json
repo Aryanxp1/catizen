@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "catizen.async.queued-abort",
+  "version": "0.1.0",
+  "title": "Already-aborted queued work settles",
+  "failure_family": "queued_cancellation",
+  "contract": "Adding already-aborted work rejects the returned promise while the queue is full.",
+  "prerequisites": [
+    "The queue exposes a concurrency limit and accepts per-task abort signals.",
+    "The queue promises to reject the add promise when its signal is already aborted."
+  ],
+  "exclusions": ["Cancellation of user code that is already running."],
+  "operations": [
+    {"name": "occupy", "args": [], "returns": "void"},
+    {"name": "enqueue", "args": ["boolean"], "returns": "void"},
+    {"name": "release", "args": [], "returns": "void"},
+    {"name": "observe", "args": [], "returns": "string"}
+  ],
+  "experiment": [
+    {"id": "block", "op": "occupy", "args": []},
+    {"id": "add", "op": "enqueue", "args": [true]},
+    {"id": "drain", "op": "settle", "args": []},
+    {"id": "outcome", "op": "observe", "args": []},
+    {"id": "unblock", "op": "release", "args": []}
+  ],
+  "oracle": {"op": "eq", "left": {"ref": "outcome"}, "right": "AbortError"},
+  "controls": [
+    {
+      "id": "ordinaryQueuedWork",
+      "experiment": [
+        {"id": "block", "op": "occupy", "args": []},
+        {"id": "add", "op": "enqueue", "args": [false]},
+        {"id": "unblock", "op": "release", "args": []},
+        {"id": "drain", "op": "settle", "args": []},
+        {"id": "outcome", "op": "observe", "args": []}
+      ],
+      "oracle": {"op": "eq", "left": {"ref": "outcome"}, "right": "control-queued-value"}
+    }
+  ],
+  "mutations": [],
+  "limits": {"max_steps": 8, "timeout_ms": 2000},
+  "provenance": {
+    "source_url": "https://github.com/sindresorhus/p-queue/issues/241",
+    "buggy_sha": "3bd13ea130b105d8521e0ba4115a68671967200d",
+    "fixed_sha": "a64b31663680f975571b6d7003b4dec86012c536",
+    "license": "MIT",
+    "attribution": "p-queue by Sindre Sorhus and contributors"
+  }
+}

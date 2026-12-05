@@ -1,0 +1,65 @@
+{
+  "baseRevision": "3bd13ea130b105d8521e0ba4115a68671967200d",
+  "patchDigest": "sha256:dd0165d72f11a202714c2baa9f845fa937ba25011916fe91b1f81444b956827d",
+  "changedPaths": [
+    "source/index.ts"
+  ],
+  "frozen": {
+    "manifestDigest": "sha256:4dbf9a1dfd7d052879847de1fe12efa60111426d81f65b12ae7c92eedbb21476",
+    "adapterDigest": "sha256:665da21084175d073b85de3ec1136eebcc106b4446f801f679fde69b5fdc11d6",
+    "files": {
+      "../vaccine.json": "sha256:923177e4c67da3d7541118eb11e3d41a50f2c606389b055bc7c112cf22075002",
+      "../adapter.mjs": "sha256:665da21084175d073b85de3ec1136eebcc106b4446f801f679fde69b5fdc11d6",
+      "repair.patch": "sha256:dd0165d72f11a202714c2baa9f845fa937ba25011916fe91b1f81444b956827d",
+      "suite-lock.json": "sha256:da18cd43f00c1051b98a26df5c1b3c1130e73017c82fe0f6025692e7e6228823"
+    }
+  },
+  "repairedImageId": "sha256:1a67ee2f8f1eaf9b94ef6790158733598f266caa8035a2a38576977f9de042a6",
+  "targetChecks": [
+    {
+      "name": "existing-suite",
+      "command": "node --import=tsx/esm --test --test-timeout=60000 test/*.ts",
+      "exitCode": 0,
+      "summary": "ℹ tests 166; ℹ pass 166; ℹ fail 0"
+    },
+    {
+      "name": "typecheck",
+      "command": "./node_modules/.bin/tsc --noEmit -p .",
+      "exitCode": 0
+    },
+    {
+      "name": "lint-changed",
+      "command": "./node_modules/.bin/xo source/index.ts",
+      "exitCode": 0
+    }
+  ],
+  "before": [
+    {
+      "status": "FAIL",
+      "outputDigest": "sha256:4e0f309bad99fb1cb3b460bd4732287348beab260c304ecd80879a6b570c361f"
+    },
+    {
+      "status": "FAIL",
+      "outputDigest": "sha256:4e0f309bad99fb1cb3b460bd4732287348beab260c304ecd80879a6b570c361f"
+    },
+    {
+      "status": "FAIL",
+      "outputDigest": "sha256:4e0f309bad99fb1cb3b460bd4732287348beab260c304ecd80879a6b570c361f"
+    }
+  ],
+  "after": [
+    {
+      "status": "PASS",
+      "outputDigest": "sha256:dc7baf1a426b203f79fefc0a99ad8b244912c3683432e8c6e5cdc11f4e949b9d"
+    },
+    {
+      "status": "PASS",
+      "outputDigest": "sha256:dc7baf1a426b203f79fefc0a99ad8b244912c3683432e8c6e5cdc11f4e949b9d"
+    },
+    {
+      "status": "PASS",
+      "outputDigest": "sha256:dc7baf1a426b203f79fefc0a99ad8b244912c3683432e8c6e5cdc11f4e949b9d"
+    }
+  ],
+  "executionNetwork": "none"
+}

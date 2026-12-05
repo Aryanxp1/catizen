@@ -1,0 +1,65 @@
+{
+  "baseRevision": "9d7bcdbf867885245747fa62567f07056c229fa0",
+  "patchDigest": "sha256:81e89a64f0238a2bbd1099a651c0722175372afb71cc2de33082525db6a92e1c",
+  "changedPaths": [
+    "src/cache.js"
+  ],
+  "frozen": {
+    "manifestDigest": "sha256:37ccfb2ebe217e58346504358aa3ebc1064e4fda9c2af3be073dc460f5e8143f",
+    "adapterDigest": "sha256:e3b50c6757c8316baefeaff5b3de03d9c4df551e29715336e71627711cfcf861",
+    "files": {
+      "../vaccine.json": "sha256:1cdc9b461801b76069abb076966e1179012ff78dd359537adc5eff3f131c382f",
+      "../adapter.mjs": "sha256:e3b50c6757c8316baefeaff5b3de03d9c4df551e29715336e71627711cfcf861",
+      "repair.patch": "sha256:81e89a64f0238a2bbd1099a651c0722175372afb71cc2de33082525db6a92e1c",
+      "suite-lock.json": "sha256:c89dd2c67cf20cc10019d10995667c45d907d0d8c5b372f1aab2daf4ca1ab4ae"
+    }
+  },
+  "repairedImageId": "sha256:22e29d5c040264b3a055c918cb7d9e0e737c49f3c328b3d4771d2ae56adfa2c8",
+  "targetChecks": [
+    {
+      "name": "existing-suite",
+      "command": "./node_modules/.bin/borp --expose-gc test/cache.test.js test/clear.test.js test/stale.test.js test/storage-base.test.js test/storage-custom.test.js test/storage-memory.test.js test/ttl.test.js test/util.test.js",
+      "exitCode": 0,
+      "summary": "ℹ tests 103; ℹ pass 103; ℹ fail 0"
+    },
+    {
+      "name": "lint",
+      "command": "./node_modules/.bin/eslint",
+      "exitCode": 0
+    },
+    {
+      "name": "types",
+      "command": "./node_modules/.bin/tsd",
+      "exitCode": 0
+    }
+  ],
+  "before": [
+    {
+      "status": "FAIL",
+      "outputDigest": "sha256:f83986d546bc6b8f6b69b87dcb44b2915ed20c5782a73bb76722b02eed508757"
+    },
+    {
+      "status": "FAIL",
+      "outputDigest": "sha256:f83986d546bc6b8f6b69b87dcb44b2915ed20c5782a73bb76722b02eed508757"
+    },
+    {
+      "status": "FAIL",
+      "outputDigest": "sha256:f83986d546bc6b8f6b69b87dcb44b2915ed20c5782a73bb76722b02eed508757"
+    }
+  ],
+  "after": [
+    {
+      "status": "PASS",
+      "outputDigest": "sha256:9be83e21c9d09035ec3ab40df33d4881cfb03b674ff5f1f16dcffdfc61fd3d2b"
+    },
+    {
+      "status": "PASS",
+      "outputDigest": "sha256:9be83e21c9d09035ec3ab40df33d4881cfb03b674ff5f1f16dcffdfc61fd3d2b"
+    },
+    {
+      "status": "PASS",
+      "outputDigest": "sha256:9be83e21c9d09035ec3ab40df33d4881cfb03b674ff5f1f16dcffdfc61fd3d2b"
+    }
+  ],
+  "executionNetwork": "none"
+}

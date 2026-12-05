@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "catizen.async.stale-refresh-dedupe",
+  "version": "0.1.0",
+  "title": "Stale refresh work coalesces for the same key",
+  "failure_family": "duplicate_execution",
+  "contract": "While a stale entry is refreshing, further same-key calls reuse the in-flight refresh instead of executing the source function again.",
+  "prerequisites": [
+    "The cache accepts a ttl and a stale window in seconds.",
+    "The underlying function returns a promise that stays pending while a refresh is in flight.",
+    "A cached entry has passed its ttl but remains inside its stale window."
+  ],
+  "exclusions": [
+    "Distributed or Redis storage; this replay uses the in-memory storage.",
+    "Calls for different keys.",
+    "Expiry of the stale entry before the refresh starts."
+  ],
+  "operations": [
+    {"name": "prime", "args": [], "returns": "void"},
+    {"name": "age", "args": [], "returns": "void"},
+    {"name": "staleBurst", "args": [], "returns": "void"},
+    {"name": "coldBurst", "args": [], "returns": "void"},
+    {"name": "observeCalls", "args": [], "returns": "number"},
+    {"name": "observeRefresh", "args": [], "returns": "number"},
+    {"name": "release", "args": [], "returns": "void"},
+    {"name": "drain", "args": [], "returns": "void"}
+  ],
+  "experiment": [
+    {"id": "prime", "op": "prime", "args": []},
+    {"id": "age", "op": "age", "args": []},
+    {"id": "burst", "op": "staleBurst", "args": []},
+    {"id": "observed", "op": "observeRefresh", "args": []},
+    {"id": "release", "op": "release", "args": []},
+    {"id": "drain", "op": "drain", "args": []}
+  ],
+  "oracle": {"op": "eq", "left": {"ref": "observed"}, "right": 1},
+  "controls": [
+    {
+      "id": "concurrentColdDedupe",
+      "experiment": [
+        {"id": "burst", "op": "coldBurst", "args": []},
+        {"id": "observed", "op": "observeCalls", "args": []},
+        {"id": "release", "op": "release", "args": []},
+        {"id": "drain", "op": "drain", "args": []}
+      ],
+      "oracle": {"op": "eq", "left": {"ref": "observed"}, "right": 1}
+    }
+  ],
+  "mutations": [],
+  "limits": {"max_steps": 8, "timeout_ms": 8000},
+  "provenance": {
+    "source_url": "https://github.com/mcollina/async-cache-dedupe/issues/164",
+    "buggy_sha": "9d7bcdbf867885245747fa62567f07056c229fa0",
+    "fixed_sha": "a469e2a944823bfddcb5d211eff58100141c8aa0",
+    "license": "MIT",
+    "attribution": "async-cache-dedupe by Matteo Collina and contributors"
+  }
+}

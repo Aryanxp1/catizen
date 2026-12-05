@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "catizen.swr.superseded-page-write",
+  "version": "0.1.0",
+  "title": "Superseded infinite revalidation does not overwrite its page cache",
+  "failure_family": "stale_completion",
+  "contract": "When overlapping revalidations resolve newest-first, a superseded older completion must not replace the newer per-page cache value.",
+  "prerequisites": [
+    "The target exposes an observable per-page cache for an infinite query key.",
+    "Overlapping revalidations of one query key can be resolved in a controlled order."
+  ],
+  "exclusions": [
+    "Sequential pagination after supersession.",
+    "Page-cache clearing without a later request and RSC preload ownership."
+  ],
+  "operations": [
+    {"name": "startPair", "args": [], "returns": "void"},
+    {"name": "startSingle", "args": [], "returns": "void"},
+    {"name": "resolveNewer", "args": [], "returns": "void"},
+    {"name": "resolveOlder", "args": [], "returns": "void"},
+    {"name": "resolveFresh", "args": [], "returns": "void"},
+    {"name": "observePage", "args": [], "returns": "string"}
+  ],
+  "experiment": [
+    {"id": "start", "op": "startPair", "args": []},
+    {"id": "newer", "op": "resolveNewer", "args": []},
+    {"id": "older", "op": "resolveOlder", "args": []},
+    {"id": "page", "op": "observePage", "args": []}
+  ],
+  "oracle": {"op": "eq", "left": {"ref": "page"}, "right": "fresh"},
+  "controls": [
+    {
+      "id": "ordinaryRevalidation",
+      "experiment": [
+        {"id": "start", "op": "startSingle", "args": []},
+        {"id": "newer", "op": "resolveFresh", "args": []},
+        {"id": "page", "op": "observePage", "args": []}
+      ],
+      "oracle": {"op": "eq", "left": {"ref": "page"}, "right": "fresh"}
+    }
+  ],
+  "mutations": [],
+  "limits": {"max_steps": 8, "timeout_ms": 2000},
+  "provenance": {
+    "source_url": "https://github.com/vercel/swr/issues/4355",
+    "buggy_sha": "9ed1240a4cf799e316a793c22c6800cc6482d389",
+    "fixed_sha": "475d81a5c339e1d32870fb3106569cb6c315a4ba",
+    "license": "MIT",
+    "attribution": "SWR by Vercel and contributors"
+  }
+}

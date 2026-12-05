@@ -1,0 +1,40 @@
+diff --git a/src/infinite/index.ts b/src/infinite/index.ts
+index 69f747c..5b903ae 100644
+--- a/src/infinite/index.ts
++++ b/src/infinite/index.ts
+@@ -39,6 +39,18 @@ import { getFirstPageKey } from './serialize'
+ 
+ const EMPTY_PROMISE = Promise.resolve() as Promise<undefined>
+ 
++// The most recently started page revalidation for each page key, per cache.
++// A revalidation superseded by a newer one must not write its page response.
++const latestPageRevalidation = new WeakMap<object, Map<string, number>>()
++let pageRevalidationCount = 0
++const claimPageRevalidation = (cache: object, pageKey: string) => {
++  let latest = latestPageRevalidation.get(cache)
++  if (!latest) latestPageRevalidation.set(cache, (latest = new Map()))
++  const id = ++pageRevalidationCount
++  latest.set(pageKey, id)
++  return () => latest.get(pageKey) === id
++}
++
+ export { unstable_serialize } from './serialize'
+ 
+ export const infinite = (<Data, Error>(useSWRNext: SWRHook) =>
+@@ -193,6 +205,7 @@ export const infinite = (<Data, Error>(useSWRNext: SWRHook) =>
+               : shouldFetchPage)
+           ) {
+             const revalidate = async () => {
++              const isLatestRevalidation = claimPageRevalidation(cache, pageKey)
+               const hasPreloadedRequest = pageKey in PRELOAD
+               if (!hasPreloadedRequest) {
+                 pageData = await fn(pageArg)
+@@ -204,7 +217,7 @@ export const infinite = (<Data, Error>(useSWRNext: SWRHook) =>
+                 // get the page data from the preload cache
+                 pageData = await req
+               }
+-              if (!unloadedDuringRequest()) {
++              if (!unloadedDuringRequest() && isLatestRevalidation()) {
+                 setSWRCache({ data: pageData, _k: pageArg })
+               }
+               data[i] = pageData

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "p-queue.issue-241.queued-abort-settlement",
+  "version": "1.0.0",
+  "failure_family": "cancellation_settlement",
+  "contract": "an_already_aborted_signal_rejects_the_add_promise_even_when_the_task_would_wait_in_the_queue",
+  "prerequisites": [
+    "Node.js >= 20",
+    "p-queue source can be imported from the pinned revision",
+    "concurrency is 1 and a first task occupies the only slot"
+  ],
+  "exclusions": ["cancellation of an already-running task"] ,
+  "experiment": [
+    "Run a normal queued-task control and verify it completes after the first task is released.",
+    "Start a never-settling task to occupy the only slot.",
+    "Abort an AbortController before adding a second task with its signal.",
+    "Observe settlement through the next setImmediate turn; do not wait on the intentionally blocked task."
+  ],
+  "oracle": {
+    "expected_control": "control-queued-value",
+    "expected_regression": "AbortError",
+    "forbidden_regression": "pending"
+  },
+  "controls": ["ordinary_queued_task_completes_after_release"],
+  "limits": {"steps": 4, "settlement_observation_turns": 1, "external_io": false},
+  "provenance": {
+    "issue": "https://github.com/sindresorhus/p-queue/issues/241",
+    "source": "https://github.com/sindresorhus/p-queue",
+    "buggy_commit": "3bd13ea130b105d8521e0ba4115a68671967200d",
+    "fixed_commit": "a64b31663680f975571b6d7003b4dec86012c536",
+    "fix_parent": "3bd13ea130b105d8521e0ba4115a68671967200d",
+    "license": "MIT"
+  }
+}

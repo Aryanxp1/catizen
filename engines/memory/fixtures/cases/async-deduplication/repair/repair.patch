@@ -1,0 +1,27 @@
+diff --git a/src/cache.js b/src/cache.js
+index 0ddfcb3..0c53fa5 100644
+--- a/src/cache.js
++++ b/src/cache.js
+@@ -210,6 +210,7 @@ class Wrapper {
+    */
+   constructor (func, name, serialize, references, storage, transformer, ttl, onDedupe, onError, onHit, onMiss, stale) {
+     this.dedupes = new Map()
++    this.staleRefreshes = new Set()
+     this.func = func
+     this.name = name
+     this.serialize = serialize
+@@ -270,8 +271,12 @@ class Wrapper {
+         const stale = typeof this.stale === 'function' ? this.stale(data) : this.stale
+         if (stale > 0) {
+           const remainingTTL = await this.storage.getTTL(storageKey)
+-          if (remainingTTL <= stale) {
+-            this._wrapFunction(storageKey, args, key).catch(noop)
++          // at most one background refresh per key; later stale hits reuse the pending one
++          if (remainingTTL <= stale && !this.staleRefreshes.has(key)) {
++            this.staleRefreshes.add(key)
++            this._wrapFunction(storageKey, args, key)
++              .catch(noop)
++              .finally(() => this.staleRefreshes.delete(key))
+           }
+         }
+         return data

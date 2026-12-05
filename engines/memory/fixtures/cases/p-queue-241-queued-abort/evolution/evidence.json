@@ -1,0 +1,161 @@
+{
+  "parentDigest": "sha256:e028c5998dce5167e4161a8aedba20d3e8b247826008c56be15c3f1d2ee51855",
+  "status": "NO_DISCOVERY",
+  "reason": null,
+  "limits": {
+    "maxCandidates": 12,
+    "maxSteps": 20,
+    "repeats": 3,
+    "budgetMs": 600000
+  },
+  "images": {
+    "target": "sha256:10d20c1a6e08cb842b9c51cdd8f1ab6160ca8d01a8ca22e41c8e56000edf8158",
+    "corrected": "sha256:dd1526e706fb59b1c8cf362ec878e246da8979b04a256d4f7ccc9da23e3307fd"
+  },
+  "adapterDigest": "sha256:665da21084175d073b85de3ec1136eebcc106b4446f801f679fde69b5fdc11d6",
+  "replays": 17,
+  "baseline": {
+    "witnessSignature": "sha256:87f205e948724492def10f764ca5bf0fcdb182915ed826f49aba5b5850573deb",
+    "status": "FAIL",
+    "assertion": {
+      "op": "eq",
+      "actual": "pending",
+      "expected": "AbortError",
+      "holds": false
+    }
+  },
+  "candidates": [
+    {
+      "index": 0,
+      "kind": "reorder",
+      "description": "reorder steps 1 and 2",
+      "status": "no_violation",
+      "reason": "TARGET_PASSED",
+      "manifestDigest": "sha256:1cc569328f1b3719e0026e32e9b701148eeaafaa8ddd4ea5fd240901777472c9",
+      "schedule": [
+        "add:enqueue(true)",
+        "block:occupy()",
+        "drain:settle()",
+        "outcome:observe()",
+        "unblock:release()"
+      ],
+      "witnessSignature": null,
+      "target": [
+        "PASS:AbortError"
+      ],
+      "corrected": []
+    },
+    {
+      "index": 1,
+      "kind": "reorder",
+      "description": "reorder steps 2 and 3",
+      "status": "duplicate",
+      "reason": "DUPLICATE_WITNESS",
+      "manifestDigest": "sha256:7c592acb0b14128089a81b4bb62230e2745b770d47c7d7486a83157b16ab40f1",
+      "schedule": [
+        "block:occupy()",
+        "drain:settle()",
+        "add:enqueue(true)",
+        "outcome:observe()",
+        "unblock:release()"
+      ],
+      "witnessSignature": "sha256:87f205e948724492def10f764ca5bf0fcdb182915ed826f49aba5b5850573deb",
+      "target": [
+        "FAIL:pending",
+        "FAIL:pending",
+        "FAIL:pending"
+      ],
+      "corrected": []
+    },
+    {
+      "index": 2,
+      "kind": "reorder",
+      "description": "reorder steps 3 and 4",
+      "status": "duplicate",
+      "reason": "DUPLICATE_WITNESS",
+      "manifestDigest": "sha256:ad6d3ee874c72b55cc351ce1962537a7bbb8a82f25c502ad4127cdd9429ab778",
+      "schedule": [
+        "block:occupy()",
+        "add:enqueue(true)",
+        "outcome:observe()",
+        "drain:settle()",
+        "unblock:release()"
+      ],
+      "witnessSignature": "sha256:87f205e948724492def10f764ca5bf0fcdb182915ed826f49aba5b5850573deb",
+      "target": [
+        "FAIL:pending",
+        "FAIL:pending",
+        "FAIL:pending"
+      ],
+      "corrected": []
+    },
+    {
+      "index": 3,
+      "kind": "reorder",
+      "description": "reorder steps 4 and 5",
+      "status": "duplicate",
+      "reason": "DUPLICATE_WITNESS",
+      "manifestDigest": "sha256:a3374bde599fdb2dbd2b9289447a1651ba776baa35b6a6d239b5db2611740b18",
+      "schedule": [
+        "block:occupy()",
+        "add:enqueue(true)",
+        "drain:settle()",
+        "unblock:release()",
+        "outcome:observe()"
+      ],
+      "witnessSignature": "sha256:87f205e948724492def10f764ca5bf0fcdb182915ed826f49aba5b5850573deb",
+      "target": [
+        "FAIL:pending",
+        "FAIL:pending",
+        "FAIL:pending"
+      ],
+      "corrected": []
+    },
+    {
+      "index": 4,
+      "kind": "vary_input",
+      "description": "vary add with alternative 1",
+      "status": "duplicate",
+      "reason": "DUPLICATE_WITNESS",
+      "manifestDigest": "sha256:4d1fdc52e51871690fb55991ad1b9ca1aa64854993acab09b624a4b885b76b66",
+      "schedule": [
+        "block:occupy()",
+        "add:enqueue(false)",
+        "drain:settle()",
+        "outcome:observe()",
+        "unblock:release()"
+      ],
+      "witnessSignature": "sha256:87f205e948724492def10f764ca5bf0fcdb182915ed826f49aba5b5850573deb",
+      "target": [
+        "FAIL:pending",
+        "FAIL:pending",
+        "FAIL:pending"
+      ],
+      "corrected": []
+    },
+    {
+      "index": 5,
+      "kind": "insert_rejection",
+      "description": "insert insert_rejection step addAgain",
+      "status": "duplicate",
+      "reason": "DUPLICATE_WITNESS",
+      "manifestDigest": "sha256:b233994a87202e7ddd540df268f58529534b269806d517363cbc1b7e9f401494",
+      "schedule": [
+        "block:occupy()",
+        "add:enqueue(true)",
+        "addAgain:enqueue(true)",
+        "drain:settle()",
+        "outcome:observe()",
+        "unblock:release()"
+      ],
+      "witnessSignature": "sha256:87f205e948724492def10f764ca5bf0fcdb182915ed826f49aba5b5850573deb",
+      "target": [
+        "FAIL:pending",
+        "FAIL:pending",
+        "FAIL:pending"
+      ],
+      "corrected": []
+    }
+  ],
+  "derivatives": []
+}

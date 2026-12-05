@@ -1,0 +1,9 @@
+{
+  "name": "catizen-p-memoize-reference-control",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "p-memoize": "7.1.1"
+  }
+}

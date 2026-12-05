@@ -1,0 +1,88 @@
+{
+  "baseRevision": "9ed1240a4cf799e316a793c22c6800cc6482d389",
+  "patchDigest": "sha256:39b2b0b697d0ac59e262e77f14d50d26094c5b6ed20c93c3190346fac7943065",
+  "changedPaths": [
+    "src/infinite/index.ts"
+  ],
+  "frozen": {
+    "files": {
+      "../vaccine.json": "sha256:b704251d77e08bdbe70dc906e56eae653f0bb62eb78d0b0f7a4affa87b5f596c",
+      "../replay.test.tsx": "sha256:74442081b0c949fe66a07db4bca4028312f8ef8a8d2077beb798ff051cf3f16e",
+      "repair.patch": "sha256:39b2b0b697d0ac59e262e77f14d50d26094c5b6ed20c93c3190346fac7943065"
+    }
+  },
+  "targetChecks": [
+    {
+      "name": "typecheck",
+      "command": "unshare -rn node_modules/.bin/tsc --noEmit",
+      "exitCode": 0
+    },
+    {
+      "name": "lint-changed",
+      "command": "unshare -rn node_modules/.bin/oxlint src/infinite/index.ts",
+      "exitCode": 0
+    },
+    {
+      "name": "format-changed",
+      "command": "unshare -rn node_modules/.bin/oxfmt --check src/infinite/index.ts",
+      "exitCode": 0
+    },
+    {
+      "name": "infinite-suite",
+      "command": "unshare -rn node_modules/.bin/jest --ci --runInBand test/use-swr-infinite.test.tsx test/use-swr-infinite-preload.test.tsx",
+      "exitCode": 0,
+      "summary": "tests 63; pass 62; fail 0; skipped 1; suites 2/2"
+    },
+    {
+      "name": "upstream-suite",
+      "command": "unshare -rn node_modules/.bin/jest --ci --runInBand (all test files; e2e excluded by jest.config.js)",
+      "exitCode": 0,
+      "summary": "tests 402; pass 397; fail 0; skipped 5; suites 36/36"
+    }
+  ],
+  "before": [
+    {
+      "attempt": 1,
+      "control": "PASS",
+      "status": "FAIL",
+      "outputDigest": "sha256:d37251b935b9548e0570503acc405afa81993f46b5390b2c3129a4474206ba9f"
+    },
+    {
+      "attempt": 2,
+      "control": "PASS",
+      "status": "FAIL",
+      "outputDigest": "sha256:d37251b935b9548e0570503acc405afa81993f46b5390b2c3129a4474206ba9f"
+    },
+    {
+      "attempt": 3,
+      "control": "PASS",
+      "status": "FAIL",
+      "outputDigest": "sha256:d37251b935b9548e0570503acc405afa81993f46b5390b2c3129a4474206ba9f"
+    }
+  ],
+  "after": [
+    {
+      "attempt": 1,
+      "control": "PASS",
+      "status": "PASS",
+      "outputDigest": "sha256:940f1bd3698347c6f3bbbd76d1723b2490ea5155b09334e32940be2013baf51b"
+    },
+    {
+      "attempt": 2,
+      "control": "PASS",
+      "status": "PASS",
+      "outputDigest": "sha256:940f1bd3698347c6f3bbbd76d1723b2490ea5155b09334e32940be2013baf51b"
+    },
+    {
+      "attempt": 3,
+      "control": "PASS",
+      "status": "PASS",
+      "outputDigest": "sha256:940f1bd3698347c6f3bbbd76d1723b2490ea5155b09334e32940be2013baf51b"
+    }
+  ],
+  "executionNetwork": "none (unshare -rn; loopback only)",
+  "toolchain": {
+    "node": "v26.8.2",
+    "pnpm": "10.33.0"
+  }
+}

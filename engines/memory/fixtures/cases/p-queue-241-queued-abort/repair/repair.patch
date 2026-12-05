@@ -1,0 +1,17 @@
+diff --git a/source/index.ts b/source/index.ts
+index a1dbca3..d419d46 100644
+--- a/source/index.ts
++++ b/source/index.ts
+@@ -449,6 +449,12 @@ export default class PQueue<QueueType extends Queue<RunFunction, EnqueueOptionsT
+ 		};
+ 
+ 		return new Promise((resolve, reject) => {
++			// Work that is already aborted must settle now instead of waiting for a free slot
++			if (options.signal?.aborted) {
++				reject(options.signal.reason);
++				return;
++			}
++
+ 			// Create a unique symbol for tracking this task
+ 			const taskSymbol = Symbol(`task-${options.id}`);
+ 

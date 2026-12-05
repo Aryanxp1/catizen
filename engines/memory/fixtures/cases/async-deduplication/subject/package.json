@@ -1,0 +1,9 @@
+{
+  "name": "catizen-async-cache-dedupe-case",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "mnemonist": "0.40.3",
+    "safe-stable-stringify": "2.5.0"
+  }
+}
