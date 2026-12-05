@@ -1,0 +1,220 @@
+{
+  "package": "catizen@0.3.0",
+  "generatedAt": "2026-12-06T08:24:20.675Z",
+  "passed": 20,
+  "failed": 2,
+  "results": [
+    {
+      "name": "install",
+      "kind": "setup",
+      "ms": 13732,
+      "passed": true
+    },
+    {
+      "name": "clone and prepare pinned p-memoize",
+      "kind": "setup",
+      "ms": 91644,
+      "passed": true
+    },
+    {
+      "name": "version",
+      "kind": "cli",
+      "temperature": "cold",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "ms": 1087,
+      "stdout": "0.3.0",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "doctor --mcp --json",
+      "kind": "cli",
+      "temperature": "warm",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "ms": 1253,
+      "stdout": "{\"status\":\"warn\",\"exitCode\":0,\"repo\":\"/tmp/catizen-real-user-TB5rai\",\"checks\":[{\"id\":\"agent:.mcp.json\",\"status\":\"warn\",\"message\":\"not configured; run catizen init --mcp --client claude\"},{\"id\":\"agent:CLAUDE.md\",\"status\":\"warn\",\"message\":\"not configured; run catizen init --mcp --client claude\"},{\"id\":\"agent:.claude/settings.json\",\"status\":\"ok\",\"message\":\"not installed (optional; add with init --mcp --hooks)\"},{\"id\":\"agent:.codex/config.toml\",\"status\":\"warn\",\"message\":\"not configured; run catizen init --mcp --client codex\"},{\"id\":\"agent:AGENTS.md\",\"status\":\"warn\",\"message\":\"not configured; run catizen init --mcp --client codex\"},{\"id\":\"agent:.cursor/mcp.json\",\"status\":\"warn\",\"message\":\"not configured; run catizen init --mcp --client cursor\"},{\"id\":\"agent:.cursor/rules/catizen-fix-memory.mdc\",\"status\":\"warn\",\"message\":\"not configured; run catizen init --mcp --client cursor\"},{\"id\":\"fix-db\",\"status\":\"ok\",\"message\":\"not initialized yet; the database is created on first use\"},{\"id\":\"sie\",\"status\":\"warn\",\"message\":\"SIE is not configured; search_fixes returns SEARCH_UNAVAILABLE because it has no lexical-only fallback. save_fix still stores locally.\"},{\"id\":\"sync:config\",\"status\":\"ok\",\"message\":\"team sync not configured; run catizen auth login to connect or keep fix memory local\"}]}",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "init --mcp --client codex",
+      "kind": "cli",
+      "temperature": "warm",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "ms": 1175,
+      "stdout": "{\"repo\":\"/tmp/catizen-real-user-TB5rai/p-memoize\",\"client\":\"codex\",\"files\":[{\"path\":\"/tmp/catizen-real-user-TB5rai/p-memoize/.codex/config.toml\",\"client\":\"codex\",\"status\":\"created\"},{\"path\":\"/tmp/catizen-real-user-TB5rai/p-memoize/AGENTS.md\",\"client\":\"codex\",\"status\":\"created\"}]}",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "init --ci",
+      "kind": "cli",
+      "temperature": "warm",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "ms": 1339,
+      "stdout": "{\"path\":\"/tmp/catizen-real-user-TB5rai/p-memoize/.github/workflows/catizen-guard.yml\",\"status\":\"created\",\"next\":\"Enable 'Catizen guard / immunity' as a required status check in branch protection.\"}",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "preflight",
+      "kind": "cli",
+      "temperature": "warm",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "ms": 1296,
+      "stdout": "No known failure constraints apply to this request.",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "guard empty lock",
+      "kind": "cli",
+      "temperature": "warm",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "ms": 1567,
+      "stdout": "No protections in .catizen/immunity.lock.json. Verify a repair with the MCP verify_repair tool to add one.",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "save_fix",
+      "kind": "mcp",
+      "temperature": "cold",
+      "ms": 41,
+      "output": "{\"id\":\"sha256:28003ec776472d7b8c23ef24c2c77b98be70d4bf9fb6f7c93237f75cfdcf2c03\",\"status\":\"SAVED\",\"verificationSource\":\"agent-reported\",\"semanticDedupe\":\"UNAVAILABLE\"}",
+      "passed": true
+    },
+    {
+      "name": "search_fixes",
+      "kind": "mcp",
+      "temperature": "warm",
+      "ms": 34,
+      "output": "{\"status\":\"CANDIDATES\",\"action\":\"APPLY_AND_VERIFY\",\"candidates\":[{\"id\":\"sha256:28003ec776472d7b8c23ef24c2c77b98be70d4bf9fb6f7c93237f75cfdcf2c03\",\"title\":\"Preserve cached result on retry\",\"symptom\":\"A concurrent retry executes the async function twice\",\"resolution\":\"Keep the in-flight refresh promise in the cache until it settles.\",\"verification\":\"node --test test/*.js\",\"similarity\":1,\"applicability\":{\"catizen_ops\":\"APPLICABLE\",\"confidence\":1},\"executionPath\":\"UNCERTAIN_EVIDENCE\",\"artifact\":{\"failureFamily\":\"general\",\"mechanism\":\"general\",\"constraints\":[\"Preserve observable behavior\",\"Keep the change minimal\"],\"evidenceLevel\":\"agent-reported\"}}],\"search\":{\"provider\":\"sie\",\"tier\":\"L0\",\"model\":null,\"reranked\":false,\"timing\":{\"totalMs\":26.24764200000004,\"syncMs\":0,\"storeMs\":0.827438999999913,\"embedMs\":0,\"rerankMs\":0}}}",
+      "passed": true
+    },
+    {
+      "name": "prepare_repair",
+      "kind": "mcp",
+      "temperature": "warm",
+      "ms": 450,
+      "output": "{\"status\":\"READY\",\"repairId\":\"e4ac98ac-dd7b-4a7b-829b-9536d16cb2d1\",\"reproduction\":{\"status\":\"REPRODUCED\",\"exitCode\":1,\"outputTail\":\"9:25)\\n    at async node:internal/modules/esm/loader:650:26\\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\\n\\nNode.js v26.8.2\\n✖ acceptance.test.mjs (205.599501ms)\\nℹ tests 1\\nℹ suites 0\\nℹ pass 0\\nℹ fail 1\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 232.497215\\n\\n✖ failing tests:\\n\\ntest at acceptance.test.mjs:1:1\\n✖ acceptance.test.mjs (205.599501ms)\\n  'test failed'\\n\"},\"executionPath\":\"UNCERTAIN_EVIDENCE\",\"guidance\":\"Keep the in-flight refresh promise in the cache until it settles.\",\"constraints\":[\"Preserve observable behavior\",\"Keep the change minimal\"],\"verification\":\"node --test test/*.js\",\"impact\":{\"callers\":[\"test-d/index.test-d.ts:102 ExampleClass\",\"test-d/index.test-d.ts:160 DecoratorOptionExample\",\"test-d/index.test-d.ts:189 PrivateMethodExample\",\"test.ts:64 Base\",\"test.ts:1389 TestClass\",\"test.ts",
+      "passed": true
+    },
+    {
+      "name": "verify_repair",
+      "kind": "mcp",
+      "temperature": "warm",
+      "ms": 510,
+      "output": "{\"status\":\"PASS\",\"exitCode\":0,\"durationMs\":423,\"testIntegrityOk\":true,\"outputDigest\":\"sha256:7822c50980afe67a369ea5cee98b35310ab65f0855d113b3ba92c543911de441\",\"patchDigest\":\"sha256:653e0864a21ba316ff1260b337dab922c86b5de853b896d64d7cf2aba7f12df6\",\"changedFiles\":[\"index.ts\"],\"branch\":\"HEAD\",\"outcomeReported\":\"RECORDED\",\"protection\":\"sha256:28003ec776472d7b8c23ef24c2c77b98be70d4bf9fb6f7c93237f75cfdcf2c03\",\"evidenceLevel\":\"independently-verified\",\"approval\":\"NOT_REQUIRED\"}",
+      "passed": true
+    },
+    {
+      "name": "guard broken",
+      "kind": "cli",
+      "temperature": "warm",
+      "expectedExitCode": 1,
+      "actualExitCode": 1,
+      "ms": 1823,
+      "stdout": "FAIL         Preserve cached result on retry",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "guard fixed",
+      "kind": "cli",
+      "temperature": "warm",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "ms": 1712,
+      "stdout": "PASS         Preserve cached result on retry",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "check_protected_changes",
+      "kind": "mcp",
+      "temperature": "warm",
+      "ms": 18,
+      "output": "{\"status\":\"PROTECTED_CHANGES\",\"changedCount\":1,\"touched\":[{\"digest\":\"sha256:28003ec776472d7b8c23ef24c2c77b98be70d4bf9fb6f7c93237f75cfdcf2c03\",\"matchedPaths\":[\"index.ts\"],\"state\":\"protected\"}]}",
+      "passed": true
+    },
+    {
+      "name": "rollback_repair",
+      "kind": "mcp",
+      "temperature": "warm",
+      "ms": 4,
+      "output": "{\"status\":\"NOT_FOUND\",\"repairId\":\"e4ac98ac-dd7b-4a7b-829b-9536d16cb2d1\"}",
+      "passed": false
+    },
+    {
+      "name": "retire_fix",
+      "kind": "mcp",
+      "temperature": "warm",
+      "ms": 6,
+      "output": "{\"status\":\"RETIRED\",\"id\":\"sha256:28003ec776472d7b8c23ef24c2c77b98be70d4bf9fb6f7c93237f75cfdcf2c03\",\"revoked\":{\"adapters\":true,\"protections\":1}}",
+      "passed": true
+    },
+    {
+      "name": "discover stale-cache",
+      "kind": "cli",
+      "temperature": "warm",
+      "expectedExitCode": 1,
+      "actualExitCode": 1,
+      "ms": 2313,
+      "stdout": "DISCOVERED  2 runs, 18 covered blocks, 0 inconclusive\n- CONFIRMED load keeps failing after a transient error: injected net failure #0\n  via retry_burst; minimized to 1 operation(s)\n  derivative: reproduced — Reproduced on the target only; supply a corrected revision to qualify for publication.",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "graph --json",
+      "kind": "cli",
+      "temperature": "warm",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "ms": 1353,
+      "stdout": "{\"families\":[],\"nodes\":1,\"edges\":0}",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "propagate --enable",
+      "kind": "cli",
+      "temperature": "warm",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "ms": 1098,
+      "stdout": "Propagation enabled for /tmp/catizen-real-user-TB5rai/p-memoize.",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "propagate --json",
+      "kind": "cli",
+      "temperature": "warm",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "ms": 1430,
+      "stdout": "{\"profile\":{\"language\":\"javascript\",\"dependencies\":[\"@sindresorhus/tsconfig\",\"@types/serialize-javascript\",\"@typescript/native\",\"del-cli\",\"mimic-function\",\"nz\",\"p-defer\",\"p-state\",\"serialize-javascript\",\"tsimp\",\"xo\"],\"families\":[\"abort\",\"caching\",\"concurrency\",\"listeners-timers\"],\"vocabulary\":[\"argument\",\"arguments\",\"array\",\"boolean\",\"cache\",\"call\",\"calls\",\"check\",\"clear\",\"context\",\"counter\",\"decorator\",\"delete\",\"disable\",\"eslint\",\"ever\",\"exists\",\"first\",\"fresh\",\"functions\",\"have\",\"index\",\"instance\",\"line\",\"list\",\"memoize\",\"memoized\",\"method\",\"methods\",\"must\",\"name\",\"never\",\"next\",\"nothing\",\"option\",\"options\",\"parameters\",\"promise\",\"rather\",\"readme\",\"rejected\",\"returns\",\"runs\",\"runtime\",\"silently\",\"since\",\"supported\",\"than\",\"typeof\",\"typescript\",\"unknown\",\"void\",\"above\",\"accessor\",\"already\",\"another\",\"anything\",\"apart\",\"apply\",\"assertion\",\"awaited\",\"back\",\"began\",\"between\",\"both\",\"cached\",\"caches\",\"caching\",\"called\",\"caller\",\"cannot\",\"case\",\"chain\",\"change\",\"cleared\",\"clearing\",\"concurrent\",\"configurable\",\"consistent\",\"copy\",\"count\",\"custom\",\"date\",\"decorate\",\"decorated\",\"decorates\",\"define\",\"deleted\",\"depend\",\"depends\",\"descriptor\",\"different\",\"disabled\",\"docs\",\"does\",\"doesn\",\"done\",\"down\",\"drop\",\"dropped\",\"either\",\"emptied\",\"empties\",\"empty\",\"ensure\",\"entrant\",\"entries\",\"entry\",\"enumerable\",\"even\",\"evicted\",\"example\",\"execution\",\"expect\",\"extends\",\"factory\",\"fail\",\"fails\",\"failure\",\"find\",\"fixture\",\"flight\",\"flow\",\"fulfilled\",\"generation\",\"getter\",\"hand\",\"handed\",\"happens\",\"here\",\"implement\",\"including\",\"infer\",\"initializer\",\"input\",\"instances\",\"instead\",\"itself\",\"javascript\",\"json\",\"just\",\"keeps\",\"keyed\",\"kind\",\"later\",\"leave\",\"left\",\"lets\",\"like\",\"listed\",\"literal\",\"looks\",\"many\",\"match\",\"matters\",\"means\",\"meant\",\"miss\",\"missing\",\"mixin\",\"mock\",\"names\",\"needs\",\"objects\",\"once\",\"order\",\"original\",\"otherwise\",\"over\",\"overloaded\",\"overloads\",\"override\",\"overrides\",\"owner\",\"part\",\"pass\",\"path\",\"pending\",\"place\",\"plain\",\"point\",\"predicate\",\"process\",\"promises\",\"propagated\",\"propagates\",\"properties\",\"property\",\"prototype\",\"proxy\",\"race\",\"reach\",\"reaches\",\"read\",\"readonly\",\"reads\",\"receiver\",\"receives\",\"record\",\"refill\",\"registered\",\"registering\",\"regular\",\"reject\",\"rejecting\",\"rejection\",\"replaced\",\"replaces\",\"reported\",\"resolve\",\"resolved\",\"resolves\",\"results\",\"returning\",\"running\",\"same\",\"script\",\"second\",\"section\",\"serialize\",\"settle\",\"settled\",\"settles\",\"several\",\"shadow\",\"share\",\"shared\",\"shares\",\"sharing\",\"single\",\"skipped\",\"something\",\"stand\",\"stands\",\"start\",\"started\",\"starts\",\"state\",\"still\",\"stops\",\"store\",\"strict\",\"stringify\",\"subclass\",\"such\",\"super\",\"support\",\"symbol\",\"synchronous\",\"synchronously\",\"takes\",\"tell\",\"tests\",\"them\",\"thenable\",\"they\",\"throws\",\"topmost\",\"turns\",\"typed\",\"types\",\"unchanged\",\"undone\",\"unhandled\",\"unicorn\",\"unique\",\"unmemoized\",\"unobserved\",\"used\",\"valid\",\"weak\",\"what\",\"where\",\"whether\",\"whichever\",\"whole\",\"whose\",\"without\",\"works\",\"writable\",\"write\",\"writes\",\"writing\",\"written\",\"about\",\"absent\",\"accepted\",\"access\",\"across\",\"actually\",\"added\",\"affects\",\"afterwards\",\"again\",\"against\",\"allowed\",\"alpha\",\"always\",\"answer\",\"answered\",\"anyway\",\"applied\",\"arbitrary\",\"argument1\",\"argument2\",\"arrays\",\"assert\",\"asserted\",\"asserting\",\"assertions\",\"assign\",\"assignment\",\"attached\",\"auto\",\"awaiting\",\"babel\",\"base\",\"based\",\"because\",\"behavior\",\"behaviour\",\"behind\",\"belongs\",\"below\",\"beta\",\"blocks\",\"bookkeeping\",\"boom\",\"bottom\",\"bottommost\",\"bound\",\"branch\",\"broken\",\"bubbles\",\"builds\",\"built\",\"bumping\",\"bumps\",\"callback\",\"calling\",\"canonical\",\"captured\",\"carry\",\"changes\",\"checking\",\"cleanup\",\"clears\",\"collected\",\"combine\",\"come\",\"comes\",\"common\",\"compare\",\"compared\",\"compatible\",\"compile\",\"completed\",\"computed\",\"conditional\",\"consecutive\",\"consequence\",\"considered\",\"constant\",\"construction\",\"constructor\",\"consulted\",\"contents\",\"controls\",\"copying\",\"correct\",\"correctly\",\"cosmetic\",\"costs\",\"counter2\",\"counterpart\",\"covers\",\"crash\",\"created\",\"current\",\"decides\",\"deciding\",\"declaration\",\"decorators\",\"deduplicate\",\"deduplicated\",\"deep\",\"defaulting\",\"defer\",\"deferred\",\"defined\",\"defining\",\"definition\",\"deleting\",\"deliberately\",\"depending\",\"derived\",\"description\",\"descriptors\",\"design\",\"determines\"],\"filesScanned\":3},\"scanned\":0,\"added\":[],\"total\":0}",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "library stats",
+      "kind": "cli",
+      "temperature": "warm",
+      "expectedExitCode": 0,
+      "actualExitCode": 3,
+      "ms": 1405,
+      "stdout": "",
+      "stderr": "Library not found: data/community-fixes.json",
+      "passed": false
+    }
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: library stats: Library not found: data/community-fixes.json\n\n\n\n3 !== 0\n"
+}
