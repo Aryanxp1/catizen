@@ -1,0 +1,119 @@
+# Opt-in writable local stack: the read-only API becomes a scoped writer and a
+# leased worker starts in the same network. The base compose.yaml stays the
+# default and keeps its reader role.
+#
+# Usage (from the repository root; see docs/operations/README.md):
+#   docker compose -p catizen-writable \
+#     -f infra/compose/compose.yaml \
+#     -f infra/compose/compose.writable.yaml \
+#     --env-file infra/compose/.env up -d --build --wait
+#
+# The worker has no Docker socket, no privileged mode, and no runner access: a
+# check that needs an isolated container fails or stays limited to the no-op
+# path. Run image-backed checks on a host runner instead.
+
+x-app-build: &app-build
+  context: ../..
+  dockerfile: infra/compose/Dockerfile
+  network: host
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  init: true
+  tmpfs:
+    - /tmp
+
+services:
+  migrate:
+    environment:
+      # Supplying these passwords makes migrate provision the opt-in roles and
+      # their explicit grants. The reader role is provisioned exactly as before.
+      CATIZEN_API_WRITER_PASSWORD: ${CATIZEN_API_WRITER_PASSWORD:?Set CATIZEN_API_WRITER_PASSWORD in the env file}
+      CATIZEN_WORKER_PASSWORD: ${CATIZEN_WORKER_PASSWORD:?Set CATIZEN_WORKER_PASSWORD in the env file}
+
+  api:
+    environment:
+      CATIZEN_API_WRITES: "1"
+      CATIZEN_FIX_SYNC: ${CATIZEN_FIX_SYNC:-0}
+      # Connects as the separate least-privilege writer, never as the owner.
+      CATIZEN_DATABASE_URL: postgres://catizen_api_writer:${CATIZEN_API_WRITER_PASSWORD:?Set CATIZEN_API_WRITER_PASSWORD in the env file}@postgres:5432/catizen
+      CATIZEN_REGISTRY_SIGNING_KEY_FILE: /run/secrets/registry_signing_key
+      CATIZEN_SELF_SERVE_AUTH: ${CATIZEN_SELF_SERVE_AUTH:-0}
+      CATIZEN_SIE_PROXY: ${CATIZEN_SIE_PROXY:-0}
+      SIE_BASE_URL: ${SIE_BASE_URL:-}
+      SIE_API_KEY: ${SIE_API_KEY:-}
+      SIE_EMBED_MODEL: ${SIE_EMBED_MODEL:-}
+      SIE_RERANK_MODEL: ${SIE_RERANK_MODEL:-}
+      SIE_EXTRACT_MODEL: ${SIE_EXTRACT_MODEL:-}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+    volumes:
+      # Read-only bind so the key keeps the host owner and mode. It must be
+      # readable by the image user (uid 1000). Compose `secrets:` would mount it
+      # root-owned and mode 0400, which the non-root API user cannot read.
+      - "${CATIZEN_REGISTRY_SIGNING_KEY_FILE:?Set CATIZEN_REGISTRY_SIGNING_KEY_FILE to an Ed25519 private key PEM file}:/run/secrets/registry_signing_key:ro"
+    # Replace the base list so only the writable host port is published.
+    ports: !override
+      - "127.0.0.1:${CATIZEN_WRITABLE_API_HOST_PORT:-14110}:4100"
+
+  marketplace:
+    environment:
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      CATIZEN_MARKETPLACE_API_TOKEN: ${CATIZEN_MARKETPLACE_API_TOKEN:-}
+      CATIZEN_MARKETPLACE_API_PUBLIC_URL: http://127.0.0.1:${CATIZEN_WRITABLE_API_HOST_PORT:-14110}
+    ports: !override
+      - "127.0.0.1:${CATIZEN_WRITABLE_MARKETPLACE_HOST_PORT:-14220}:4200"
+
+  worker:
+    build:
+      <<: *app-build
+      target: app
+    image: catizen-app:local
+    working_dir: /app/apps/worker
+    command: ["node", "src/worker.ts"]
+    <<: *hardening
+    restart: unless-stopped
+    environment:
+      # Connects as the separate least-privilege queue role, never as the owner.
+      DATABASE_URL: postgres://catizen_worker:${CATIZEN_WORKER_PASSWORD:?Set CATIZEN_WORKER_PASSWORD in the env file}@postgres:5432/catizen
+      CATIZEN_ORG_ID: ${CATIZEN_ORG_ID:?Set CATIZEN_ORG_ID in the env file}
+      WORKER_ID: ${CATIZEN_WORKER_ID:?Set WORKER_ID in the env file}
+      LEASE_SECONDS: ${CATIZEN_WORKER_LEASE_SECONDS:-60}
+      POLL_MS: ${CATIZEN_WORKER_POLL_MS:-1000}
+      MAX_CONCURRENCY: ${CATIZEN_WORKER_MAX_CONCURRENCY:-2}
+      WORKER_PORT: "4300"
+      # Rootless Docker maps the mounted files to a different uid than the
+      # container user, which makes git report dubious ownership. The worker can
+      # only read the operator-approved, read-only repo mounts, so trust them.
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: "*"
+      # Only these approved directories are visible to check jobs, and they are
+      # mounted read-only. The defaults are empty directories in this repository.
+      WORKER_REPO_ROOTS: /srv/repos
+      WORKER_LOCK_ROOTS: /srv/locks
+    volumes:
+      - "${CATIZEN_WORKER_REPO_ROOT_HOST:-./worker-mounts/repos}:/srv/repos:ro"
+      - "${CATIZEN_WORKER_LOCK_ROOT_HOST:-./worker-mounts/locks}:/srv/locks:ro"
+    networks:
+      - data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4300/healthz').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M

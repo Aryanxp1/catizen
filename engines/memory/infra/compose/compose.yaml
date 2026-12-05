@@ -1,0 +1,182 @@
+# Catizen local stack: PostgreSQL + pgvector, one-shot migrations, registry API,
+# and marketplace. Only the API and marketplace are published, on 127.0.0.1.
+#
+# Required environment (see .env.example; compose refuses to start without them):
+#   POSTGRES_PASSWORD, CATIZEN_READER_PASSWORD
+#
+# Usage (from the repository root):
+#   docker compose -f infra/compose/compose.yaml --env-file infra/compose/.env up -d --build --wait
+
+name: catizen
+
+x-app-build: &app-build
+  context: ../..
+  dockerfile: infra/compose/Dockerfile
+  network: host
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  init: true
+  tmpfs:
+    - /tmp
+
+services:
+  postgres:
+    image: pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    # Run as the image's postgres user so the entrypoint does not need root,
+    # chown, or setuid, which cap_drop: ALL removes.
+    user: "999:999"
+    <<: *hardening
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: catizen_owner
+      POSTGRES_DB: catizen
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in infra/compose/.env (see .env.example)}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=scram-sha-256"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    tmpfs:
+      - /tmp
+      - /var/run/postgresql
+    # No host port: reachable only on the internal data network.
+    networks:
+      - data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U catizen_owner -d catizen"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 1G
+
+  migrate:
+    build:
+      <<: *app-build
+      target: migrate
+    image: catizen-migrate:local
+    <<: *hardening
+    # One-shot: applies infra/db migrations and provisions the reader role.
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: catizen_owner
+      PGDATABASE: catizen
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in infra/compose/.env (see .env.example)}
+      CATIZEN_READER_PASSWORD: ${CATIZEN_READER_PASSWORD:?Set CATIZEN_READER_PASSWORD in infra/compose/.env (see .env.example)}
+    networks:
+      - data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+  api:
+    build:
+      <<: *app-build
+      target: app
+    image: catizen-app:local
+    working_dir: /app/apps/api
+    command: ["node", "src/server.ts"]
+    <<: *hardening
+    restart: unless-stopped
+    environment:
+      CATIZEN_API_HOST: 0.0.0.0
+      CATIZEN_API_PORT: "4100"
+      # Connects as the least-privilege reader created by migrate.
+      # The reader password must be URL-safe (hex or alphanumeric).
+      CATIZEN_DATABASE_URL: postgres://catizen_registry_reader:${CATIZEN_READER_PASSWORD:?Set CATIZEN_READER_PASSWORD in infra/compose/.env (see .env.example)}@postgres:5432/catizen
+    ports:
+      - "127.0.0.1:${CATIZEN_API_HOST_PORT:-4100}:4100"
+    networks:
+      - data
+      - edge
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4100/healthz').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+  marketplace:
+    build:
+      <<: *app-build
+      target: app
+    image: catizen-app:local
+    working_dir: /app/apps/marketplace
+    command: ["node", "src/server.ts"]
+    <<: *hardening
+    restart: unless-stopped
+    environment:
+      # Listen on all container interfaces; the host publishes it on 127.0.0.1 only.
+      CATIZEN_MARKETPLACE_HOST: 0.0.0.0
+      CATIZEN_MARKETPLACE_PORT: "4200"
+      CATIZEN_API_URL: http://api:4100
+    ports:
+      - "127.0.0.1:${CATIZEN_MARKETPLACE_HOST_PORT:-4200}:4200"
+    networks:
+      - edge
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4200/').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+  # Background worker placeholder: disabled by default (profile "worker").
+  # Enable it only after apps/worker defines its entrypoint, image, and env.
+  # worker:
+  #   profiles: ["worker"]
+  #   build:
+  #     <<: *app-build
+  #     target: app
+  #   image: catizen-app:local
+  #   <<: *hardening
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #     migrate:
+  #       condition: service_completed_successfully
+  #   deploy:
+  #     resources:
+  #       limits:
+  #         cpus: "0.5"
+  #         memory: 256M
+
+volumes:
+  pgdata:
+
+networks:
+  # No external route: database, migrations, and API backend traffic only.
+  data:
+    internal: true
+  edge: {}

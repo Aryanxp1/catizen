@@ -1,0 +1,16 @@
+# BuildKit reads this file in preference to the root .dockerignore, so it repeats
+# the root exclusions and adds the paths this stack never needs.
+.git
+.unlazy
+.catizen
+docs
+fixtures
+.github
+infra/examples
+infra/compose/backups
+**/node_modules
+**/dist
+**/.next
+**/*.tsbuildinfo
+**/.env
+**/.env.*
