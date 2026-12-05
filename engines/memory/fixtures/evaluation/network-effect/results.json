@@ -1,0 +1,181 @@
+{
+  "schema": "catizen.network-effect-eval-result/v1",
+  "generatedAt": "2026-12-06T16:48:09.360Z",
+  "node": "v26.8.2",
+  "setup": {
+    "repositories": 4,
+    "contract": "catizen.contract/read-through-cache-stale-completion/v1",
+    "syncServer": "loopback HTTP; apps/api fix-sync parsers and exploration-ledger contract; in-memory storage",
+    "seeds": {
+      "origin": 7,
+      "cli": 1
+    },
+    "limits": {
+      "ledgerRuns": 30,
+      "cliRuns": 60,
+      "budgetMs": 60000
+    }
+  },
+  "before": {
+    "peer": {
+      "enrolled": false,
+      "networkFixes": 0,
+      "advisories": 0,
+      "routineGuard": {
+        "exitCode": 0,
+        "protections": 0
+      },
+      "discoveries": 0,
+      "manualSearch": {
+        "status": "DISCOVERED",
+        "runs": 60,
+        "runsToDetection": 52,
+        "durationMs": 9072
+      }
+    },
+    "exception": {
+      "advisories": 0
+    },
+    "healthy": {
+      "advisories": 0
+    }
+  },
+  "after": {
+    "peer": {
+      "advisories": [
+        {
+          "fixId": "sha256:ea924309191004ac8292815460324c5f6ea1923b20c0f406cef461b069c3aedd",
+          "catizen_ops": "LIKELY_APPLICABLE",
+          "score": 8.5,
+          "families": [
+            "concurrency",
+            "caching"
+          ]
+        }
+      ],
+      "operators": [
+        "reorder",
+        "timing",
+        "duplicate",
+        "latency_inversion",
+        "state_transition"
+      ],
+      "exploration": {
+        "status": "DISCOVERED",
+        "runs": 60,
+        "discoveries": 1
+      },
+      "runsToDetection": 8,
+      "cliExitCode": 1,
+      "publishToCompletionMs": 10067,
+      "propagateAndCheckMs": 10050,
+      "guardBeforeRepair": {
+        "exitCode": 1,
+        "status": "FAIL"
+      },
+      "guardAfterRepair": {
+        "exitCode": 0,
+        "status": "CACHED_PASS"
+      },
+      "outcome": {
+        "helped": 1
+      }
+    },
+    "exception": {
+      "advisories": 1,
+      "exploration": "NO_DISCOVERY",
+      "rejections": {
+        "architectural_exception": 1
+      },
+      "failedCount": 0,
+      "retired": false,
+      "applicability": {
+        "before": 0.86,
+        "after": 0.86,
+        "catizen_opsBefore": "NOT_APPLICABLE",
+        "catizen_opsAfter": "NOT_APPLICABLE"
+      },
+      "propagationScore": {
+        "before": 8.75,
+        "after": 8.75
+      },
+      "reasonAdded": null
+    },
+    "healthy": {
+      "networkAdvisories": 0,
+      "corpusCandidates": 270,
+      "corpusMatches": 1,
+      "corpusMatchedFixes": [
+        {
+          "id": "sha256:6651211534dd44fe28cb8f0f8b8a0fcbede06556a9d55fae50ce5e04bfc7d4a7",
+          "title": "res.send() added Content-Length even when Transfer-Encoding was already set",
+          "repo": "expressjs/express"
+        }
+      ]
+    },
+    "origin": {
+      "fixId": "sha256:ea924309191004ac8292815460324c5f6ea1923b20c0f406cef461b069c3aedd",
+      "reproductions": 2,
+      "failedBeforeFix": 6,
+      "passedAfterFix": 6,
+      "helpedAfterSync": 1
+    }
+  },
+  "graph": {
+    "nodes": 16,
+    "edges": 24,
+    "edgeKinds": {
+      "exhibits": 1,
+      "belongs_to": 3,
+      "transfer_rejected": 3,
+      "observed_in": 1,
+      "evidence": 1,
+      "verified_as": 2,
+      "guards": 2,
+      "variant_of": 6,
+      "protected_by": 2,
+      "discovered": 3
+    },
+    "caching": {
+      "family": "caching",
+      "fixes": 1,
+      "mechanisms": 0,
+      "verifiedReuse": 1,
+      "protections": 2,
+      "discoveries": 2,
+      "rejectedTransfers": 1,
+      "gap": null
+    },
+    "linkedUnderOneFamily": true
+  },
+  "ledger": {
+    "schedulesPublishedByOrigin": 30,
+    "baselineRuns": 29,
+    "redundantWithoutLedger": 8,
+    "redundantWithLedger": 0,
+    "redundantRunsAvoidedPct": 27.5862,
+    "baselineMs": 3098,
+    "coordinatedRuns": 29,
+    "coordinatedMs": 3402,
+    "alreadyKnownSignatures": 0
+  },
+  "metrics": {
+    "detectionRate": {
+      "beforeRoutine": 0,
+      "beforeManualSearch": 1,
+      "afterEnrollment": 1,
+      "of": 1
+    },
+    "falsePositives": {
+      "healthyNetworkAdvisories": 0,
+      "healthyCorpusRate": 0.0037
+    }
+  },
+  "caveats": [
+    "Sync server storage is in memory; the real apps/api routes were not run against PostgreSQL in this harness.",
+    "Repair patches are scripted by this file and not produced by a model; the check that gates them is a discovered regression test.",
+    "Ledger redundancy is measured with identical seeds and identical operation vocabularies. Different seeds produce disjoint schedule digests by construction.",
+    "Latency values are wall-clock on the machine that ran the harness; counts and catizen_opss are deterministic.",
+    "The ledger key is a contract id shared by the two repositories; the discover CLI does not yet expose --contract."
+  ]
+}

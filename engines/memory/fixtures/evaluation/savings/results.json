@@ -1,0 +1,1822 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "measuredAt": "2026-12-05T14:16:39.086Z",
+    "model": "haiku",
+    "arms": [
+      "A",
+      "B",
+      "C",
+      "C2"
+    ],
+    "reps": 3,
+    "concurrency": 1,
+    "maxBudgetUsd": 1,
+    "timeoutMs": 900000,
+    "retrieval": {
+      "backend": "local-sie",
+      "baseUrl": "http://127.0.0.1:18080",
+      "embedModel": "sentence-transformers/all-MiniLM-L6-v2",
+      "rerankModel": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    },
+    "seed": {
+      "savedCount": 58,
+      "totalJsCommunity": 55
+    },
+    "totalRuns": 20,
+    "totalSpendUsd": 0.20820275000000005,
+    "publishedMetricsOnly": true
+  },
+  "aggregate": {
+    "byArm": {
+      "A": {
+        "n": 6,
+        "passes": 6,
+        "passRate": 1,
+        "totalTokens": {
+          "n": 6,
+          "median": 250016,
+          "min": 199690,
+          "max": 278881,
+          "mean": 245468.83333333334
+        },
+        "uncachedTokens": {
+          "n": 6,
+          "median": 30086,
+          "min": 28405,
+          "max": 32993,
+          "mean": 30323
+        },
+        "inputTokens": {
+          "n": 6,
+          "median": 15,
+          "min": 12,
+          "max": 16,
+          "mean": 14.666666666666666
+        },
+        "outputTokens": {
+          "n": 6,
+          "median": 3610,
+          "min": 3012,
+          "max": 4271,
+          "mean": 3626
+        },
+        "cacheReadTokens": {
+          "n": 6,
+          "median": 219655.5,
+          "min": 169404,
+          "max": 245888,
+          "mean": 215145.83333333334
+        },
+        "cacheWriteTokens": {
+          "n": 6,
+          "median": 26478,
+          "min": 25379,
+          "max": 28706,
+          "mean": 26682.333333333332
+        },
+        "costUsd": {
+          "n": 6,
+          "median": 0.009463815,
+          "min": 0.008722410000000002,
+          "max": 0.01048798,
+          "mean": 0.009444741666666668
+        },
+        "wallMs": {
+          "n": 6,
+          "median": 23471.5,
+          "min": 20171,
+          "max": 33868,
+          "mean": 24647
+        },
+        "turns": {
+          "n": 6,
+          "median": 8,
+          "min": 7,
+          "max": 9,
+          "mean": 8
+        },
+        "searchCallRate": 0,
+        "retrievedRightRate": 0,
+        "saveCallRate": 0,
+        "reportOutcomeRate": 0
+      },
+      "B": {
+        "n": 6,
+        "passes": 6,
+        "passRate": 1,
+        "totalTokens": {
+          "n": 6,
+          "median": 230545,
+          "min": 211902,
+          "max": 373183,
+          "mean": 265559
+        },
+        "uncachedTokens": {
+          "n": 6,
+          "median": 33339,
+          "min": 32006,
+          "max": 36445,
+          "mean": 33839.5
+        },
+        "inputTokens": {
+          "n": 6,
+          "median": 13,
+          "min": 12,
+          "max": 20,
+          "mean": 14.666666666666666
+        },
+        "outputTokens": {
+          "n": 6,
+          "median": 3734,
+          "min": 3276,
+          "max": 4814,
+          "mean": 3920.1666666666665
+        },
+        "cacheReadTokens": {
+          "n": 6,
+          "median": 197804.5,
+          "min": 179896,
+          "max": 336738,
+          "mean": 231719.5
+        },
+        "cacheWriteTokens": {
+          "n": 6,
+          "median": 29687.5,
+          "min": 28272,
+          "max": 31611,
+          "mean": 29904.666666666668
+        },
+        "costUsd": {
+          "n": 6,
+          "median": 0.009790895,
+          "min": 0.00932066,
+          "max": 0.012249379999999999,
+          "mean": 0.010403611666666665
+        },
+        "wallMs": {
+          "n": 6,
+          "median": 23608,
+          "min": 20904,
+          "max": 41904,
+          "mean": 26886.833333333332
+        },
+        "turns": {
+          "n": 6,
+          "median": 11,
+          "min": 10,
+          "max": 17,
+          "mean": 12.333333333333334
+        },
+        "searchCallRate": 1,
+        "retrievedRightRate": 1,
+        "saveCallRate": 0,
+        "reportOutcomeRate": 1
+      },
+      "C": {
+        "n": 5,
+        "passes": 5,
+        "passRate": 1,
+        "totalTokens": {
+          "n": 5,
+          "median": 281837,
+          "min": 249775,
+          "max": 446331,
+          "mean": 302963.2
+        },
+        "uncachedTokens": {
+          "n": 5,
+          "median": 34822,
+          "min": 33473,
+          "max": 39151,
+          "mean": 35366.2
+        },
+        "inputTokens": {
+          "n": 5,
+          "median": 16,
+          "min": 14,
+          "max": 24,
+          "mean": 16.8
+        },
+        "outputTokens": {
+          "n": 5,
+          "median": 4883,
+          "min": 4152,
+          "max": 6499,
+          "mean": 5094.6
+        },
+        "cacheReadTokens": {
+          "n": 5,
+          "median": 246771,
+          "min": 214953,
+          "max": 407180,
+          "mean": 267597
+        },
+        "cacheWriteTokens": {
+          "n": 5,
+          "median": 29925,
+          "min": 29305,
+          "max": 32628,
+          "mean": 30254.8
+        },
+        "costUsd": {
+          "n": 5,
+          "median": 0.01072073,
+          "min": 0.01048978,
+          "max": 0.013992600000000001,
+          "mean": 0.01141895
+        },
+        "wallMs": {
+          "n": 5,
+          "median": 29578,
+          "min": 26143,
+          "max": 41095,
+          "mean": 30918.2
+        },
+        "turns": {
+          "n": 5,
+          "median": 12,
+          "min": 11,
+          "max": 15,
+          "mean": 12.4
+        },
+        "searchCallRate": 1,
+        "retrievedRightRate": 0,
+        "saveCallRate": 1,
+        "reportOutcomeRate": 0
+      },
+      "C2": {
+        "n": 3,
+        "passes": 3,
+        "passRate": 1,
+        "totalTokens": {
+          "n": 3,
+          "median": 287580,
+          "min": 173875,
+          "max": 332637,
+          "mean": 264697.3333333333
+        },
+        "uncachedTokens": {
+          "n": 3,
+          "median": 34880,
+          "min": 32072,
+          "max": 37502,
+          "mean": 34818
+        },
+        "inputTokens": {
+          "n": 3,
+          "median": 16,
+          "min": 10,
+          "max": 18,
+          "mean": 14.666666666666666
+        },
+        "outputTokens": {
+          "n": 3,
+          "median": 4631,
+          "min": 3246,
+          "max": 4757,
+          "mean": 4211.333333333333
+        },
+        "cacheReadTokens": {
+          "n": 3,
+          "median": 252700,
+          "min": 141803,
+          "max": 295135,
+          "mean": 229879.33333333334
+        },
+        "cacheWriteTokens": {
+          "n": 3,
+          "median": 30233,
+          "min": 28816,
+          "max": 32727,
+          "mean": 30592
+        },
+        "costUsd": {
+          "n": 3,
+          "median": 0.011033999999999999,
+          "min": 0.008956030000000002,
+          "max": 0.012027850000000001,
+          "mean": 0.010672626666666666
+        },
+        "wallMs": {
+          "n": 3,
+          "median": 29833,
+          "min": 20808,
+          "max": 30079,
+          "mean": 26906.666666666668
+        },
+        "turns": {
+          "n": 3,
+          "median": 13,
+          "min": 10,
+          "max": 14,
+          "mean": 12.333333333333334
+        },
+        "searchCallRate": 1,
+        "retrievedRightRate": 1,
+        "saveCallRate": 0,
+        "reportOutcomeRate": 1
+      }
+    },
+    "comparisons": {
+      "B vs A (Warm Memory vs Control)": {
+        "totalTokensSavingsPct": 7.787901574299245,
+        "uncachedTokensSavingsPct": -10.812337964501761,
+        "costSavingsPct": -3.4561115152821604,
+        "wallMsSavingsPct": -0.5815563555801717
+      },
+      "C2 vs A (Teammate Reuse vs Control)": {
+        "totalTokensSavingsPct": -15.024638423140917,
+        "uncachedTokensSavingsPct": -15.934321611380708,
+        "costSavingsPct": -16.59145915257217,
+        "wallMsSavingsPct": -27.103082461708883
+      },
+      "C vs A (Cold Search+Save vs Control)": {
+        "totalTokensSavingsPct": -12.727585434532191,
+        "uncachedTokensSavingsPct": -15.741540916040684,
+        "costSavingsPct": -13.281271876088017,
+        "wallMsSavingsPct": -26.016658500734934
+      }
+    }
+  },
+  "aggregateByKind": {
+    "real-repo": {
+      "byArm": {},
+      "comparisons": {}
+    },
+    "bench-fixture": {
+      "byArm": {
+        "A": {
+          "n": 6,
+          "passes": 6,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 6,
+            "median": 250016,
+            "min": 199690,
+            "max": 278881,
+            "mean": 245468.83333333334
+          },
+          "uncachedTokens": {
+            "n": 6,
+            "median": 30086,
+            "min": 28405,
+            "max": 32993,
+            "mean": 30323
+          },
+          "inputTokens": {
+            "n": 6,
+            "median": 15,
+            "min": 12,
+            "max": 16,
+            "mean": 14.666666666666666
+          },
+          "outputTokens": {
+            "n": 6,
+            "median": 3610,
+            "min": 3012,
+            "max": 4271,
+            "mean": 3626
+          },
+          "cacheReadTokens": {
+            "n": 6,
+            "median": 219655.5,
+            "min": 169404,
+            "max": 245888,
+            "mean": 215145.83333333334
+          },
+          "cacheWriteTokens": {
+            "n": 6,
+            "median": 26478,
+            "min": 25379,
+            "max": 28706,
+            "mean": 26682.333333333332
+          },
+          "costUsd": {
+            "n": 6,
+            "median": 0.009463815,
+            "min": 0.008722410000000002,
+            "max": 0.01048798,
+            "mean": 0.009444741666666668
+          },
+          "wallMs": {
+            "n": 6,
+            "median": 23471.5,
+            "min": 20171,
+            "max": 33868,
+            "mean": 24647
+          },
+          "turns": {
+            "n": 6,
+            "median": 8,
+            "min": 7,
+            "max": 9,
+            "mean": 8
+          },
+          "searchCallRate": 0,
+          "retrievedRightRate": 0,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 0
+        },
+        "B": {
+          "n": 6,
+          "passes": 6,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 6,
+            "median": 230545,
+            "min": 211902,
+            "max": 373183,
+            "mean": 265559
+          },
+          "uncachedTokens": {
+            "n": 6,
+            "median": 33339,
+            "min": 32006,
+            "max": 36445,
+            "mean": 33839.5
+          },
+          "inputTokens": {
+            "n": 6,
+            "median": 13,
+            "min": 12,
+            "max": 20,
+            "mean": 14.666666666666666
+          },
+          "outputTokens": {
+            "n": 6,
+            "median": 3734,
+            "min": 3276,
+            "max": 4814,
+            "mean": 3920.1666666666665
+          },
+          "cacheReadTokens": {
+            "n": 6,
+            "median": 197804.5,
+            "min": 179896,
+            "max": 336738,
+            "mean": 231719.5
+          },
+          "cacheWriteTokens": {
+            "n": 6,
+            "median": 29687.5,
+            "min": 28272,
+            "max": 31611,
+            "mean": 29904.666666666668
+          },
+          "costUsd": {
+            "n": 6,
+            "median": 0.009790895,
+            "min": 0.00932066,
+            "max": 0.012249379999999999,
+            "mean": 0.010403611666666665
+          },
+          "wallMs": {
+            "n": 6,
+            "median": 23608,
+            "min": 20904,
+            "max": 41904,
+            "mean": 26886.833333333332
+          },
+          "turns": {
+            "n": 6,
+            "median": 11,
+            "min": 10,
+            "max": 17,
+            "mean": 12.333333333333334
+          },
+          "searchCallRate": 1,
+          "retrievedRightRate": 1,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 1
+        },
+        "C": {
+          "n": 5,
+          "passes": 5,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 5,
+            "median": 281837,
+            "min": 249775,
+            "max": 446331,
+            "mean": 302963.2
+          },
+          "uncachedTokens": {
+            "n": 5,
+            "median": 34822,
+            "min": 33473,
+            "max": 39151,
+            "mean": 35366.2
+          },
+          "inputTokens": {
+            "n": 5,
+            "median": 16,
+            "min": 14,
+            "max": 24,
+            "mean": 16.8
+          },
+          "outputTokens": {
+            "n": 5,
+            "median": 4883,
+            "min": 4152,
+            "max": 6499,
+            "mean": 5094.6
+          },
+          "cacheReadTokens": {
+            "n": 5,
+            "median": 246771,
+            "min": 214953,
+            "max": 407180,
+            "mean": 267597
+          },
+          "cacheWriteTokens": {
+            "n": 5,
+            "median": 29925,
+            "min": 29305,
+            "max": 32628,
+            "mean": 30254.8
+          },
+          "costUsd": {
+            "n": 5,
+            "median": 0.01072073,
+            "min": 0.01048978,
+            "max": 0.013992600000000001,
+            "mean": 0.01141895
+          },
+          "wallMs": {
+            "n": 5,
+            "median": 29578,
+            "min": 26143,
+            "max": 41095,
+            "mean": 30918.2
+          },
+          "turns": {
+            "n": 5,
+            "median": 12,
+            "min": 11,
+            "max": 15,
+            "mean": 12.4
+          },
+          "searchCallRate": 1,
+          "retrievedRightRate": 0,
+          "saveCallRate": 1,
+          "reportOutcomeRate": 0
+        },
+        "C2": {
+          "n": 3,
+          "passes": 3,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 3,
+            "median": 287580,
+            "min": 173875,
+            "max": 332637,
+            "mean": 264697.3333333333
+          },
+          "uncachedTokens": {
+            "n": 3,
+            "median": 34880,
+            "min": 32072,
+            "max": 37502,
+            "mean": 34818
+          },
+          "inputTokens": {
+            "n": 3,
+            "median": 16,
+            "min": 10,
+            "max": 18,
+            "mean": 14.666666666666666
+          },
+          "outputTokens": {
+            "n": 3,
+            "median": 4631,
+            "min": 3246,
+            "max": 4757,
+            "mean": 4211.333333333333
+          },
+          "cacheReadTokens": {
+            "n": 3,
+            "median": 252700,
+            "min": 141803,
+            "max": 295135,
+            "mean": 229879.33333333334
+          },
+          "cacheWriteTokens": {
+            "n": 3,
+            "median": 30233,
+            "min": 28816,
+            "max": 32727,
+            "mean": 30592
+          },
+          "costUsd": {
+            "n": 3,
+            "median": 0.011033999999999999,
+            "min": 0.008956030000000002,
+            "max": 0.012027850000000001,
+            "mean": 0.010672626666666666
+          },
+          "wallMs": {
+            "n": 3,
+            "median": 29833,
+            "min": 20808,
+            "max": 30079,
+            "mean": 26906.666666666668
+          },
+          "turns": {
+            "n": 3,
+            "median": 13,
+            "min": 10,
+            "max": 14,
+            "mean": 12.333333333333334
+          },
+          "searchCallRate": 1,
+          "retrievedRightRate": 1,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 1
+        }
+      },
+      "comparisons": {
+        "B vs A (Warm Memory vs Control)": {
+          "totalTokensSavingsPct": 7.787901574299245,
+          "uncachedTokensSavingsPct": -10.812337964501761,
+          "costSavingsPct": -3.4561115152821604,
+          "wallMsSavingsPct": -0.5815563555801717
+        },
+        "C2 vs A (Teammate Reuse vs Control)": {
+          "totalTokensSavingsPct": -15.024638423140917,
+          "uncachedTokensSavingsPct": -15.934321611380708,
+          "costSavingsPct": -16.59145915257217,
+          "wallMsSavingsPct": -27.103082461708883
+        },
+        "C vs A (Cold Search+Save vs Control)": {
+          "totalTokensSavingsPct": -12.727585434532191,
+          "uncachedTokensSavingsPct": -15.741540916040684,
+          "costSavingsPct": -13.281271876088017,
+          "wallMsSavingsPct": -26.016658500734934
+        }
+      }
+    }
+  },
+  "perCase": [
+    {
+      "caseId": "http-negative-timeout",
+      "caseKind": "bench-fixture",
+      "repoName": "axios/axios (modeled)",
+      "byArm": {
+        "A": {
+          "n": 3,
+          "passes": 3,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 3,
+            "median": 234487,
+            "min": 199690,
+            "max": 278881,
+            "mean": 237686
+          },
+          "uncachedTokens": {
+            "n": 3,
+            "median": 30835,
+            "min": 30286,
+            "max": 32993,
+            "mean": 31371.333333333332
+          },
+          "inputTokens": {
+            "n": 3,
+            "median": 14,
+            "min": 12,
+            "max": 16,
+            "mean": 14
+          },
+          "outputTokens": {
+            "n": 3,
+            "median": 3917,
+            "min": 3499,
+            "max": 4271,
+            "mean": 3895.6666666666665
+          },
+          "cacheReadTokens": {
+            "n": 3,
+            "median": 203652,
+            "min": 169404,
+            "max": 245888,
+            "mean": 206314.66666666666
+          },
+          "cacheWriteTokens": {
+            "n": 3,
+            "median": 26904,
+            "min": 26775,
+            "max": 28706,
+            "mean": 27461.666666666668
+          },
+          "costUsd": {
+            "n": 3,
+            "median": 0.00952052,
+            "min": 0.008943040000000001,
+            "max": 0.01048798,
+            "mean": 0.009650513333333333
+          },
+          "wallMs": {
+            "n": 3,
+            "median": 24861,
+            "min": 22039,
+            "max": 33868,
+            "mean": 26922.666666666668
+          },
+          "turns": {
+            "n": 3,
+            "median": 8,
+            "min": 7,
+            "max": 9,
+            "mean": 8
+          },
+          "searchCallRate": 0,
+          "retrievedRightRate": 0,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 0
+        },
+        "B": {
+          "n": 3,
+          "passes": 3,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 3,
+            "median": 333230,
+            "min": 214694,
+            "max": 373183,
+            "mean": 307035.6666666667
+          },
+          "uncachedTokens": {
+            "n": 3,
+            "median": 35871,
+            "min": 33444,
+            "max": 36445,
+            "mean": 35253.333333333336
+          },
+          "inputTokens": {
+            "n": 3,
+            "median": 18,
+            "min": 12,
+            "max": 20,
+            "mean": 16.666666666666668
+          },
+          "outputTokens": {
+            "n": 3,
+            "median": 4401,
+            "min": 3717,
+            "max": 4814,
+            "mean": 4310.666666666667
+          },
+          "cacheReadTokens": {
+            "n": 3,
+            "median": 297359,
+            "min": 181250,
+            "max": 336738,
+            "mean": 271782.3333333333
+          },
+          "cacheWriteTokens": {
+            "n": 3,
+            "median": 31452,
+            "min": 29715,
+            "max": 31611,
+            "mean": 30926
+          },
+          "costUsd": {
+            "n": 3,
+            "median": 0.01160959,
+            "min": 0.009766,
+            "max": 0.012249379999999999,
+            "mean": 0.011208323333333332
+          },
+          "wallMs": {
+            "n": 3,
+            "median": 28738,
+            "min": 24478,
+            "max": 41904,
+            "mean": 31706.666666666668
+          },
+          "turns": {
+            "n": 3,
+            "median": 15,
+            "min": 11,
+            "max": 17,
+            "mean": 14.333333333333334
+          },
+          "searchCallRate": 1,
+          "retrievedRightRate": 1,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 1
+        },
+        "C": {
+          "n": 3,
+          "passes": 3,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 3,
+            "median": 251357,
+            "min": 249775,
+            "max": 446331,
+            "mean": 315821
+          },
+          "uncachedTokens": {
+            "n": 3,
+            "median": 34822,
+            "min": 34319,
+            "max": 39151,
+            "mean": 36097.333333333336
+          },
+          "inputTokens": {
+            "n": 3,
+            "median": 14,
+            "min": 14,
+            "max": 24,
+            "mean": 17.333333333333332
+          },
+          "outputTokens": {
+            "n": 3,
+            "median": 4883,
+            "min": 4354,
+            "max": 6499,
+            "mean": 5245.333333333333
+          },
+          "cacheReadTokens": {
+            "n": 3,
+            "median": 217038,
+            "min": 214953,
+            "max": 407180,
+            "mean": 279723.6666666667
+          },
+          "cacheWriteTokens": {
+            "n": 3,
+            "median": 29951,
+            "min": 29925,
+            "max": 32628,
+            "mean": 30834.666666666668
+          },
+          "costUsd": {
+            "n": 3,
+            "median": 0.01072073,
+            "min": 0.01048978,
+            "max": 0.013992600000000001,
+            "mean": 0.011734370000000001
+          },
+          "wallMs": {
+            "n": 3,
+            "median": 29578,
+            "min": 27528,
+            "max": 41095,
+            "mean": 32733.666666666668
+          },
+          "turns": {
+            "n": 3,
+            "median": 13,
+            "min": 11,
+            "max": 15,
+            "mean": 13
+          },
+          "searchCallRate": 1,
+          "retrievedRightRate": 0,
+          "saveCallRate": 1,
+          "reportOutcomeRate": 0
+        },
+        "C2": {
+          "n": 3,
+          "passes": 3,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 3,
+            "median": 287580,
+            "min": 173875,
+            "max": 332637,
+            "mean": 264697.3333333333
+          },
+          "uncachedTokens": {
+            "n": 3,
+            "median": 34880,
+            "min": 32072,
+            "max": 37502,
+            "mean": 34818
+          },
+          "inputTokens": {
+            "n": 3,
+            "median": 16,
+            "min": 10,
+            "max": 18,
+            "mean": 14.666666666666666
+          },
+          "outputTokens": {
+            "n": 3,
+            "median": 4631,
+            "min": 3246,
+            "max": 4757,
+            "mean": 4211.333333333333
+          },
+          "cacheReadTokens": {
+            "n": 3,
+            "median": 252700,
+            "min": 141803,
+            "max": 295135,
+            "mean": 229879.33333333334
+          },
+          "cacheWriteTokens": {
+            "n": 3,
+            "median": 30233,
+            "min": 28816,
+            "max": 32727,
+            "mean": 30592
+          },
+          "costUsd": {
+            "n": 3,
+            "median": 0.011033999999999999,
+            "min": 0.008956030000000002,
+            "max": 0.012027850000000001,
+            "mean": 0.010672626666666666
+          },
+          "wallMs": {
+            "n": 3,
+            "median": 29833,
+            "min": 20808,
+            "max": 30079,
+            "mean": 26906.666666666668
+          },
+          "turns": {
+            "n": 3,
+            "median": 13,
+            "min": 10,
+            "max": 14,
+            "mean": 12.333333333333334
+          },
+          "searchCallRate": 1,
+          "retrievedRightRate": 1,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 1
+        }
+      }
+    },
+    {
+      "caseId": "fastify-string-false-option",
+      "caseKind": "bench-fixture",
+      "repoName": "fastify/fastify (modeled)",
+      "byArm": {
+        "A": {
+          "n": 3,
+          "passes": 3,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 3,
+            "median": 265545,
+            "min": 228436,
+            "max": 265774,
+            "mean": 253251.66666666666
+          },
+          "uncachedTokens": {
+            "n": 3,
+            "median": 29533,
+            "min": 28405,
+            "max": 29886,
+            "mean": 29274.666666666668
+          },
+          "inputTokens": {
+            "n": 3,
+            "median": 16,
+            "min": 14,
+            "max": 16,
+            "mean": 15.333333333333334
+          },
+          "outputTokens": {
+            "n": 3,
+            "median": 3336,
+            "min": 3012,
+            "max": 3721,
+            "mean": 3356.3333333333335
+          },
+          "cacheReadTokens": {
+            "n": 3,
+            "median": 235659,
+            "min": 200031,
+            "max": 236241,
+            "mean": 223977
+          },
+          "cacheWriteTokens": {
+            "n": 3,
+            "median": 26149,
+            "min": 25379,
+            "max": 26181,
+            "mean": 25903
+          },
+          "costUsd": {
+            "n": 3,
+            "median": 0.009407110000000002,
+            "min": 0.008722410000000002,
+            "max": 0.009587390000000001,
+            "mean": 0.00923897
+          },
+          "wallMs": {
+            "n": 3,
+            "median": 22589,
+            "min": 20171,
+            "max": 24354,
+            "mean": 22371.333333333332
+          },
+          "turns": {
+            "n": 3,
+            "median": 8,
+            "min": 8,
+            "max": 8,
+            "mean": 8
+          },
+          "searchCallRate": 0,
+          "retrievedRightRate": 0,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 0
+        },
+        "B": {
+          "n": 3,
+          "passes": 3,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 3,
+            "median": 213949,
+            "min": 211902,
+            "max": 246396,
+            "mean": 224082.33333333334
+          },
+          "uncachedTokens": {
+            "n": 3,
+            "median": 32037,
+            "min": 32006,
+            "max": 33234,
+            "mean": 32425.666666666668
+          },
+          "inputTokens": {
+            "n": 3,
+            "median": 12,
+            "min": 12,
+            "max": 14,
+            "mean": 12.666666666666666
+          },
+          "outputTokens": {
+            "n": 3,
+            "median": 3562,
+            "min": 3276,
+            "max": 3751,
+            "mean": 3529.6666666666665
+          },
+          "cacheReadTokens": {
+            "n": 3,
+            "median": 180715,
+            "min": 179896,
+            "max": 214359,
+            "mean": 191656.66666666666
+          },
+          "cacheWriteTokens": {
+            "n": 3,
+            "median": 28718,
+            "min": 28272,
+            "max": 29660,
+            "mean": 28883.333333333332
+          },
+          "costUsd": {
+            "n": 3,
+            "median": 0.009660249999999999,
+            "min": 0.00932066,
+            "max": 0.009815790000000001,
+            "mean": 0.009598899999999999
+          },
+          "wallMs": {
+            "n": 3,
+            "median": 22559,
+            "min": 20904,
+            "max": 22738,
+            "mean": 22067
+          },
+          "turns": {
+            "n": 3,
+            "median": 10,
+            "min": 10,
+            "max": 11,
+            "mean": 10.333333333333334
+          },
+          "searchCallRate": 1,
+          "retrievedRightRate": 1,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 1
+        },
+        "C": {
+          "n": 2,
+          "passes": 2,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 2,
+            "median": 283676.5,
+            "min": 281837,
+            "max": 285516,
+            "mean": 283676.5
+          },
+          "uncachedTokens": {
+            "n": 2,
+            "median": 34269.5,
+            "min": 33473,
+            "max": 35066,
+            "mean": 34269.5
+          },
+          "inputTokens": {
+            "n": 2,
+            "median": 16,
+            "min": 16,
+            "max": 16,
+            "mean": 16
+          },
+          "outputTokens": {
+            "n": 2,
+            "median": 4868.5,
+            "min": 4152,
+            "max": 5585,
+            "mean": 4868.5
+          },
+          "cacheReadTokens": {
+            "n": 2,
+            "median": 249407,
+            "min": 246771,
+            "max": 252043,
+            "mean": 249407
+          },
+          "cacheWriteTokens": {
+            "n": 2,
+            "median": 29385,
+            "min": 29305,
+            "max": 29465,
+            "mean": 29385
+          },
+          "costUsd": {
+            "n": 2,
+            "median": 0.01094582,
+            "min": 0.01059793,
+            "max": 0.01129371,
+            "mean": 0.01094582
+          },
+          "wallMs": {
+            "n": 2,
+            "median": 28195,
+            "min": 26143,
+            "max": 30247,
+            "mean": 28195
+          },
+          "turns": {
+            "n": 2,
+            "median": 11.5,
+            "min": 11,
+            "max": 12,
+            "mean": 11.5
+          },
+          "searchCallRate": 1,
+          "retrievedRightRate": 0,
+          "saveCallRate": 1,
+          "reportOutcomeRate": 0
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "caseId": "http-negative-timeout",
+      "caseKind": "bench-fixture",
+      "repoName": "axios/axios (modeled)",
+      "arm": "A",
+      "rep": 1,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 33868,
+      "harnessWallMs": 37162,
+      "durationApiMs": 30284,
+      "turns": 9,
+      "costUsd": 0.01048798,
+      "tokens": {
+        "input": 16,
+        "output": 4271,
+        "cacheRead": 245888,
+        "cacheWrite": 28706,
+        "uncached": 32993,
+        "total": 278881
+      },
+      "searchCalled": false,
+      "retrievedRightFix": false,
+      "reportOutcomeCalled": false,
+      "saveCalled": false,
+      "dbFixCountAfter": 0
+    },
+    {
+      "caseId": "http-negative-timeout",
+      "caseKind": "bench-fixture",
+      "repoName": "axios/axios (modeled)",
+      "arm": "B",
+      "rep": 1,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 41904,
+      "harnessWallMs": 45671,
+      "durationApiMs": 37448,
+      "turns": 17,
+      "costUsd": 0.012249379999999999,
+      "tokens": {
+        "input": 20,
+        "output": 4814,
+        "cacheRead": 336738,
+        "cacheWrite": 31611,
+        "uncached": 36445,
+        "total": 373183
+      },
+      "searchCalled": true,
+      "retrievedRightFix": true,
+      "reportOutcomeCalled": true,
+      "saveCalled": false,
+      "dbFixCountAfter": 58
+    },
+    {
+      "caseId": "http-negative-timeout",
+      "caseKind": "bench-fixture",
+      "repoName": "axios/axios (modeled)",
+      "arm": "C",
+      "rep": 1,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 29578,
+      "harnessWallMs": 33255,
+      "durationApiMs": 26532,
+      "turns": 11,
+      "costUsd": 0.01072073,
+      "tokens": {
+        "input": 14,
+        "output": 4883,
+        "cacheRead": 214953,
+        "cacheWrite": 29925,
+        "uncached": 34822,
+        "total": 249775
+      },
+      "searchCalled": true,
+      "retrievedRightFix": false,
+      "reportOutcomeCalled": false,
+      "saveCalled": true,
+      "dbFixCountAfter": 1
+    },
+    {
+      "caseId": "http-negative-timeout",
+      "caseKind": "bench-fixture",
+      "repoName": "axios/axios (modeled)",
+      "arm": "A",
+      "rep": 2,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 24861,
+      "harnessWallMs": 28178,
+      "durationApiMs": 22453,
+      "turns": 7,
+      "costUsd": 0.00952052,
+      "tokens": {
+        "input": 14,
+        "output": 3917,
+        "cacheRead": 203652,
+        "cacheWrite": 26904,
+        "uncached": 30835,
+        "total": 234487
+      },
+      "searchCalled": false,
+      "retrievedRightFix": false,
+      "reportOutcomeCalled": false,
+      "saveCalled": false,
+      "dbFixCountAfter": 0
+    },
+    {
+      "caseId": "http-negative-timeout",
+      "caseKind": "bench-fixture",
+      "repoName": "axios/axios (modeled)",
+      "arm": "B",
+      "rep": 2,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 24478,
+      "harnessWallMs": 28662,
+      "durationApiMs": 21326,
+      "turns": 11,
+      "costUsd": 0.009766,
+      "tokens": {
+        "input": 12,
+        "output": 3717,
+        "cacheRead": 181250,
+        "cacheWrite": 29715,
+        "uncached": 33444,
+        "total": 214694
+      },
+      "searchCalled": true,
+      "retrievedRightFix": true,
+      "reportOutcomeCalled": true,
+      "saveCalled": false,
+      "dbFixCountAfter": 58
+    },
+    {
+      "caseId": "http-negative-timeout",
+      "caseKind": "bench-fixture",
+      "repoName": "axios/axios (modeled)",
+      "arm": "C",
+      "rep": 2,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 41095,
+      "harnessWallMs": 44470,
+      "durationApiMs": 36727,
+      "turns": 15,
+      "costUsd": 0.013992600000000001,
+      "tokens": {
+        "input": 24,
+        "output": 6499,
+        "cacheRead": 407180,
+        "cacheWrite": 32628,
+        "uncached": 39151,
+        "total": 446331
+      },
+      "searchCalled": true,
+      "retrievedRightFix": false,
+      "reportOutcomeCalled": false,
+      "saveCalled": true,
+      "dbFixCountAfter": 1
+    },
+    {
+      "caseId": "http-negative-timeout",
+      "caseKind": "bench-fixture",
+      "repoName": "axios/axios (modeled)",
+      "arm": "A",
+      "rep": 3,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 22039,
+      "harnessWallMs": 25473,
+      "durationApiMs": 19509,
+      "turns": 8,
+      "costUsd": 0.008943040000000001,
+      "tokens": {
+        "input": 12,
+        "output": 3499,
+        "cacheRead": 169404,
+        "cacheWrite": 26775,
+        "uncached": 30286,
+        "total": 199690
+      },
+      "searchCalled": false,
+      "retrievedRightFix": false,
+      "reportOutcomeCalled": false,
+      "saveCalled": false,
+      "dbFixCountAfter": 0
+    },
+    {
+      "caseId": "http-negative-timeout",
+      "caseKind": "bench-fixture",
+      "repoName": "axios/axios (modeled)",
+      "arm": "B",
+      "rep": 3,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 28738,
+      "harnessWallMs": 32475,
+      "durationApiMs": 25443,
+      "turns": 15,
+      "costUsd": 0.01160959,
+      "tokens": {
+        "input": 18,
+        "output": 4401,
+        "cacheRead": 297359,
+        "cacheWrite": 31452,
+        "uncached": 35871,
+        "total": 333230
+      },
+      "searchCalled": true,
+      "retrievedRightFix": true,
+      "reportOutcomeCalled": true,
+      "saveCalled": false,
+      "dbFixCountAfter": 58
+    },
+    {
+      "caseId": "http-negative-timeout",
+      "caseKind": "bench-fixture",
+      "repoName": "axios/axios (modeled)",
+      "arm": "C",
+      "rep": 3,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 27528,
+      "harnessWallMs": 30986,
+      "durationApiMs": 24442,
+      "turns": 13,
+      "costUsd": 0.01048978,
+      "tokens": {
+        "input": 14,
+        "output": 4354,
+        "cacheRead": 217038,
+        "cacheWrite": 29951,
+        "uncached": 34319,
+        "total": 251357
+      },
+      "searchCalled": true,
+      "retrievedRightFix": false,
+      "reportOutcomeCalled": false,
+      "saveCalled": true,
+      "dbFixCountAfter": 1
+    },
+    {
+      "caseId": "http-negative-timeout",
+      "caseKind": "bench-fixture",
+      "repoName": "axios/axios (modeled)",
+      "arm": "C2",
+      "rep": 1,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 20808,
+      "harnessWallMs": 24304,
+      "durationApiMs": 18518,
+      "turns": 10,
+      "costUsd": 0.008956030000000002,
+      "tokens": {
+        "input": 10,
+        "output": 3246,
+        "cacheRead": 141803,
+        "cacheWrite": 28816,
+        "uncached": 32072,
+        "total": 173875
+      },
+      "searchCalled": true,
+      "retrievedRightFix": true,
+      "reportOutcomeCalled": true,
+      "saveCalled": false,
+      "dbFixCountAfter": 1
+    },
+    {
+      "caseId": "http-negative-timeout",
+      "caseKind": "bench-fixture",
+      "repoName": "axios/axios (modeled)",
+      "arm": "C2",
+      "rep": 2,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 29833,
+      "harnessWallMs": 33649,
+      "durationApiMs": 26661,
+      "turns": 14,
+      "costUsd": 0.012027850000000001,
+      "tokens": {
+        "input": 18,
+        "output": 4757,
+        "cacheRead": 295135,
+        "cacheWrite": 32727,
+        "uncached": 37502,
+        "total": 332637
+      },
+      "searchCalled": true,
+      "retrievedRightFix": true,
+      "reportOutcomeCalled": true,
+      "saveCalled": false,
+      "dbFixCountAfter": 1
+    },
+    {
+      "caseId": "http-negative-timeout",
+      "caseKind": "bench-fixture",
+      "repoName": "axios/axios (modeled)",
+      "arm": "C2",
+      "rep": 3,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 30079,
+      "harnessWallMs": 33450,
+      "durationApiMs": 25684,
+      "turns": 13,
+      "costUsd": 0.011033999999999999,
+      "tokens": {
+        "input": 16,
+        "output": 4631,
+        "cacheRead": 252700,
+        "cacheWrite": 30233,
+        "uncached": 34880,
+        "total": 287580
+      },
+      "searchCalled": true,
+      "retrievedRightFix": true,
+      "reportOutcomeCalled": true,
+      "saveCalled": false,
+      "dbFixCountAfter": 1
+    },
+    {
+      "caseId": "fastify-string-false-option",
+      "caseKind": "bench-fixture",
+      "repoName": "fastify/fastify (modeled)",
+      "arm": "A",
+      "rep": 1,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 24354,
+      "harnessWallMs": 27562,
+      "durationApiMs": 20760,
+      "turns": 8,
+      "costUsd": 0.009587390000000001,
+      "tokens": {
+        "input": 16,
+        "output": 3721,
+        "cacheRead": 235659,
+        "cacheWrite": 26149,
+        "uncached": 29886,
+        "total": 265545
+      },
+      "searchCalled": false,
+      "retrievedRightFix": false,
+      "reportOutcomeCalled": false,
+      "saveCalled": false,
+      "dbFixCountAfter": 0
+    },
+    {
+      "caseId": "fastify-string-false-option",
+      "caseKind": "bench-fixture",
+      "repoName": "fastify/fastify (modeled)",
+      "arm": "B",
+      "rep": 1,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 20904,
+      "harnessWallMs": 24409,
+      "durationApiMs": 18574,
+      "turns": 10,
+      "costUsd": 0.00932066,
+      "tokens": {
+        "input": 12,
+        "output": 3276,
+        "cacheRead": 179896,
+        "cacheWrite": 28718,
+        "uncached": 32006,
+        "total": 211902
+      },
+      "searchCalled": true,
+      "retrievedRightFix": true,
+      "reportOutcomeCalled": true,
+      "saveCalled": false,
+      "dbFixCountAfter": 58
+    },
+    {
+      "caseId": "fastify-string-false-option",
+      "caseKind": "bench-fixture",
+      "repoName": "fastify/fastify (modeled)",
+      "arm": "C",
+      "rep": 1,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 26143,
+      "harnessWallMs": 29908,
+      "durationApiMs": 23530,
+      "turns": 11,
+      "costUsd": 0.01059793,
+      "tokens": {
+        "input": 16,
+        "output": 4152,
+        "cacheRead": 252043,
+        "cacheWrite": 29305,
+        "uncached": 33473,
+        "total": 285516
+      },
+      "searchCalled": true,
+      "retrievedRightFix": false,
+      "reportOutcomeCalled": false,
+      "saveCalled": true,
+      "dbFixCountAfter": 1
+    },
+    {
+      "caseId": "fastify-string-false-option",
+      "caseKind": "bench-fixture",
+      "repoName": "fastify/fastify (modeled)",
+      "arm": "A",
+      "rep": 2,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 22589,
+      "harnessWallMs": 26150,
+      "durationApiMs": 19286,
+      "turns": 8,
+      "costUsd": 0.009407110000000002,
+      "tokens": {
+        "input": 16,
+        "output": 3336,
+        "cacheRead": 236241,
+        "cacheWrite": 26181,
+        "uncached": 29533,
+        "total": 265774
+      },
+      "searchCalled": false,
+      "retrievedRightFix": false,
+      "reportOutcomeCalled": false,
+      "saveCalled": false,
+      "dbFixCountAfter": 0
+    },
+    {
+      "caseId": "fastify-string-false-option",
+      "caseKind": "bench-fixture",
+      "repoName": "fastify/fastify (modeled)",
+      "arm": "B",
+      "rep": 2,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 22559,
+      "harnessWallMs": 26058,
+      "durationApiMs": 20775,
+      "turns": 10,
+      "costUsd": 0.009815790000000001,
+      "tokens": {
+        "input": 14,
+        "output": 3751,
+        "cacheRead": 214359,
+        "cacheWrite": 28272,
+        "uncached": 32037,
+        "total": 246396
+      },
+      "searchCalled": true,
+      "retrievedRightFix": true,
+      "reportOutcomeCalled": true,
+      "saveCalled": false,
+      "dbFixCountAfter": 58
+    },
+    {
+      "caseId": "fastify-string-false-option",
+      "caseKind": "bench-fixture",
+      "repoName": "fastify/fastify (modeled)",
+      "arm": "C",
+      "rep": 2,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 30247,
+      "harnessWallMs": 34026,
+      "durationApiMs": 28450,
+      "turns": 12,
+      "costUsd": 0.01129371,
+      "tokens": {
+        "input": 16,
+        "output": 5585,
+        "cacheRead": 246771,
+        "cacheWrite": 29465,
+        "uncached": 35066,
+        "total": 281837
+      },
+      "searchCalled": true,
+      "retrievedRightFix": false,
+      "reportOutcomeCalled": false,
+      "saveCalled": true,
+      "dbFixCountAfter": 1
+    },
+    {
+      "caseId": "fastify-string-false-option",
+      "caseKind": "bench-fixture",
+      "repoName": "fastify/fastify (modeled)",
+      "arm": "A",
+      "rep": 3,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 20171,
+      "harnessWallMs": 23563,
+      "durationApiMs": 17469,
+      "turns": 8,
+      "costUsd": 0.008722410000000002,
+      "tokens": {
+        "input": 14,
+        "output": 3012,
+        "cacheRead": 200031,
+        "cacheWrite": 25379,
+        "uncached": 28405,
+        "total": 228436
+      },
+      "searchCalled": false,
+      "retrievedRightFix": false,
+      "reportOutcomeCalled": false,
+      "saveCalled": false,
+      "dbFixCountAfter": 0
+    },
+    {
+      "caseId": "fastify-string-false-option",
+      "caseKind": "bench-fixture",
+      "repoName": "fastify/fastify (modeled)",
+      "arm": "B",
+      "rep": 3,
+      "pass": true,
+      "existingTestsPassed": true,
+      "hiddenRegressionPassed": true,
+      "timedOut": false,
+      "exitCode": 0,
+      "claudeExitSubtype": "success",
+      "isError": false,
+      "wallMs": 22738,
+      "harnessWallMs": 26350,
+      "durationApiMs": 20014,
+      "turns": 11,
+      "costUsd": 0.009660249999999999,
+      "tokens": {
+        "input": 12,
+        "output": 3562,
+        "cacheRead": 180715,
+        "cacheWrite": 29660,
+        "uncached": 33234,
+        "total": 213949
+      },
+      "searchCalled": true,
+      "retrievedRightFix": true,
+      "reportOutcomeCalled": true,
+      "saveCalled": false,
+      "dbFixCountAfter": 58
+    }
+  ]
+}

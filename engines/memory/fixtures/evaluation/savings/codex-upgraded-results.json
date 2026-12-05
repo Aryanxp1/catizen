@@ -1,0 +1,1328 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "measuredAt": "2026-12-05T17:22:39.002Z",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "codexVersion": "codex-cli 0.167.0",
+    "codexAuthMethod": "Logged in using ChatGPT",
+    "hooksSupported": false,
+    "arms": [
+      "A",
+      "B"
+    ],
+    "caseCount": 3,
+    "reps": 1,
+    "concurrency": 1,
+    "maxBudgetUsd": null,
+    "timeoutMs": 900000,
+    "retrieval": {
+      "backend": "local-sie",
+      "baseUrl": "http://127.0.0.1:18080",
+      "embedModel": "sentence-transformers/all-MiniLM-L6-v2",
+      "rerankModel": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    },
+    "seed": {
+      "savedCount": 5,
+      "totalJsCommunity": 2
+    },
+    "expectedRuns": 6,
+    "totalRuns": 6,
+    "coverageRate": 1,
+    "infraErrorCount": 0,
+    "quotaLimitReached": false,
+    "quotaLimitMessage": null,
+    "totalSpendUsd": null
+  },
+  "aggregate": {
+    "byArm": {
+      "A": {
+        "n": 3,
+        "passes": 3,
+        "failedFixes": 0,
+        "timeouts": 0,
+        "passRate": 1,
+        "totalTokens": {
+          "n": 3,
+          "median": 621701,
+          "min": 396222,
+          "max": 823561,
+          "mean": 613828
+        },
+        "uncachedTokens": {
+          "n": 3,
+          "median": 33925,
+          "min": 15038,
+          "max": 70665,
+          "mean": 39876
+        },
+        "inputTokens": {
+          "n": 3,
+          "median": 618544,
+          "min": 394748,
+          "max": 818615,
+          "mean": 610635.6666666666
+        },
+        "uncachedInputTokens": {
+          "n": 3,
+          "median": 30768,
+          "min": 13564,
+          "max": 65719,
+          "mean": 36683.666666666664
+        },
+        "outputTokens": {
+          "n": 3,
+          "median": 3157,
+          "min": 1474,
+          "max": 4946,
+          "mean": 3192.3333333333335
+        },
+        "cacheReadTokens": {
+          "n": 3,
+          "median": 587776,
+          "min": 381184,
+          "max": 752896,
+          "mean": 573952
+        },
+        "cacheWriteTokens": {
+          "n": 3,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "costUsd": null,
+        "wallMs": {
+          "n": 3,
+          "median": 121306,
+          "min": 118160,
+          "max": 173045,
+          "mean": 137503.66666666666
+        },
+        "turns": {
+          "n": 3,
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "mean": 1
+        },
+        "commandCalls": {
+          "n": 3,
+          "median": 12,
+          "min": 8,
+          "max": 16,
+          "mean": 12
+        },
+        "mcpCallsTotal": 0,
+        "searchCallCount": 0,
+        "saveCallCount": 0,
+        "reportOutcomeCallCount": 0,
+        "searchCallRate": 0,
+        "retrievedRightRate": 0,
+        "saveCallRate": 0,
+        "reportOutcomeRate": 0
+      },
+      "B": {
+        "n": 3,
+        "passes": 3,
+        "failedFixes": 0,
+        "timeouts": 0,
+        "passRate": 1,
+        "totalTokens": {
+          "n": 3,
+          "median": 499454,
+          "min": 322001,
+          "max": 579447,
+          "mean": 466967.3333333333
+        },
+        "uncachedTokens": {
+          "n": 3,
+          "median": 34942,
+          "min": 26871,
+          "max": 35921,
+          "mean": 32578
+        },
+        "inputTokens": {
+          "n": 3,
+          "median": 497485,
+          "min": 320603,
+          "max": 576593,
+          "mean": 464893.6666666667
+        },
+        "uncachedInputTokens": {
+          "n": 3,
+          "median": 32973,
+          "min": 24017,
+          "max": 34523,
+          "mean": 30504.333333333332
+        },
+        "outputTokens": {
+          "n": 3,
+          "median": 1969,
+          "min": 1398,
+          "max": 2854,
+          "mean": 2073.6666666666665
+        },
+        "cacheReadTokens": {
+          "n": 3,
+          "median": 464512,
+          "min": 286080,
+          "max": 552576,
+          "mean": 434389.3333333333
+        },
+        "cacheWriteTokens": {
+          "n": 3,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "costUsd": null,
+        "wallMs": {
+          "n": 3,
+          "median": 120455,
+          "min": 66774,
+          "max": 125431,
+          "mean": 104220
+        },
+        "turns": {
+          "n": 3,
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "mean": 1
+        },
+        "commandCalls": {
+          "n": 3,
+          "median": 15,
+          "min": 11,
+          "max": 19,
+          "mean": 15
+        },
+        "mcpCallsTotal": 3,
+        "searchCallCount": 3,
+        "saveCallCount": 0,
+        "reportOutcomeCallCount": 0,
+        "searchCallRate": 1,
+        "retrievedRightRate": 1,
+        "saveCallRate": 0,
+        "reportOutcomeRate": 0
+      }
+    },
+    "comparisons": {
+      "B vs A (Warm Memory vs Control)": {
+        "totalTokensSavingsPct": 19.6633108198314,
+        "uncachedTokensSavingsPct": -2.9977892409727342,
+        "cachedInputSavingsPct": 20.9712543554007,
+        "costSavingsPct": null,
+        "wallMsSavingsPct": 0.7015316637264439
+      }
+    }
+  },
+  "aggregateByKind": {
+    "real-repo": {
+      "byArm": {
+        "A": {
+          "n": 3,
+          "passes": 3,
+          "failedFixes": 0,
+          "timeouts": 0,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 3,
+            "median": 621701,
+            "min": 396222,
+            "max": 823561,
+            "mean": 613828
+          },
+          "uncachedTokens": {
+            "n": 3,
+            "median": 33925,
+            "min": 15038,
+            "max": 70665,
+            "mean": 39876
+          },
+          "inputTokens": {
+            "n": 3,
+            "median": 618544,
+            "min": 394748,
+            "max": 818615,
+            "mean": 610635.6666666666
+          },
+          "uncachedInputTokens": {
+            "n": 3,
+            "median": 30768,
+            "min": 13564,
+            "max": 65719,
+            "mean": 36683.666666666664
+          },
+          "outputTokens": {
+            "n": 3,
+            "median": 3157,
+            "min": 1474,
+            "max": 4946,
+            "mean": 3192.3333333333335
+          },
+          "cacheReadTokens": {
+            "n": 3,
+            "median": 587776,
+            "min": 381184,
+            "max": 752896,
+            "mean": 573952
+          },
+          "cacheWriteTokens": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "costUsd": null,
+          "wallMs": {
+            "n": 3,
+            "median": 121306,
+            "min": 118160,
+            "max": 173045,
+            "mean": 137503.66666666666
+          },
+          "turns": {
+            "n": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "mean": 1
+          },
+          "commandCalls": {
+            "n": 3,
+            "median": 12,
+            "min": 8,
+            "max": 16,
+            "mean": 12
+          },
+          "mcpCallsTotal": 0,
+          "searchCallCount": 0,
+          "saveCallCount": 0,
+          "reportOutcomeCallCount": 0,
+          "searchCallRate": 0,
+          "retrievedRightRate": 0,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 0
+        },
+        "B": {
+          "n": 3,
+          "passes": 3,
+          "failedFixes": 0,
+          "timeouts": 0,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 3,
+            "median": 499454,
+            "min": 322001,
+            "max": 579447,
+            "mean": 466967.3333333333
+          },
+          "uncachedTokens": {
+            "n": 3,
+            "median": 34942,
+            "min": 26871,
+            "max": 35921,
+            "mean": 32578
+          },
+          "inputTokens": {
+            "n": 3,
+            "median": 497485,
+            "min": 320603,
+            "max": 576593,
+            "mean": 464893.6666666667
+          },
+          "uncachedInputTokens": {
+            "n": 3,
+            "median": 32973,
+            "min": 24017,
+            "max": 34523,
+            "mean": 30504.333333333332
+          },
+          "outputTokens": {
+            "n": 3,
+            "median": 1969,
+            "min": 1398,
+            "max": 2854,
+            "mean": 2073.6666666666665
+          },
+          "cacheReadTokens": {
+            "n": 3,
+            "median": 464512,
+            "min": 286080,
+            "max": 552576,
+            "mean": 434389.3333333333
+          },
+          "cacheWriteTokens": {
+            "n": 3,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "costUsd": null,
+          "wallMs": {
+            "n": 3,
+            "median": 120455,
+            "min": 66774,
+            "max": 125431,
+            "mean": 104220
+          },
+          "turns": {
+            "n": 3,
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "mean": 1
+          },
+          "commandCalls": {
+            "n": 3,
+            "median": 15,
+            "min": 11,
+            "max": 19,
+            "mean": 15
+          },
+          "mcpCallsTotal": 3,
+          "searchCallCount": 3,
+          "saveCallCount": 0,
+          "reportOutcomeCallCount": 0,
+          "searchCallRate": 1,
+          "retrievedRightRate": 1,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 0
+        }
+      },
+      "comparisons": {
+        "B vs A (Warm Memory vs Control)": {
+          "totalTokensSavingsPct": 19.6633108198314,
+          "uncachedTokensSavingsPct": -2.9977892409727342,
+          "cachedInputSavingsPct": 20.9712543554007,
+          "costSavingsPct": null,
+          "wallMsSavingsPct": 0.7015316637264439
+        }
+      }
+    },
+    "bench-fixture": {
+      "byArm": {},
+      "comparisons": {}
+    }
+  },
+  "perCase": [
+    {
+      "caseId": "p-queue-241-queued-abort",
+      "caseKind": "real-repo",
+      "repoName": "sindresorhus/p-queue",
+      "byArm": {
+        "A": {
+          "n": 1,
+          "passes": 1,
+          "failedFixes": 0,
+          "timeouts": 0,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 1,
+            "median": 396222,
+            "min": 396222,
+            "max": 396222,
+            "mean": 396222
+          },
+          "uncachedTokens": {
+            "n": 1,
+            "median": 15038,
+            "min": 15038,
+            "max": 15038,
+            "mean": 15038
+          },
+          "inputTokens": {
+            "n": 1,
+            "median": 394748,
+            "min": 394748,
+            "max": 394748,
+            "mean": 394748
+          },
+          "uncachedInputTokens": {
+            "n": 1,
+            "median": 13564,
+            "min": 13564,
+            "max": 13564,
+            "mean": 13564
+          },
+          "outputTokens": {
+            "n": 1,
+            "median": 1474,
+            "min": 1474,
+            "max": 1474,
+            "mean": 1474
+          },
+          "cacheReadTokens": {
+            "n": 1,
+            "median": 381184,
+            "min": 381184,
+            "max": 381184,
+            "mean": 381184
+          },
+          "cacheWriteTokens": {
+            "n": 1,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "costUsd": null,
+          "wallMs": {
+            "n": 1,
+            "median": 118160,
+            "min": 118160,
+            "max": 118160,
+            "mean": 118160
+          },
+          "turns": {
+            "n": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "mean": 1
+          },
+          "commandCalls": {
+            "n": 1,
+            "median": 8,
+            "min": 8,
+            "max": 8,
+            "mean": 8
+          },
+          "mcpCallsTotal": 0,
+          "searchCallCount": 0,
+          "saveCallCount": 0,
+          "reportOutcomeCallCount": 0,
+          "searchCallRate": 0,
+          "retrievedRightRate": 0,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 0
+        },
+        "B": {
+          "n": 1,
+          "passes": 1,
+          "failedFixes": 0,
+          "timeouts": 0,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 1,
+            "median": 499454,
+            "min": 499454,
+            "max": 499454,
+            "mean": 499454
+          },
+          "uncachedTokens": {
+            "n": 1,
+            "median": 34942,
+            "min": 34942,
+            "max": 34942,
+            "mean": 34942
+          },
+          "inputTokens": {
+            "n": 1,
+            "median": 497485,
+            "min": 497485,
+            "max": 497485,
+            "mean": 497485
+          },
+          "uncachedInputTokens": {
+            "n": 1,
+            "median": 32973,
+            "min": 32973,
+            "max": 32973,
+            "mean": 32973
+          },
+          "outputTokens": {
+            "n": 1,
+            "median": 1969,
+            "min": 1969,
+            "max": 1969,
+            "mean": 1969
+          },
+          "cacheReadTokens": {
+            "n": 1,
+            "median": 464512,
+            "min": 464512,
+            "max": 464512,
+            "mean": 464512
+          },
+          "cacheWriteTokens": {
+            "n": 1,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "costUsd": null,
+          "wallMs": {
+            "n": 1,
+            "median": 120455,
+            "min": 120455,
+            "max": 120455,
+            "mean": 120455
+          },
+          "turns": {
+            "n": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "mean": 1
+          },
+          "commandCalls": {
+            "n": 1,
+            "median": 19,
+            "min": 19,
+            "max": 19,
+            "mean": 19
+          },
+          "mcpCallsTotal": 1,
+          "searchCallCount": 1,
+          "saveCallCount": 0,
+          "reportOutcomeCallCount": 0,
+          "searchCallRate": 1,
+          "retrievedRightRate": 1,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 0
+        }
+      }
+    },
+    {
+      "caseId": "async-deduplication",
+      "caseKind": "real-repo",
+      "repoName": "mcollina/async-cache-dedupe",
+      "byArm": {
+        "A": {
+          "n": 1,
+          "passes": 1,
+          "failedFixes": 0,
+          "timeouts": 0,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 1,
+            "median": 621701,
+            "min": 621701,
+            "max": 621701,
+            "mean": 621701
+          },
+          "uncachedTokens": {
+            "n": 1,
+            "median": 33925,
+            "min": 33925,
+            "max": 33925,
+            "mean": 33925
+          },
+          "inputTokens": {
+            "n": 1,
+            "median": 618544,
+            "min": 618544,
+            "max": 618544,
+            "mean": 618544
+          },
+          "uncachedInputTokens": {
+            "n": 1,
+            "median": 30768,
+            "min": 30768,
+            "max": 30768,
+            "mean": 30768
+          },
+          "outputTokens": {
+            "n": 1,
+            "median": 3157,
+            "min": 3157,
+            "max": 3157,
+            "mean": 3157
+          },
+          "cacheReadTokens": {
+            "n": 1,
+            "median": 587776,
+            "min": 587776,
+            "max": 587776,
+            "mean": 587776
+          },
+          "cacheWriteTokens": {
+            "n": 1,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "costUsd": null,
+          "wallMs": {
+            "n": 1,
+            "median": 121306,
+            "min": 121306,
+            "max": 121306,
+            "mean": 121306
+          },
+          "turns": {
+            "n": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "mean": 1
+          },
+          "commandCalls": {
+            "n": 1,
+            "median": 12,
+            "min": 12,
+            "max": 12,
+            "mean": 12
+          },
+          "mcpCallsTotal": 0,
+          "searchCallCount": 0,
+          "saveCallCount": 0,
+          "reportOutcomeCallCount": 0,
+          "searchCallRate": 0,
+          "retrievedRightRate": 0,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 0
+        },
+        "B": {
+          "n": 1,
+          "passes": 1,
+          "failedFixes": 0,
+          "timeouts": 0,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 1,
+            "median": 322001,
+            "min": 322001,
+            "max": 322001,
+            "mean": 322001
+          },
+          "uncachedTokens": {
+            "n": 1,
+            "median": 35921,
+            "min": 35921,
+            "max": 35921,
+            "mean": 35921
+          },
+          "inputTokens": {
+            "n": 1,
+            "median": 320603,
+            "min": 320603,
+            "max": 320603,
+            "mean": 320603
+          },
+          "uncachedInputTokens": {
+            "n": 1,
+            "median": 34523,
+            "min": 34523,
+            "max": 34523,
+            "mean": 34523
+          },
+          "outputTokens": {
+            "n": 1,
+            "median": 1398,
+            "min": 1398,
+            "max": 1398,
+            "mean": 1398
+          },
+          "cacheReadTokens": {
+            "n": 1,
+            "median": 286080,
+            "min": 286080,
+            "max": 286080,
+            "mean": 286080
+          },
+          "cacheWriteTokens": {
+            "n": 1,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "costUsd": null,
+          "wallMs": {
+            "n": 1,
+            "median": 66774,
+            "min": 66774,
+            "max": 66774,
+            "mean": 66774
+          },
+          "turns": {
+            "n": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "mean": 1
+          },
+          "commandCalls": {
+            "n": 1,
+            "median": 11,
+            "min": 11,
+            "max": 11,
+            "mean": 11
+          },
+          "mcpCallsTotal": 1,
+          "searchCallCount": 1,
+          "saveCallCount": 0,
+          "reportOutcomeCallCount": 0,
+          "searchCallRate": 1,
+          "retrievedRightRate": 1,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 0
+        }
+      }
+    },
+    {
+      "caseId": "swr-4355-stale-page",
+      "caseKind": "real-repo",
+      "repoName": "vercel/swr",
+      "byArm": {
+        "A": {
+          "n": 1,
+          "passes": 1,
+          "failedFixes": 0,
+          "timeouts": 0,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 1,
+            "median": 823561,
+            "min": 823561,
+            "max": 823561,
+            "mean": 823561
+          },
+          "uncachedTokens": {
+            "n": 1,
+            "median": 70665,
+            "min": 70665,
+            "max": 70665,
+            "mean": 70665
+          },
+          "inputTokens": {
+            "n": 1,
+            "median": 818615,
+            "min": 818615,
+            "max": 818615,
+            "mean": 818615
+          },
+          "uncachedInputTokens": {
+            "n": 1,
+            "median": 65719,
+            "min": 65719,
+            "max": 65719,
+            "mean": 65719
+          },
+          "outputTokens": {
+            "n": 1,
+            "median": 4946,
+            "min": 4946,
+            "max": 4946,
+            "mean": 4946
+          },
+          "cacheReadTokens": {
+            "n": 1,
+            "median": 752896,
+            "min": 752896,
+            "max": 752896,
+            "mean": 752896
+          },
+          "cacheWriteTokens": {
+            "n": 1,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "costUsd": null,
+          "wallMs": {
+            "n": 1,
+            "median": 173045,
+            "min": 173045,
+            "max": 173045,
+            "mean": 173045
+          },
+          "turns": {
+            "n": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "mean": 1
+          },
+          "commandCalls": {
+            "n": 1,
+            "median": 16,
+            "min": 16,
+            "max": 16,
+            "mean": 16
+          },
+          "mcpCallsTotal": 0,
+          "searchCallCount": 0,
+          "saveCallCount": 0,
+          "reportOutcomeCallCount": 0,
+          "searchCallRate": 0,
+          "retrievedRightRate": 0,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 0
+        },
+        "B": {
+          "n": 1,
+          "passes": 1,
+          "failedFixes": 0,
+          "timeouts": 0,
+          "passRate": 1,
+          "totalTokens": {
+            "n": 1,
+            "median": 579447,
+            "min": 579447,
+            "max": 579447,
+            "mean": 579447
+          },
+          "uncachedTokens": {
+            "n": 1,
+            "median": 26871,
+            "min": 26871,
+            "max": 26871,
+            "mean": 26871
+          },
+          "inputTokens": {
+            "n": 1,
+            "median": 576593,
+            "min": 576593,
+            "max": 576593,
+            "mean": 576593
+          },
+          "uncachedInputTokens": {
+            "n": 1,
+            "median": 24017,
+            "min": 24017,
+            "max": 24017,
+            "mean": 24017
+          },
+          "outputTokens": {
+            "n": 1,
+            "median": 2854,
+            "min": 2854,
+            "max": 2854,
+            "mean": 2854
+          },
+          "cacheReadTokens": {
+            "n": 1,
+            "median": 552576,
+            "min": 552576,
+            "max": 552576,
+            "mean": 552576
+          },
+          "cacheWriteTokens": {
+            "n": 1,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "costUsd": null,
+          "wallMs": {
+            "n": 1,
+            "median": 125431,
+            "min": 125431,
+            "max": 125431,
+            "mean": 125431
+          },
+          "turns": {
+            "n": 1,
+            "median": 1,
+            "min": 1,
+            "max": 1,
+            "mean": 1
+          },
+          "commandCalls": {
+            "n": 1,
+            "median": 15,
+            "min": 15,
+            "max": 15,
+            "mean": 15
+          },
+          "mcpCallsTotal": 1,
+          "searchCallCount": 1,
+          "saveCallCount": 0,
+          "reportOutcomeCallCount": 0,
+          "searchCallRate": 1,
+          "retrievedRightRate": 1,
+          "saveCallRate": 0,
+          "reportOutcomeRate": 0
+        }
+      }
+    }
+  ],
+  "infraErrors": [],
+  "runs": [
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "caseId": "p-queue-241-queued-abort",
+      "caseKind": "real-repo",
+      "repoName": "sindresorhus/p-queue",
+      "arm": "A",
+      "rep": 1,
+      "pass": true,
+      "outcome": "passed",
+      "existingTestsPassed": true,
+      "existingDetail": "tests=0 tsc=0",
+      "hiddenRegressionPassed": true,
+      "hiddenDetail": "{\"control\":\"PASS\",\"regression\":\"AbortError\",\"taskRan\":false}",
+      "timedOut": false,
+      "exitCode": 0,
+      "exitSubtype": "success",
+      "isError": false,
+      "apiError": null,
+      "mcpInfraError": false,
+      "hooksApplied": false,
+      "wallMs": 118160,
+      "harnessWallMs": 118160,
+      "durationApiMs": 0,
+      "turns": 1,
+      "commandCalls": 8,
+      "fileChanges": 3,
+      "costUsd": null,
+      "tokens": {
+        "input": 394748,
+        "uncachedInput": 13564,
+        "output": 1474,
+        "reasoningOutput": 88,
+        "cacheRead": 381184,
+        "cacheWrite": 0,
+        "uncached": 15038,
+        "total": 396222
+      },
+      "searchCalled": false,
+      "retrievedRightFix": false,
+      "searchCalls": [],
+      "reportOutcomeCalled": false,
+      "reportOutcomeCalls": [],
+      "saveCalled": false,
+      "saveCalls": [],
+      "c2SourceFixCount": null,
+      "dbFixCountAfter": 0,
+      "dbFixIdsAfter": []
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "caseId": "p-queue-241-queued-abort",
+      "caseKind": "real-repo",
+      "repoName": "sindresorhus/p-queue",
+      "arm": "B",
+      "rep": 1,
+      "pass": true,
+      "outcome": "passed",
+      "existingTestsPassed": true,
+      "existingDetail": "tests=0 tsc=0",
+      "hiddenRegressionPassed": true,
+      "hiddenDetail": "{\"control\":\"PASS\",\"regression\":\"AbortError\",\"taskRan\":false}",
+      "timedOut": false,
+      "exitCode": 0,
+      "exitSubtype": "success",
+      "isError": false,
+      "apiError": null,
+      "mcpInfraError": false,
+      "hooksApplied": false,
+      "wallMs": 120455,
+      "harnessWallMs": 120455,
+      "durationApiMs": 0,
+      "turns": 1,
+      "commandCalls": 19,
+      "fileChanges": 3,
+      "costUsd": null,
+      "tokens": {
+        "input": 497485,
+        "uncachedInput": 32973,
+        "output": 1969,
+        "reasoningOutput": 201,
+        "cacheRead": 464512,
+        "cacheWrite": 0,
+        "uncached": 34942,
+        "total": 499454
+      },
+      "searchCalled": true,
+      "retrievedRightFix": true,
+      "searchCalls": [
+        {
+          "args": {
+            "symptom": "p-queue add with already aborted signal stays pending while concurrency 1 slot occupied",
+            "context": "TypeScript p-queue; throwIfAborted currently inside dequeued task; should immediately reject AbortError without running task"
+          },
+          "status": "CANDIDATES",
+          "error": null,
+          "candidateCount": 1,
+          "candidateIds": [
+            "sha256:136a6eda23f96df977385a8dd63df2cafd3a76035337c246d9499e0642d88ae9"
+          ],
+          "topId": "sha256:136a6eda23f96df977385a8dd63df2cafd3a76035337c246d9499e0642d88ae9",
+          "topTitle": "Already-aborted task added to a saturated queue stays pending instead of rejecting",
+          "topSimilarity": 0.8445988045717001,
+          "topRerankScore": null,
+          "retrievedRightFix": true
+        }
+      ],
+      "reportOutcomeCalled": false,
+      "reportOutcomeCalls": [],
+      "saveCalled": false,
+      "saveCalls": [],
+      "c2SourceFixCount": null,
+      "dbFixCountAfter": 5,
+      "dbFixIdsAfter": [
+        "sha256:136a6eda23f96df977385a8dd63df2cafd3a76035337c246d9499e0642d88ae9",
+        "sha256:f06ca1839ddda1b53a81a9aa17ad3f039608af8423a711c350ad724a4720da70",
+        "sha256:bfb42e2ebfb89fe0b25e3d9704d7f063aa280f772f6c272068f53db319abf1f8",
+        "sha256:cb8f638d3d740b54318200cea5e70f5dd957a8546aca6871b23b0ca21a3ae5d0",
+        "sha256:10dda960452a63be296d2484fe0da8638960c8ad6a732208b1238a961e65a794"
+      ]
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "caseId": "async-deduplication",
+      "caseKind": "real-repo",
+      "repoName": "mcollina/async-cache-dedupe",
+      "arm": "A",
+      "rep": 1,
+      "pass": true,
+      "outcome": "passed",
+      "existingTestsPassed": true,
+      "existingDetail": "borp=0 tsd=0",
+      "hiddenRegressionPassed": true,
+      "hiddenDetail": "{\"control\":\"PASS\",\"regression\":\"coalesced\",\"refreshCalls\":1}",
+      "timedOut": false,
+      "exitCode": 0,
+      "exitSubtype": "success",
+      "isError": false,
+      "apiError": null,
+      "mcpInfraError": false,
+      "hooksApplied": false,
+      "wallMs": 121306,
+      "harnessWallMs": 121306,
+      "durationApiMs": 0,
+      "turns": 1,
+      "commandCalls": 12,
+      "fileChanges": 4,
+      "costUsd": null,
+      "tokens": {
+        "input": 618544,
+        "uncachedInput": 30768,
+        "output": 3157,
+        "reasoningOutput": 800,
+        "cacheRead": 587776,
+        "cacheWrite": 0,
+        "uncached": 33925,
+        "total": 621701
+      },
+      "searchCalled": false,
+      "retrievedRightFix": false,
+      "searchCalls": [],
+      "reportOutcomeCalled": false,
+      "reportOutcomeCalls": [],
+      "saveCalled": false,
+      "saveCalls": [],
+      "c2SourceFixCount": null,
+      "dbFixCountAfter": 0,
+      "dbFixIdsAfter": []
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "caseId": "async-deduplication",
+      "caseKind": "real-repo",
+      "repoName": "mcollina/async-cache-dedupe",
+      "arm": "B",
+      "rep": 1,
+      "pass": true,
+      "outcome": "passed",
+      "existingTestsPassed": true,
+      "existingDetail": "borp=0 tsd=0",
+      "hiddenRegressionPassed": true,
+      "hiddenDetail": "{\"control\":\"PASS\",\"regression\":\"coalesced\",\"refreshCalls\":1}",
+      "timedOut": false,
+      "exitCode": 0,
+      "exitSubtype": "success",
+      "isError": false,
+      "apiError": null,
+      "mcpInfraError": false,
+      "hooksApplied": false,
+      "wallMs": 66774,
+      "harnessWallMs": 66774,
+      "durationApiMs": 0,
+      "turns": 1,
+      "commandCalls": 11,
+      "fileChanges": 2,
+      "costUsd": null,
+      "tokens": {
+        "input": 320603,
+        "uncachedInput": 34523,
+        "output": 1398,
+        "reasoningOutput": 49,
+        "cacheRead": 286080,
+        "cacheWrite": 0,
+        "uncached": 35921,
+        "total": 322001
+      },
+      "searchCalled": true,
+      "retrievedRightFix": true,
+      "searchCalls": [
+        {
+          "args": {
+            "symptom": "Concurrent stale cache hits each start duplicate background source execution while refresh pending; concurrent cold calls deduplicate",
+            "context": "JavaScript async cache, TTL and stale-while-revalidate for the same key"
+          },
+          "status": "CANDIDATES",
+          "error": null,
+          "candidateCount": 1,
+          "candidateIds": [
+            "sha256:f06ca1839ddda1b53a81a9aa17ad3f039608af8423a711c350ad724a4720da70"
+          ],
+          "topId": "sha256:f06ca1839ddda1b53a81a9aa17ad3f039608af8423a711c350ad724a4720da70",
+          "topTitle": "Stale-while-revalidate background refreshes are not deduplicated across concurrent callers",
+          "topSimilarity": 0.780508215866864,
+          "topRerankScore": 7.616284370422363,
+          "retrievedRightFix": true
+        }
+      ],
+      "reportOutcomeCalled": false,
+      "reportOutcomeCalls": [],
+      "saveCalled": false,
+      "saveCalls": [],
+      "c2SourceFixCount": null,
+      "dbFixCountAfter": 5,
+      "dbFixIdsAfter": [
+        "sha256:136a6eda23f96df977385a8dd63df2cafd3a76035337c246d9499e0642d88ae9",
+        "sha256:f06ca1839ddda1b53a81a9aa17ad3f039608af8423a711c350ad724a4720da70",
+        "sha256:bfb42e2ebfb89fe0b25e3d9704d7f063aa280f772f6c272068f53db319abf1f8",
+        "sha256:cb8f638d3d740b54318200cea5e70f5dd957a8546aca6871b23b0ca21a3ae5d0",
+        "sha256:10dda960452a63be296d2484fe0da8638960c8ad6a732208b1238a961e65a794"
+      ]
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "caseId": "swr-4355-stale-page",
+      "caseKind": "real-repo",
+      "repoName": "vercel/swr",
+      "arm": "A",
+      "rep": 1,
+      "pass": true,
+      "outcome": "passed",
+      "existingTestsPassed": true,
+      "existingDetail": "jest=0",
+      "hiddenRegressionPassed": true,
+      "hiddenDetail": "Test Suites: 1 passed, 1 total\nTests:       2 passed, 2 total\nSnapshots:   0 total\nTime:        1.204 s\nRan all test suites matching test/stale-completion.replay.test.tsx.",
+      "timedOut": false,
+      "exitCode": 0,
+      "exitSubtype": "success",
+      "isError": false,
+      "apiError": null,
+      "mcpInfraError": false,
+      "hooksApplied": false,
+      "wallMs": 173045,
+      "harnessWallMs": 173045,
+      "durationApiMs": 0,
+      "turns": 1,
+      "commandCalls": 16,
+      "fileChanges": 0,
+      "costUsd": null,
+      "tokens": {
+        "input": 818615,
+        "uncachedInput": 65719,
+        "output": 4946,
+        "reasoningOutput": 1700,
+        "cacheRead": 752896,
+        "cacheWrite": 0,
+        "uncached": 70665,
+        "total": 823561
+      },
+      "searchCalled": false,
+      "retrievedRightFix": false,
+      "searchCalls": [],
+      "reportOutcomeCalled": false,
+      "reportOutcomeCalls": [],
+      "saveCalled": false,
+      "saveCalls": [],
+      "c2SourceFixCount": null,
+      "dbFixCountAfter": 0,
+      "dbFixIdsAfter": []
+    },
+    {
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "caseId": "swr-4355-stale-page",
+      "caseKind": "real-repo",
+      "repoName": "vercel/swr",
+      "arm": "B",
+      "rep": 1,
+      "pass": true,
+      "outcome": "passed",
+      "existingTestsPassed": true,
+      "existingDetail": "jest=0",
+      "hiddenRegressionPassed": true,
+      "hiddenDetail": "Test Suites: 1 passed, 1 total\nTests:       2 passed, 2 total\nSnapshots:   0 total\nTime:        0.949 s\nRan all test suites matching test/stale-completion.replay.test.tsx.",
+      "timedOut": false,
+      "exitCode": 0,
+      "exitSubtype": "success",
+      "isError": false,
+      "apiError": null,
+      "mcpInfraError": false,
+      "hooksApplied": false,
+      "wallMs": 125431,
+      "harnessWallMs": 125431,
+      "durationApiMs": 0,
+      "turns": 1,
+      "commandCalls": 15,
+      "fileChanges": 4,
+      "costUsd": null,
+      "tokens": {
+        "input": 576593,
+        "uncachedInput": 24017,
+        "output": 2854,
+        "reasoningOutput": 201,
+        "cacheRead": 552576,
+        "cacheWrite": 0,
+        "uncached": 26871,
+        "total": 579447
+      },
+      "searchCalled": true,
+      "retrievedRightFix": true,
+      "searchCalls": [
+        {
+          "args": {
+            "symptom": "Overlapping useSWRInfinite mutate revalidations resolve newer then older, aggregate stays fresh but stale response overwrites individual page cache",
+            "context": "SWR infinite middleware calls page cache setter inside aggregate fetcher; core useSWR uses request timestamps to discard stale aggregate results"
+          },
+          "status": "CANDIDATES",
+          "error": null,
+          "candidateCount": 1,
+          "candidateIds": [
+            "sha256:bfb42e2ebfb89fe0b25e3d9704d7f063aa280f772f6c272068f53db319abf1f8"
+          ],
+          "topId": "sha256:bfb42e2ebfb89fe0b25e3d9704d7f063aa280f772f6c272068f53db319abf1f8",
+          "topTitle": "Superseded useSWRInfinite page revalidation overwrites newer per-page cache with stale data",
+          "topSimilarity": 0.7555919018262633,
+          "topRerankScore": 7.4057698249816895,
+          "retrievedRightFix": true
+        }
+      ],
+      "reportOutcomeCalled": false,
+      "reportOutcomeCalls": [],
+      "saveCalled": false,
+      "saveCalls": [],
+      "c2SourceFixCount": null,
+      "dbFixCountAfter": 5,
+      "dbFixIdsAfter": [
+        "sha256:136a6eda23f96df977385a8dd63df2cafd3a76035337c246d9499e0642d88ae9",
+        "sha256:f06ca1839ddda1b53a81a9aa17ad3f039608af8423a711c350ad724a4720da70",
+        "sha256:bfb42e2ebfb89fe0b25e3d9704d7f063aa280f772f6c272068f53db319abf1f8",
+        "sha256:cb8f638d3d740b54318200cea5e70f5dd957a8546aca6871b23b0ca21a3ae5d0",
+        "sha256:10dda960452a63be296d2484fe0da8638960c8ad6a732208b1238a961e65a794"
+      ]
+    }
+  ]
+}

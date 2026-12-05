@@ -1,0 +1,181 @@
+{
+  "schema": "catizen.propagation-eval/v1",
+  "description": "Labeled repositories for NET-01 propagation precision/recall. Each entry pins a small public repository at a SHA. expectedApplicable lists the fixes from data/community-fixes.json that genuinely target the repository's own subsystem. Everything else is treated as not applicable.",
+  "repos": [
+    {
+      "id": "hono",
+      "repo": "honojs/hono",
+      "remote": "https://github.com/honojs/hono.git",
+      "sha": "717dc17cb80bff270ddc557614fe3c3e1b916a1f",
+      "language": "typescript",
+      "kind": "same-library",
+      "expectedApplicable": [
+        "sha256:eaa0e647622a7e2d2e10911d60de6599cbcdd69a790a336d3ab45688cd94af3c",
+        "sha256:5bfec125bf8907d0aa799d7d1e6f62c7dcbebdaf3c08291f7c7a0a0ee23bf744",
+        "sha256:05a77e77f62ddf04403fca53631ba3f05de4f2682fdb04ec2245659b4f8453ea",
+        "sha256:feb073cf03f53b58ff083cd1623becdb850feaf11a55ddf24e7fe0638b9bb81d"
+      ],
+      "expectedNotApplicable": ["sha256:6651211534dd44fe28cb8f0f8b8a0fcbede06556a9d55fae50ce5e04bfc7d4a7"],
+      "rationale": "The Hono repository implements the router, basicAuth middleware, MIME lookup and SSE streaming helper those fixes target."
+    },
+    {
+      "id": "fastify",
+      "repo": "fastify/fastify",
+      "remote": "https://github.com/fastify/fastify.git",
+      "sha": "34402707b7743e11e58de0c05f03b455ae7cee41",
+      "language": "javascript",
+      "kind": "same-library",
+      "expectedApplicable": [
+        "sha256:37e37126057afff7012fe099d8c9a3dd96450f55b1eca073d79e9711daea5c6a",
+        "sha256:129ba33d4c8ee74303c5915c880b55b991b93dc04e1f719261a8f9c53724cf63",
+        "sha256:775191d97a1082d5700af37b9ed1dfc90b1457a43e4fd73e7f767c292c617f4d",
+        "sha256:c5241f766652423b720e698a1fd2d407644955f49d7d54f43c83557c09a859df",
+        "sha256:b920600dded5b9354b68f8392d12b3b8c55b0acb6971187ca77f4e64b777b787",
+        "sha256:10dda960452a63be296d2484fe0da8638960c8ad6a732208b1238a961e65a794",
+        "sha256:a9c3b256f25cdeda9ccf651153a301841fb3f563122346211de179a7c48b904a",
+        "sha256:097de11f585d7831487de23007ce1007d4d9158d472e352c033f79e7d5053db6"
+      ],
+      "rationale": "Fastify owns the reply header API, decoration, lifecycle hooks, 404 handling, serializer cache, router option parsing and listen startup those fixes change."
+    },
+    {
+      "id": "express",
+      "repo": "expressjs/express",
+      "remote": "https://github.com/expressjs/express.git",
+      "sha": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "language": "javascript",
+      "kind": "same-library",
+      "expectedApplicable": [
+        "sha256:6651211534dd44fe28cb8f0f8b8a0fcbede06556a9d55fae50ce5e04bfc7d4a7",
+        "sha256:0a2bbb97b47b7fbb562da700b5ce33cfbe2851653f595e3b5fb3a304554f139a"
+      ],
+      "rationale": "Express res.send owns the Content-Length, Transfer-Encoding and ETag behavior in both fixes."
+    },
+    {
+      "id": "undici",
+      "repo": "nodejs/undici",
+      "remote": "https://github.com/nodejs/undici.git",
+      "sha": "25e65a1af44afaa2e1d4c616a5f66b0ed758145f",
+      "language": "typescript",
+      "kind": "same-library",
+      "expectedApplicable": [
+        "sha256:d34834b058ca19a0146537f822de1e4548037304b2d134dac198a4cb8d140c8e",
+        "sha256:0e395796b84eb3ec35e4f008c5133276a69518937277e1a5a37b1d502503f606",
+        "sha256:a0fbee969b6973da994e877e5fd891b46b42ebaf5624c859c65fb04ad81d94dd",
+        "sha256:cadee7b22ab9163fa08b9259e9e82e2e802a0263244cdc747bf967b0f195571d",
+        "sha256:397d524497951eb3e24b556f6e7d5e7309be819016a0cd8a5bfebf18e6ee9340",
+        "sha256:72841f204dab44154882a66663b00240b2d3c93f4e9047fbb19e4e9e4dc68eef",
+        "sha256:dfc19627016ed51f4828d25fde3b0712742de66299c1d420c09c8ada63126656",
+        "sha256:7c48c4d57497cf439df48014c8a1d01b5e6bfb3560f757192aa82e922e1e869c",
+        "sha256:f1c624802d7bc93e0906da34e0950ed77b43c9e9c7fcdae820d9df9747705c22",
+        "sha256:874eb4edab0f29d9a4b1d099feb4803bdd892c30fed432d957d05fe4fc9fe01e",
+        "sha256:779d08d320fe6797c1e3c793efe9fb1cb08825a69458f6809fc744d940f282ce",
+        "sha256:e67fa0e38c3296545c2440062dd7385a9d75e157281acaf84c483de6e98453d8"
+      ],
+      "expectedNotApplicable": ["sha256:7fc88dd5cb632e62e1a392185561c81d134558eedeede2d63a6fbea920152a5a"],
+      "rationale": "undici implements the proxy agent, HTTP/2 client, mock agent, deduplicate/retry interceptor, EventSource, cache interceptor and body helpers those fixes target."
+    },
+    {
+      "id": "swr",
+      "repo": "vercel/swr",
+      "remote": "https://github.com/vercel/swr.git",
+      "sha": "8148ef012fd5b317d1e8ec2da4b2ca0673f63c0f",
+      "language": "typescript",
+      "kind": "same-library",
+      "expectedApplicable": [
+        "sha256:dbfc0a6370489da661de7ec6b607b2a00ccaeb24489c8e9372e738cee835060a",
+        "sha256:32e003d547462a480a80e302abc6092d3d1003eb58605755ef387b9e6f771321",
+        "sha256:374ed84b8195796ffab15e49dcfb267e541d0e73a2902853d0bb64b39ddd8e05",
+        "sha256:89a20c293083cb495cb61dff6dffb275f2bc4b06e8c67d4e5de25163f1ddc341",
+        "sha256:69e9e7d1c925f92449a151e12a3666e1defce9f310969f359dc75718da794d54",
+        "sha256:564a62442c348f4156e9d756daea4b66c4d4adadce44a097d80b022d5f9122ec",
+        "sha256:0938a59e029eb7662b5a43c67b0a95ab8bf92a0c5d7ef66d44f85702439f0da9"
+      ],
+      "expectedNotApplicable": ["sha256:f1696846fed664db6c3dc0f3dcdbfa6e8f9518c08c438656e086f2f56f942180"],
+      "rationale": "SWR implements useSWR revalidation, suspense/hydration handling and useSWRSubscription ref-counting that the fixes target."
+    },
+    {
+      "id": "zustand",
+      "repo": "pmndrs/zustand",
+      "remote": "https://github.com/pmndrs/zustand.git",
+      "sha": "e76346b36c1e29e4de747996748fda3b22cda6d9",
+      "language": "typescript",
+      "kind": "same-library",
+      "expectedApplicable": [
+        "sha256:f1696846fed664db6c3dc0f3dcdbfa6e8f9518c08c438656e086f2f56f942180",
+        "sha256:b386d95a3b06c11d71bd325e22290fd1ab4ed7951bec7d61ee258568f66762da",
+        "sha256:0b985f559e146c0b41e496e58ed0799019b226e8ec6ee442ead134a2effad75c"
+      ],
+      "rationale": "Zustand implements the persist middleware hydration and the devtools connection cleanup used by both fixes."
+    },
+    {
+      "id": "p-queue",
+      "repo": "sindresorhus/p-queue",
+      "remote": "https://github.com/sindresorhus/p-queue.git",
+      "sha": "7f272ab5ff2254c0dc2537b7977e88ede1cd55e8",
+      "language": "typescript",
+      "kind": "same-library",
+      "expectedApplicable": ["sha256:7fc88dd5cb632e62e1a392185561c81d134558eedeede2d63a6fbea920152a5a"],
+      "rationale": "p-queue owns queue.add with AbortSignal and the abort-listener lifecycle."
+    },
+    {
+      "id": "zod",
+      "repo": "colinhacks/zod",
+      "remote": "https://github.com/colinhacks/zod.git",
+      "sha": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+      "language": "typescript",
+      "kind": "same-library",
+      "expectedApplicable": [
+        "sha256:d16c0d4650b4c2e45b832637e438f9c7996947a19d297f7ceccae6311e7d35ec",
+        "sha256:1fe20c52dcb1853c4e73e34347fd72b159632dee4386124a629fa5009e8fa665",
+        "sha256:af457dc9e078efe402c27018231d4f05e3817dfb6f8d08aae3114147908f3703",
+        "sha256:b5d652dc4de81ef5463277180f280ec7747cc4f20f4ac0a7c47127d232cc80ea",
+        "sha256:d823971fd763bfe313926e5e0287e38f3eb40e4598945f2151df17b57dc6a6fe",
+        "sha256:b46d82af90ca00c8eb1d5ea9ad07ab77df6f7e55a31af859ec6760d12f07abab",
+        "sha256:dc923bcb754c9c2d3c1f6ab364690c251812359ca257089b1e20ebaa2a43b3f1",
+        "sha256:4bf0b9532e139a4732b628714fbea27481611284424e6fdac73402375b646a75",
+        "sha256:19cb94e0ed4a49707caca3935426f03e3ef5ddd1d6bc00d4837e6bd623b01bab"
+      ],
+      "rationale": "Zod owns record parsing, fromJSONSchema, the compiled fast path, recursive intersection/union parsing and the memoizer those fixes target."
+    },
+    {
+      "id": "click",
+      "repo": "pallets/click",
+      "remote": "https://github.com/pallets/click.git",
+      "sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "language": "python",
+      "kind": "unrelated",
+      "expectedApplicable": [],
+      "rationale": "Python CLI framework; the library has no Click fixes and all JavaScript fixes must be language-gated out."
+    },
+    {
+      "id": "cobra",
+      "repo": "spf13/cobra",
+      "remote": "https://github.com/spf13/cobra.git",
+      "sha": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+      "language": "go",
+      "kind": "unrelated",
+      "expectedApplicable": [],
+      "rationale": "Go CLI framework; no Go-library fix targets Cobra and no JavaScript fix should apply."
+    },
+    {
+      "id": "ripgrep",
+      "repo": "BurntSushi/ripgrep",
+      "remote": "https://github.com/BurntSushi/ripgrep.git",
+      "sha": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+      "language": "rust",
+      "kind": "unrelated",
+      "expectedApplicable": [],
+      "rationale": "Rust search tool; tokio/hyper fixes must not apply just because the language matches."
+    },
+    {
+      "id": "chalk",
+      "repo": "chalk/chalk",
+      "remote": "https://github.com/chalk/chalk.git",
+      "sha": "72110019e147683f60e13fa0ff5c14a0c27cd9fe",
+      "language": "javascript",
+      "kind": "unrelated",
+      "expectedApplicable": [],
+      "rationale": "Small JavaScript terminal-color utility with no async, HTTP, cache or schema mechanism from the library."
+    }
+  ]
+}

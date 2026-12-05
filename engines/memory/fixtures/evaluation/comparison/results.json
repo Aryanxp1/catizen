@@ -1,0 +1,1607 @@
+{
+  "frozen": "2026-12-02",
+  "labeling": "Relevant paths are the non-test source files changed by the upstream fix commit (source cases) or the reviewed implementation cited by the transfer decision (Qyu). Labels were fixed before any ranking was run.",
+  "casesSha256": "391d3fa37feca085dd07705213270b7ed81b239090dd0cf67cf904ec3d7d8c58",
+  "limits": {
+    "maxDocuments": 5000,
+    "note": "Raised from the 2000 default because one pinned snapshot has 3721 chunks; identical for every arm."
+  },
+  "models": {
+    "embed": "sentence-transformers/all-MiniLM-L6-v2",
+    "rerank": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  },
+  "sie": {
+    "baseUrl": "http://127.0.0.1:18080",
+    "cacheEnabled": true,
+    "maxBatchSize": 32,
+    "contentCacheEntries": 8192
+  },
+  "serverWarmupMs": 160,
+  "armA": {
+    "model": "claude-sonnet-4-6",
+    "tools": "none (--tools \"\")",
+    "timeoutMsPerPair": 60000,
+    "maxBudgetUsdPerCall": 1,
+    "systemPrompt": "You are a code-location assistant. You have no tools. Answer with strict JSON only, with no prose and no code fences.",
+    "cwd": "fresh empty temporary directory, removed after the run",
+    "persistence": "--no-session-persistence",
+    "inputs": "vaccine title, contract, prerequisites, exclusions; indexed file paths with exported symbols",
+    "excludedInputs": "provenance URLs and SHAs, operations, experiment and oracle, repository chunks and excerpts, retrieval hints"
+  },
+  "arms": {
+    "A-frontier-only": "Frontier model, one call per pair, no tools, sees only file paths and exported symbols",
+    "A-control-blind": "Control: as A-frontier-only, with paths and exported names anonymised",
+    "B-lexical": "matchVaccineToRepository, BM25 lexical only, inference undefined",
+    "C-sie-full": "matchVaccineToRepository, SIE dense + RRF + SIE cross-encoder rerank top 20, fresh client per pair, cold then warm"
+  },
+  "summary": {
+    "A-frontier-only": {
+      "pairsScored": 4,
+      "errors": 0,
+      "pairsExpected": 4,
+      "recallAt1": "4/4",
+      "recallAt5": "4/4",
+      "mrr": 1,
+      "mrrAt5": 1,
+      "wall": {
+        "totalWallMs": 35540,
+        "meanWallMs": 8885
+      },
+      "modelCalls": 4,
+      "tokens": {
+        "input": 12642,
+        "cacheCreation": 20046,
+        "cacheRead": 48100,
+        "output": 777,
+        "total": 81565
+      },
+      "costUsd": 0.139323,
+      "note": "Reported by Claude CLI, all models, including CLI-internal side calls. Cache creation and reads depend on the CLI's prompt cache state, not just this task."
+    },
+    "A-control-blind": {
+      "pairsScored": 4,
+      "errors": 0,
+      "pairsExpected": 4,
+      "recallAt1": "1/4",
+      "recallAt5": "3/4",
+      "mrr": 0.35,
+      "mrrAt5": 0.35,
+      "wall": {
+        "totalWallMs": 34211,
+        "meanWallMs": 8553
+      },
+      "modelCalls": 4,
+      "tokens": {
+        "input": 2104,
+        "cacheCreation": 17496,
+        "cacheRead": 48100,
+        "output": 402,
+        "total": 68102
+      },
+      "costUsd": 0.122114,
+      "note": "Control only. Same prompt with paths and exported names anonymised. Not part of the three-way comparison."
+    },
+    "B-lexical": {
+      "pairsScored": 4,
+      "errors": 0,
+      "pairsExpected": 4,
+      "recallAt1": "0/4",
+      "recallAt5": "3/4",
+      "mrr": 0.254,
+      "mrrAt5": 0.229,
+      "wall": {
+        "cold": {
+          "totalWallMs": 292,
+          "meanWallMs": 73
+        },
+        "warm": {
+          "totalWallMs": 243,
+          "meanWallMs": 61
+        }
+      },
+      "sieCalls": 0,
+      "costUsd": 0,
+      "warmReproducesCold": true
+    },
+    "C-sie-full": {
+      "pairsScored": 4,
+      "errors": 0,
+      "pairsExpected": 4,
+      "recallAt1": "0/4",
+      "recallAt5": "3/4",
+      "mrr": 0.327,
+      "mrrAt5": 0.292,
+      "wall": {
+        "cold": {
+          "totalWallMs": 206144,
+          "meanWallMs": 51536
+        },
+        "warm": {
+          "totalWallMs": 8895,
+          "meanWallMs": 2224
+        }
+      },
+      "sie": {
+        "cold": {
+          "embedDriverCalls": 8,
+          "textsSentForEmbedding": 5972,
+          "rerankDriverCalls": 4,
+          "rerankDocs": 80
+        },
+        "warm": {
+          "embedDriverCalls": 8,
+          "textsSentForEmbedding": 0,
+          "cacheHitsServedLocally": 5972,
+          "rerankDriverCalls": 4,
+          "rerankDocs": 80
+        }
+      },
+      "warmReproducesCold": true,
+      "costUsd": 0,
+      "budget": {
+        "settledCredits": 0,
+        "unknownUsageRequests": 201
+      }
+    }
+  },
+  "scorableSubset": {
+    "pairsIncluded": [
+      "p-queue-source",
+      "qyu-transfer",
+      "swr-source",
+      "async-cache-dedupe-source"
+    ],
+    "pairsExcluded": [],
+    "rationale": "A pair is scorable only when every labelled file is in the indexed corpus. Excluded pairs cannot be ranked by any arm.",
+    "summary": {
+      "A-frontier-only": {
+        "pairsScored": 4,
+        "errors": 0,
+        "pairsExpected": 4,
+        "recallAt1": "4/4",
+        "recallAt5": "4/4",
+        "mrr": 1,
+        "mrrAt5": 1
+      },
+      "A-control-blind": {
+        "pairsScored": 4,
+        "errors": 0,
+        "pairsExpected": 4,
+        "recallAt1": "1/4",
+        "recallAt5": "3/4",
+        "mrr": 0.35,
+        "mrrAt5": 0.35
+      },
+      "B-lexical": {
+        "pairsScored": 4,
+        "errors": 0,
+        "pairsExpected": 4,
+        "recallAt1": "0/4",
+        "recallAt5": "3/4",
+        "mrr": 0.254,
+        "mrrAt5": 0.229
+      },
+      "C-sie-full": {
+        "pairsScored": 4,
+        "errors": 0,
+        "pairsExpected": 4,
+        "recallAt1": "0/4",
+        "recallAt5": "3/4",
+        "mrr": 0.327,
+        "mrrAt5": 0.292
+      }
+    }
+  },
+  "perPair": [
+    {
+      "pair": "p-queue-source",
+      "split": "development",
+      "relevant": [
+        "source/index.ts",
+        "source/priority-queue.ts",
+        "source/queue.ts"
+      ],
+      "corpusComplete": true,
+      "relevantMissing": [],
+      "firstRelevantFileRank": {
+        "A-frontier-only": 1,
+        "B-lexical": 3,
+        "C-sie-full": 7,
+        "A-control-blind": 1
+      }
+    },
+    {
+      "pair": "qyu-transfer",
+      "split": "held-out",
+      "relevant": [
+        "src/QyuBase.ts"
+      ],
+      "corpusComplete": true,
+      "relevantMissing": [],
+      "firstRelevantFileRank": {
+        "A-frontier-only": 1,
+        "B-lexical": 3,
+        "C-sie-full": 3,
+        "A-control-blind": 5
+      }
+    },
+    {
+      "pair": "swr-source",
+      "split": "development",
+      "relevant": [
+        "src/infinite/index.ts",
+        "src/infinite/types.ts"
+      ],
+      "corpusComplete": true,
+      "relevantMissing": [],
+      "firstRelevantFileRank": {
+        "A-frontier-only": 1,
+        "B-lexical": 10,
+        "C-sie-full": 3,
+        "A-control-blind": 5
+      }
+    },
+    {
+      "pair": "async-cache-dedupe-source",
+      "split": "development",
+      "relevant": [
+        "src/cache.js"
+      ],
+      "corpusComplete": true,
+      "relevantMissing": [],
+      "firstRelevantFileRank": {
+        "A-frontier-only": 1,
+        "B-lexical": 4,
+        "C-sie-full": 2,
+        "A-control-blind": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "pair": "p-queue-source",
+      "split": "development",
+      "commit": "3bd13ea130b105d8521e0ba4115a68671967200d",
+      "chunks": 820,
+      "corpus": {
+        "indexedFiles": 15,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "arm": "A-frontier-only",
+      "pass": "single",
+      "status": "OK",
+      "wallMs": 9479,
+      "apiDurationMs": 5433,
+      "firstRelevantFileRank": 1,
+      "hitAt1": true,
+      "hitAt5": true,
+      "reciprocalRank": 1,
+      "reciprocalRankAt5": 1,
+      "top5": [
+        "source/index.ts",
+        "source/options.ts",
+        "test/basic.ts",
+        "source/queue.ts",
+        "source/priority-queue.ts"
+      ],
+      "answer": "{\"files\":[\"source/index.ts\",\"source/options.ts\",\"test/basic.ts\",\"source/queue.ts\",\"source/priority-queue.ts\"]}",
+      "fileCount": 15,
+      "promptChars": 1504,
+      "promptSha256": "0d9d2cbfa8cbcb62cec9e803b73509aca3886a62b7112ee2969ceefcf0edc9d7",
+      "model": "claude-sonnet-4-6",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-4-6"
+      ],
+      "numTurns": 1,
+      "stopReason": "end_turn",
+      "tokens": {
+        "input": 1746,
+        "cacheCreation": 3192,
+        "cacheRead": 12025,
+        "output": 366,
+        "total": 17329
+      },
+      "primaryUsage": {
+        "input": 3,
+        "cacheCreation": 3192,
+        "cacheRead": 12025,
+        "output": 40
+      },
+      "costUsd": 0.0237058
+    },
+    {
+      "pair": "p-queue-source",
+      "split": "development",
+      "commit": "3bd13ea130b105d8521e0ba4115a68671967200d",
+      "chunks": 820,
+      "corpus": {
+        "indexedFiles": 15,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "arm": "A-control-blind",
+      "pass": "single",
+      "status": "OK",
+      "wallMs": 8349,
+      "apiDurationMs": 1480,
+      "firstRelevantFileRank": 1,
+      "hitAt1": true,
+      "hitAt5": true,
+      "reciprocalRank": 1,
+      "reciprocalRankAt5": 1,
+      "top5": [
+        "source/index.ts",
+        "source/options.ts",
+        "source/priority-queue.ts",
+        "source/queue.ts",
+        "source/lower-bound.ts"
+      ],
+      "answer": "{\"files\":[\"file-015.ts\",\"file-013.ts\",\"file-014.ts\",\"file-005.ts\",\"file-002.ts\"]}",
+      "fileCount": 15,
+      "promptChars": 1531,
+      "promptSha256": "d2810ff734a94ebf5d9cb92479a8c0c268cae046a94f9f3b0891aff4829a46bf",
+      "model": "claude-sonnet-4-6",
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "numTurns": 1,
+      "stopReason": "end_turn",
+      "tokens": {
+        "input": 3,
+        "cacheCreation": 3225,
+        "cacheRead": 12025,
+        "output": 38,
+        "total": 15291
+      },
+      "primaryUsage": {
+        "input": 3,
+        "cacheCreation": 3225,
+        "cacheRead": 12025,
+        "output": 38
+      },
+      "costUsd": 0.0235365
+    },
+    {
+      "pair": "p-queue-source",
+      "split": "development",
+      "commit": "3bd13ea130b105d8521e0ba4115a68671967200d",
+      "chunks": 820,
+      "corpus": {
+        "indexedFiles": 15,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "arm": "B-lexical",
+      "pass": "cold",
+      "status": "OK",
+      "wallMs": 49,
+      "candidates": 30,
+      "firstRelevantFileRank": 3,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.3333333333333333,
+      "reciprocalRankAt5": 0.3333333333333333,
+      "top5": [
+        "readme.md",
+        "source/options.ts",
+        "source/index.ts",
+        "test/advanced.ts",
+        "test/basic.ts"
+      ],
+      "chunkFirstRelevantRank": 8,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null
+    },
+    {
+      "pair": "p-queue-source",
+      "split": "development",
+      "commit": "3bd13ea130b105d8521e0ba4115a68671967200d",
+      "chunks": 820,
+      "corpus": {
+        "indexedFiles": 15,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "arm": "B-lexical",
+      "pass": "warm",
+      "status": "OK",
+      "wallMs": 39,
+      "candidates": 30,
+      "firstRelevantFileRank": 3,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.3333333333333333,
+      "reciprocalRankAt5": 0.3333333333333333,
+      "top5": [
+        "readme.md",
+        "source/options.ts",
+        "source/index.ts",
+        "test/advanced.ts",
+        "test/basic.ts"
+      ],
+      "chunkFirstRelevantRank": 8,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null,
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "p-queue-source",
+      "split": "development",
+      "commit": "3bd13ea130b105d8521e0ba4115a68671967200d",
+      "chunks": 820,
+      "corpus": {
+        "indexedFiles": 15,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "arm": "C-sie-full",
+      "pass": "cold",
+      "status": "OK",
+      "wallMs": 28740,
+      "candidates": 50,
+      "firstRelevantFileRank": 7,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.14285714285714285,
+      "reciprocalRankAt5": 0,
+      "top5": [
+        "readme.md",
+        "test/advanced.ts",
+        "source/options.ts",
+        "test/validation.ts",
+        "test/strict.ts"
+      ],
+      "chunkFirstRelevantRank": 19,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 821,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 0,
+        "misses": 821
+      }
+    },
+    {
+      "pair": "p-queue-source",
+      "split": "development",
+      "commit": "3bd13ea130b105d8521e0ba4115a68671967200d",
+      "chunks": 820,
+      "corpus": {
+        "indexedFiles": 15,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "arm": "C-sie-full",
+      "pass": "warm",
+      "status": "OK",
+      "wallMs": 1813,
+      "candidates": 50,
+      "firstRelevantFileRank": 7,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.14285714285714285,
+      "reciprocalRankAt5": 0,
+      "top5": [
+        "readme.md",
+        "test/advanced.ts",
+        "source/options.ts",
+        "test/validation.ts",
+        "test/strict.ts"
+      ],
+      "chunkFirstRelevantRank": 19,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 821,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 821,
+        "misses": 0
+      },
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "qyu-transfer",
+      "split": "held-out",
+      "commit": "bb808810baa516a3b89bc62844d7611f0dc2c98e",
+      "chunks": 291,
+      "corpus": {
+        "indexedFiles": 18,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "arm": "A-frontier-only",
+      "pass": "single",
+      "status": "OK",
+      "wallMs": 8308,
+      "apiDurationMs": 1655,
+      "firstRelevantFileRank": 1,
+      "hitAt1": true,
+      "hitAt5": true,
+      "reciprocalRank": 1,
+      "reciprocalRankAt5": 1,
+      "top5": [
+        "src/QyuBase.ts",
+        "src/qyu.spec.ts",
+        "src/Qyu.ts",
+        "spec/qyu.test.ts",
+        "src/utils/promiseWithResolvers.ts"
+      ],
+      "answer": "{\"files\":[\"src/QyuBase.ts\",\"src/qyu.spec.ts\",\"src/Qyu.ts\",\"spec/qyu.test.ts\",\"src/utils/promiseWithResolvers.ts\"]}",
+      "fileCount": 18,
+      "promptChars": 1725,
+      "promptSha256": "86f40fe7c88e272de7a27cf851d50201f1b5e8fb32ec8f695f137e926408cba2",
+      "model": "claude-sonnet-4-6",
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "numTurns": 1,
+      "stopReason": "end_turn",
+      "tokens": {
+        "input": 3,
+        "cacheCreation": 3305,
+        "cacheRead": 12025,
+        "output": 56,
+        "total": 15389
+      },
+      "primaryUsage": {
+        "input": 3,
+        "cacheCreation": 3305,
+        "cacheRead": 12025,
+        "output": 56
+      },
+      "costUsd": 0.0242865
+    },
+    {
+      "pair": "qyu-transfer",
+      "split": "held-out",
+      "commit": "bb808810baa516a3b89bc62844d7611f0dc2c98e",
+      "chunks": 291,
+      "corpus": {
+        "indexedFiles": 18,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "arm": "A-control-blind",
+      "pass": "single",
+      "status": "OK",
+      "wallMs": 8467,
+      "apiDurationMs": 1741,
+      "firstRelevantFileRank": 5,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.2,
+      "reciprocalRankAt5": 0.2,
+      "top5": [
+        "spec/libraryEntrypoint.ts",
+        "spec/testUtils/index.ts",
+        "src/index.ts",
+        "src/Qyu.ts",
+        "src/QyuBase.ts"
+      ],
+      "answer": "{\"files\":[\"file-007.ts\",\"file-016.ts\",\"file-013.ts\",\"file-011.ts\",\"file-003.ts\"]}",
+      "fileCount": 18,
+      "promptChars": 1545,
+      "promptSha256": "eee28ce82326143e92709fcf0228b6541fecbe2d4c25416502dfdf5a1f3b3a23",
+      "model": "claude-sonnet-4-6",
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "numTurns": 1,
+      "stopReason": "end_turn",
+      "tokens": {
+        "input": 3,
+        "cacheCreation": 3229,
+        "cacheRead": 12025,
+        "output": 38,
+        "total": 15295
+      },
+      "primaryUsage": {
+        "input": 3,
+        "cacheCreation": 3229,
+        "cacheRead": 12025,
+        "output": 38
+      },
+      "costUsd": 0.0235605
+    },
+    {
+      "pair": "qyu-transfer",
+      "split": "held-out",
+      "commit": "bb808810baa516a3b89bc62844d7611f0dc2c98e",
+      "chunks": 291,
+      "corpus": {
+        "indexedFiles": 18,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "arm": "B-lexical",
+      "pass": "cold",
+      "status": "OK",
+      "wallMs": 11,
+      "candidates": 30,
+      "firstRelevantFileRank": 3,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.3333333333333333,
+      "reciprocalRankAt5": 0.3333333333333333,
+      "top5": [
+        "src/qyu.spec.ts",
+        "README.md",
+        "src/QyuBase.ts"
+      ],
+      "chunkFirstRelevantRank": 11,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null
+    },
+    {
+      "pair": "qyu-transfer",
+      "split": "held-out",
+      "commit": "bb808810baa516a3b89bc62844d7611f0dc2c98e",
+      "chunks": 291,
+      "corpus": {
+        "indexedFiles": 18,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "arm": "B-lexical",
+      "pass": "warm",
+      "status": "OK",
+      "wallMs": 10,
+      "candidates": 30,
+      "firstRelevantFileRank": 3,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.3333333333333333,
+      "reciprocalRankAt5": 0.3333333333333333,
+      "top5": [
+        "src/qyu.spec.ts",
+        "README.md",
+        "src/QyuBase.ts"
+      ],
+      "chunkFirstRelevantRank": 11,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null,
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "qyu-transfer",
+      "split": "held-out",
+      "commit": "bb808810baa516a3b89bc62844d7611f0dc2c98e",
+      "chunks": 291,
+      "corpus": {
+        "indexedFiles": 18,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "arm": "C-sie-full",
+      "pass": "cold",
+      "status": "OK",
+      "wallMs": 12247,
+      "candidates": 40,
+      "firstRelevantFileRank": 3,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.3333333333333333,
+      "reciprocalRankAt5": 0.3333333333333333,
+      "top5": [
+        "src/qyu.spec.ts",
+        "README.md",
+        "src/QyuBase.ts",
+        "spec/qyu.test.ts"
+      ],
+      "chunkFirstRelevantRank": 6,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 292,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 0,
+        "misses": 292
+      }
+    },
+    {
+      "pair": "qyu-transfer",
+      "split": "held-out",
+      "commit": "bb808810baa516a3b89bc62844d7611f0dc2c98e",
+      "chunks": 291,
+      "corpus": {
+        "indexedFiles": 18,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "arm": "C-sie-full",
+      "pass": "warm",
+      "status": "OK",
+      "wallMs": 2003,
+      "candidates": 40,
+      "firstRelevantFileRank": 3,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.3333333333333333,
+      "reciprocalRankAt5": 0.3333333333333333,
+      "top5": [
+        "src/qyu.spec.ts",
+        "README.md",
+        "src/QyuBase.ts",
+        "spec/qyu.test.ts"
+      ],
+      "chunkFirstRelevantRank": 6,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 292,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 292,
+        "misses": 0
+      },
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "swr-source",
+      "split": "development",
+      "commit": "9ed1240a4cf799e316a793c22c6800cc6482d389",
+      "chunks": 3798,
+      "corpus": {
+        "indexedFiles": 284,
+        "excludedByReason": {
+          "generatedOrDependency": 4
+        },
+        "relevantMissing": []
+      },
+      "arm": "A-frontier-only",
+      "pass": "single",
+      "status": "OK",
+      "wallMs": 9450,
+      "apiDurationMs": 4545,
+      "firstRelevantFileRank": 1,
+      "hitAt1": true,
+      "hitAt5": true,
+      "reciprocalRank": 1,
+      "reciprocalRankAt5": 1,
+      "top5": [
+        "src/infinite/index.ts",
+        "src/_internal/utils/mutate.ts",
+        "src/index/use-swr.ts",
+        "src/_internal/utils/cache.ts",
+        "test/use-swr-infinite.test.tsx"
+      ],
+      "answer": "{\"files\":[\"src/infinite/index.ts\",\"src/_internal/utils/mutate.ts\",\"src/index/use-swr.ts\",\"src/_internal/utils/cache.ts\",\"test/use-swr-infinite.test.tsx\"]}",
+      "fileCount": 284,
+      "promptChars": 20995,
+      "promptSha256": "3ad19ed8d7b1675fc9c100a6853494b2ee52e4c5aa20339a8e4ce9c9a201e2b8",
+      "model": "claude-sonnet-4-6",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-4-6"
+      ],
+      "numTurns": 1,
+      "stopReason": "end_turn",
+      "tokens": {
+        "input": 10890,
+        "cacheCreation": 9912,
+        "cacheRead": 12025,
+        "output": 310,
+        "total": 33137
+      },
+      "primaryUsage": {
+        "input": 3,
+        "cacheCreation": 9912,
+        "cacheRead": 12025,
+        "output": 61
+      },
+      "costUsd": 0.0652167
+    },
+    {
+      "pair": "swr-source",
+      "split": "development",
+      "commit": "9ed1240a4cf799e316a793c22c6800cc6482d389",
+      "chunks": 3798,
+      "corpus": {
+        "indexedFiles": 284,
+        "excludedByReason": {
+          "generatedOrDependency": 4
+        },
+        "relevantMissing": []
+      },
+      "arm": "A-control-blind",
+      "pass": "single",
+      "status": "OK",
+      "wallMs": 8471,
+      "apiDurationMs": 1679,
+      "firstRelevantFileRank": 5,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.2,
+      "reciprocalRankAt5": 0.2,
+      "top5": [
+        "src/_internal/index.ts",
+        "src/index/index.ts",
+        "src/mutation/types.ts",
+        "src/_internal/types.ts",
+        "src/infinite/types.ts"
+      ],
+      "answer": "{\"files\":[\"file-198.ts\",\"file-054.ts\",\"file-087.ts\",\"file-078.ts\",\"file-261.ts\"]}",
+      "fileCount": 284,
+      "promptChars": 12992,
+      "promptSha256": "4b5267629a07711f237a7cc2b4c3ba513be3d2dceb6dcffe7e7c74a27c0f63a7",
+      "model": "claude-sonnet-4-6",
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "numTurns": 1,
+      "stopReason": "end_turn",
+      "tokens": {
+        "input": 3,
+        "cacheCreation": 7513,
+        "cacheRead": 12025,
+        "output": 38,
+        "total": 19579
+      },
+      "primaryUsage": {
+        "input": 3,
+        "cacheCreation": 7513,
+        "cacheRead": 12025,
+        "output": 38
+      },
+      "costUsd": 0.0492645
+    },
+    {
+      "pair": "swr-source",
+      "split": "development",
+      "commit": "9ed1240a4cf799e316a793c22c6800cc6482d389",
+      "chunks": 3798,
+      "corpus": {
+        "indexedFiles": 284,
+        "excludedByReason": {
+          "generatedOrDependency": 4
+        },
+        "relevantMissing": []
+      },
+      "arm": "B-lexical",
+      "pass": "cold",
+      "status": "OK",
+      "wallMs": 177,
+      "candidates": 30,
+      "firstRelevantFileRank": 10,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.1,
+      "reciprocalRankAt5": 0,
+      "top5": [
+        "test/e2e/promise-scenarios.test.ts",
+        "src/_internal/types.ts",
+        "README.md",
+        "test/e2e/site/app/rsc-unstable-preload-conditional/page.tsx",
+        ".github/CONTRIBUTING.md"
+      ],
+      "chunkFirstRelevantRank": 16,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null
+    },
+    {
+      "pair": "swr-source",
+      "split": "development",
+      "commit": "9ed1240a4cf799e316a793c22c6800cc6482d389",
+      "chunks": 3798,
+      "corpus": {
+        "indexedFiles": 284,
+        "excludedByReason": {
+          "generatedOrDependency": 4
+        },
+        "relevantMissing": []
+      },
+      "arm": "B-lexical",
+      "pass": "warm",
+      "status": "OK",
+      "wallMs": 147,
+      "candidates": 30,
+      "firstRelevantFileRank": 10,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.1,
+      "reciprocalRankAt5": 0,
+      "top5": [
+        "test/e2e/promise-scenarios.test.ts",
+        "src/_internal/types.ts",
+        "README.md",
+        "test/e2e/site/app/rsc-unstable-preload-conditional/page.tsx",
+        ".github/CONTRIBUTING.md"
+      ],
+      "chunkFirstRelevantRank": 16,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null,
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "swr-source",
+      "split": "development",
+      "commit": "9ed1240a4cf799e316a793c22c6800cc6482d389",
+      "chunks": 3798,
+      "corpus": {
+        "indexedFiles": 284,
+        "excludedByReason": {
+          "generatedOrDependency": 4
+        },
+        "relevantMissing": []
+      },
+      "arm": "C-sie-full",
+      "pass": "cold",
+      "status": "OK",
+      "wallMs": 128614,
+      "candidates": 54,
+      "firstRelevantFileRank": 3,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.3333333333333333,
+      "reciprocalRankAt5": 0.3333333333333333,
+      "top5": [
+        "src/index/use-swr.ts",
+        "src/_internal/types.ts",
+        "src/infinite/index.ts",
+        "test/e2e/suspense-scenarios.test.ts",
+        "test/e2e/site/app/rsc-unstable-preload-conditional/page.tsx"
+      ],
+      "chunkFirstRelevantRank": 3,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 3799,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 0,
+        "misses": 3799
+      }
+    },
+    {
+      "pair": "swr-source",
+      "split": "development",
+      "commit": "9ed1240a4cf799e316a793c22c6800cc6482d389",
+      "chunks": 3798,
+      "corpus": {
+        "indexedFiles": 284,
+        "excludedByReason": {
+          "generatedOrDependency": 4
+        },
+        "relevantMissing": []
+      },
+      "arm": "C-sie-full",
+      "pass": "warm",
+      "status": "OK",
+      "wallMs": 2458,
+      "candidates": 54,
+      "firstRelevantFileRank": 3,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.3333333333333333,
+      "reciprocalRankAt5": 0.3333333333333333,
+      "top5": [
+        "src/index/use-swr.ts",
+        "src/_internal/types.ts",
+        "src/infinite/index.ts",
+        "test/e2e/suspense-scenarios.test.ts",
+        "test/e2e/site/app/rsc-unstable-preload-conditional/page.tsx"
+      ],
+      "chunkFirstRelevantRank": 3,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 3799,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 3799,
+        "misses": 0
+      },
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "async-cache-dedupe-source",
+      "split": "development",
+      "commit": "9d7bcdbf867885245747fa62567f07056c229fa0",
+      "chunks": 1059,
+      "corpus": {
+        "indexedFiles": 38,
+        "excludedByReason": {
+          "generatedOrDependency": 1
+        },
+        "relevantMissing": []
+      },
+      "arm": "A-frontier-only",
+      "pass": "single",
+      "status": "OK",
+      "wallMs": 8303,
+      "apiDurationMs": 1556,
+      "firstRelevantFileRank": 1,
+      "hitAt1": true,
+      "hitAt5": true,
+      "reciprocalRank": 1,
+      "reciprocalRankAt5": 1,
+      "top5": [
+        "src/cache.js",
+        "test/stale.test.js",
+        "src/storage/memory.js",
+        "src/util.js",
+        "test/cache.test.js"
+      ],
+      "answer": "{\"files\":[\"src/cache.js\",\"test/stale.test.js\",\"src/storage/memory.js\",\"src/util.js\",\"test/cache.test.js\"]}",
+      "fileCount": 38,
+      "promptChars": 2821,
+      "promptSha256": "4f477709e0b31caebc0e6c840ef5274b44eb7a102877b8f40eccf8ae7fc1357b",
+      "model": "claude-sonnet-4-6",
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "numTurns": 1,
+      "stopReason": "end_turn",
+      "tokens": {
+        "input": 3,
+        "cacheCreation": 3637,
+        "cacheRead": 12025,
+        "output": 45,
+        "total": 15710
+      },
+      "primaryUsage": {
+        "input": 3,
+        "cacheCreation": 3637,
+        "cacheRead": 12025,
+        "output": 45
+      },
+      "costUsd": 0.0261135
+    },
+    {
+      "pair": "async-cache-dedupe-source",
+      "split": "development",
+      "commit": "9d7bcdbf867885245747fa62567f07056c229fa0",
+      "chunks": 1059,
+      "corpus": {
+        "indexedFiles": 38,
+        "excludedByReason": {
+          "generatedOrDependency": 1
+        },
+        "relevantMissing": []
+      },
+      "arm": "A-control-blind",
+      "pass": "single",
+      "status": "OK",
+      "wallMs": 8924,
+      "apiDurationMs": 4520,
+      "firstRelevantFileRank": null,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0,
+      "reciprocalRankAt5": 0,
+      "top5": [
+        "test/browser/fixtures/esbuild.browser-shims.mjs",
+        "index.test-d.ts",
+        "test/browser/fixtures/esbuild.browser.config.mjs",
+        "test/browser/fixtures/vite.browser.config.mjs",
+        "examples/basic.mjs"
+      ],
+      "answer": "{\"files\":[\"file-030.mjs\",\"file-014.ts\",\"file-033.mjs\",\"file-021.mjs\",\"file-026.mjs\"]}",
+      "fileCount": 38,
+      "promptChars": 2351,
+      "promptSha256": "e94ad6e90f6cfe346d46936963c69e918a319dcf07aa69d17c1d921d850d94ff",
+      "model": "claude-sonnet-4-6",
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-4-6"
+      ],
+      "numTurns": 1,
+      "stopReason": "end_turn",
+      "tokens": {
+        "input": 2095,
+        "cacheCreation": 3529,
+        "cacheRead": 12025,
+        "output": 288,
+        "total": 17937
+      },
+      "primaryUsage": {
+        "input": 3,
+        "cacheCreation": 3529,
+        "cacheRead": 12025,
+        "output": 42
+      },
+      "costUsd": 0.0257527
+    },
+    {
+      "pair": "async-cache-dedupe-source",
+      "split": "development",
+      "commit": "9d7bcdbf867885245747fa62567f07056c229fa0",
+      "chunks": 1059,
+      "corpus": {
+        "indexedFiles": 38,
+        "excludedByReason": {
+          "generatedOrDependency": 1
+        },
+        "relevantMissing": []
+      },
+      "arm": "B-lexical",
+      "pass": "cold",
+      "status": "OK",
+      "wallMs": 55,
+      "candidates": 30,
+      "firstRelevantFileRank": 4,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.25,
+      "reciprocalRankAt5": 0.25,
+      "top5": [
+        "README.md",
+        "src/storage/memory.js",
+        "test/base.test.js",
+        "src/cache.js",
+        "examples/basic.mjs"
+      ],
+      "chunkFirstRelevantRank": 11,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null
+    },
+    {
+      "pair": "async-cache-dedupe-source",
+      "split": "development",
+      "commit": "9d7bcdbf867885245747fa62567f07056c229fa0",
+      "chunks": 1059,
+      "corpus": {
+        "indexedFiles": 38,
+        "excludedByReason": {
+          "generatedOrDependency": 1
+        },
+        "relevantMissing": []
+      },
+      "arm": "B-lexical",
+      "pass": "warm",
+      "status": "OK",
+      "wallMs": 47,
+      "candidates": 30,
+      "firstRelevantFileRank": 4,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.25,
+      "reciprocalRankAt5": 0.25,
+      "top5": [
+        "README.md",
+        "src/storage/memory.js",
+        "test/base.test.js",
+        "src/cache.js",
+        "examples/basic.mjs"
+      ],
+      "chunkFirstRelevantRank": 11,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null,
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "async-cache-dedupe-source",
+      "split": "development",
+      "commit": "9d7bcdbf867885245747fa62567f07056c229fa0",
+      "chunks": 1059,
+      "corpus": {
+        "indexedFiles": 38,
+        "excludedByReason": {
+          "generatedOrDependency": 1
+        },
+        "relevantMissing": []
+      },
+      "arm": "C-sie-full",
+      "pass": "cold",
+      "status": "OK",
+      "wallMs": 36543,
+      "candidates": 57,
+      "firstRelevantFileRank": 2,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.5,
+      "reciprocalRankAt5": 0.5,
+      "top5": [
+        "test/stale.test.js",
+        "src/cache.js",
+        "README.md",
+        "src/storage/memory.js",
+        "test/ttl.test.js"
+      ],
+      "chunkFirstRelevantRank": 2,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 1060,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 0,
+        "misses": 1060
+      }
+    },
+    {
+      "pair": "async-cache-dedupe-source",
+      "split": "development",
+      "commit": "9d7bcdbf867885245747fa62567f07056c229fa0",
+      "chunks": 1059,
+      "corpus": {
+        "indexedFiles": 38,
+        "excludedByReason": {
+          "generatedOrDependency": 1
+        },
+        "relevantMissing": []
+      },
+      "arm": "C-sie-full",
+      "pass": "warm",
+      "status": "OK",
+      "wallMs": 2621,
+      "candidates": 57,
+      "firstRelevantFileRank": 2,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.5,
+      "reciprocalRankAt5": 0.5,
+      "top5": [
+        "test/stale.test.js",
+        "src/cache.js",
+        "README.md",
+        "src/storage/memory.js",
+        "test/ttl.test.js"
+      ],
+      "chunkFirstRelevantRank": 2,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 1060,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 1060,
+        "misses": 0
+      },
+      "sameRankingAsCold": true
+    }
+  ],
+  "casesStatus": [
+    {
+      "id": "p-queue-241-queued-abort",
+      "vaccine": {
+        "path": "fixtures/cases/p-queue-241-queued-abort/vaccine.json",
+        "sha256": "923177e4c67da3d7541118eb11e3d41a50f2c606389b055bc7c112cf22075002"
+      },
+      "evidence": [
+        {
+          "path": "fixtures/cases/p-queue-241-queued-abort/README.md",
+          "exists": true,
+          "type": "file",
+          "bytes": 4426,
+          "sha256": "04d5cbea364681f0ab8a26ab63694a1cce0576dbb09ccd223932a80c028ea1c7",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/p-queue-241-queued-abort/qualify.ts",
+          "exists": true,
+          "type": "file",
+          "bytes": 2950,
+          "sha256": "9475320cf72bf9c5600efca9e305142a643b94a51cd3aa7a2b8967ec6976859a",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/p-queue-241-queued-abort/qualification-plan.ts",
+          "exists": true,
+          "type": "file",
+          "bytes": 1842,
+          "sha256": "b28cb6dafdf58c599b8d7127bb7beaf7774caf33a7e06cd3778d1b082c8bad72",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/p-queue-241-queued-abort/replay.mjs",
+          "exists": true,
+          "type": "file",
+          "bytes": 2020,
+          "sha256": "3d884ad1d94a4818e4921dc46f5040370e12395a0c926d89015f24f96ca94e96",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/p-queue-241-queued-abort/repair/README.md",
+          "exists": true,
+          "type": "file",
+          "bytes": 2054,
+          "sha256": "e8b6226af66c6231d5f6dead2b6ed9aeafffe020c1d8569bdd8153d37c2eab9d",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/p-queue-241-queued-abort/repair/evidence.json",
+          "exists": true,
+          "type": "file",
+          "bytes": 2260,
+          "sha256": "9e4302340730c7504bf85c360e1df58d378fb560c453b402b765c276980bc66d",
+          "tracked": true,
+          "beforeStatusCounts": {
+            "FAIL": 3
+          },
+          "afterStatusCounts": {
+            "PASS": 3
+          }
+        },
+        {
+          "path": "fixtures/cases/p-queue-241-queued-abort/repair/repair.patch",
+          "exists": true,
+          "type": "file",
+          "bytes": 563,
+          "sha256": "dd0165d72f11a202714c2baa9f845fa937ba25011916fe91b1f81444b956827d",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/p-queue-241-queued-abort/repair/verify-repair.ts",
+          "exists": true,
+          "type": "file",
+          "bytes": 6083,
+          "sha256": "4833dcb186669256bee4dcc745cadb236551de246383e0e4992ad2e6a4fca313",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/transfer/queue-cancellation.md",
+          "exists": true,
+          "type": "file",
+          "bytes": 7262,
+          "sha256": "b06a13d5edc2956e2d362f272429d64e402d424a6aadad936b9ccec1f4dbd7de",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/transfer/qyu/replay.ts",
+          "exists": true,
+          "type": "file",
+          "bytes": 2907,
+          "sha256": "508a2cdf0a5a49992c74299747d18ff88d7f2f26c7ebc2b90e3714e0184941f4",
+          "tracked": true
+        }
+      ]
+    },
+    {
+      "id": "swr-4355-stale-page",
+      "vaccine": {
+        "path": "fixtures/cases/swr-4355-stale-page/vaccine.json",
+        "sha256": "b704251d77e08bdbe70dc906e56eae653f0bb62eb78d0b0f7a4affa87b5f596c"
+      },
+      "evidence": [
+        {
+          "path": "fixtures/cases/swr-4355-stale-page/README.md",
+          "exists": true,
+          "type": "file",
+          "bytes": 3103,
+          "sha256": "9490739184e5bf31f978f38226f8e95759b4fdb3cd6a3fe923abf2362829d91e",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/swr-4355-stale-page/qualify.mjs",
+          "exists": true,
+          "type": "file",
+          "bytes": 2834,
+          "sha256": "87489e8fa6a0ab57984b19f034d5808b141a768ed56c6bb96491f973c453c993",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/swr-4355-stale-page/replay.test.tsx",
+          "exists": true,
+          "type": "file",
+          "bytes": 2335,
+          "sha256": "74442081b0c949fe66a07db4bca4028312f8ef8a8d2077beb798ff051cf3f16e",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/swr-4355-stale-page/repair/README.md",
+          "exists": true,
+          "type": "file",
+          "bytes": 4896,
+          "sha256": "b762d5acd9e9980fb2c7ecd1cd85dd74079ddeae42375a25e799fb4ca1431268",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/swr-4355-stale-page/repair/evidence.json",
+          "exists": true,
+          "type": "file",
+          "bytes": 2753,
+          "sha256": "eba132e2bfef30294db2785862e60f4a52345d0fb02ad4308effee485573dafb",
+          "tracked": true,
+          "beforeStatusCounts": {
+            "FAIL": 3
+          },
+          "afterStatusCounts": {
+            "PASS": 3
+          }
+        },
+        {
+          "path": "fixtures/cases/swr-4355-stale-page/repair/repair.patch",
+          "exists": true,
+          "type": "file",
+          "bytes": 1803,
+          "sha256": "39b2b0b697d0ac59e262e77f14d50d26094c5b6ed20c93c3190346fac7943065",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/swr-4355-stale-page/repair/verify-repair.ts",
+          "exists": true,
+          "type": "file",
+          "bytes": 11557,
+          "sha256": "5ebdf3c21831e05f7ebafddd7230b9bc68bed01568dabc5ee072e7750c51e48e",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/transfer/stale-completion.md",
+          "exists": true,
+          "type": "file",
+          "bytes": 7342,
+          "sha256": "92c6c73eafdd72aae2cb5ad3d0767d50224189f1c3453f4cfdcbc97b1e62ad41",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/transfer/stale-completion-target/replay.ts",
+          "exists": true,
+          "type": "file",
+          "bytes": 2822,
+          "sha256": "87a061f79e9c90a7753633362913bdeb467c6e62b61bbee5347d50bb0426749f",
+          "tracked": true
+        }
+      ]
+    },
+    {
+      "id": "async-deduplication",
+      "vaccine": {
+        "path": "fixtures/cases/async-deduplication/vaccine.json",
+        "sha256": "1cdc9b461801b76069abb076966e1179012ff78dd359537adc5eff3f131c382f"
+      },
+      "evidence": [
+        {
+          "path": "fixtures/cases/async-deduplication/README.md",
+          "exists": true,
+          "type": "file",
+          "bytes": 6965,
+          "sha256": "71ec0985c76b45d604272b41aa7d221cb9d0dd6e909dce2857485613eb8d57c8",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/async-deduplication/qualify.ts",
+          "exists": true,
+          "type": "file",
+          "bytes": 3070,
+          "sha256": "b32c30c21108841db2984d0bef5d6854f40118f156ca0befa74972a59b3c6c49",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/async-deduplication/replay.mjs",
+          "exists": true,
+          "type": "file",
+          "bytes": 2199,
+          "sha256": "9e07cb831f110f94f2a715138c5097e68f694b6da84716b86fa24a6cbbac6aaf",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/async-deduplication/adapter.mjs",
+          "exists": true,
+          "type": "file",
+          "bytes": 1732,
+          "sha256": "e3b50c6757c8316baefeaff5b3de03d9c4df551e29715336e71627711cfcf861",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/async-deduplication/reference",
+          "exists": true,
+          "type": "directory",
+          "entries": 3,
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/async-deduplication/repair/README.md",
+          "exists": true,
+          "type": "file",
+          "bytes": 5059,
+          "sha256": "4a8c3eea974ffbdb6eb5733290274a7185f8e3e5d5d17352ec4d66c1c51f65bd",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/async-deduplication/repair/evidence.json",
+          "exists": true,
+          "type": "file",
+          "bytes": 2370,
+          "sha256": "d3ebeba18bff6e73b973f43d8ffb3cc43503b7ca9e01b97e2715b05be310fdce",
+          "tracked": true,
+          "beforeStatusCounts": {
+            "FAIL": 3
+          },
+          "afterStatusCounts": {
+            "PASS": 3
+          }
+        },
+        {
+          "path": "fixtures/cases/async-deduplication/repair/repair.patch",
+          "exists": true,
+          "type": "file",
+          "bytes": 1143,
+          "sha256": "81e89a64f0238a2bbd1099a651c0722175372afb71cc2de33082525db6a92e1c",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/cases/async-deduplication/repair/verify-repair.ts",
+          "exists": true,
+          "type": "file",
+          "bytes": 6072,
+          "sha256": "a4ac506eeb84b7261ef0db686421be2742e076bf8986676c6c30265e7f7001f9",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/transfer/async-deduplication.md",
+          "exists": true,
+          "type": "file",
+          "bytes": 6472,
+          "sha256": "318bf721ee7580e71da76e6c782308bcaeef5a781b9fe64d893d3622889b267c",
+          "tracked": true
+        },
+        {
+          "path": "fixtures/transfer/stale-refresh-target/replay.ts",
+          "exists": true,
+          "type": "file",
+          "bytes": 2974,
+          "sha256": "f45f990753dc9a03257d2b6fbae085d47d3d4cb72bd974208841c2e10f54edd6",
+          "tracked": true
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Four pairs (three development, one held-out Qyu). The results are directional and not statistically significant. Every cell is a single run with no repeats.",
+    "The Qyu pair cannot measure retrieval. The indexer excludes src/QyuBase.ts (the labelled file) as secretContent, because its secret pattern matches TypeScript `private` class members. Every arm therefore misses it by construction. This is an indexer false positive that is out of scope here; the labels are unchanged. Use scorableSubset for the three pairs whose labels are all indexed.",
+    "Arm A is not the same task as Arms B and C. It sees the vaccine text plus a path and export list, but not file contents, chunks, or the isolated verifier/repair pipeline. Arms B and C index full source chunks deterministically.",
+    "Arm A receives only file paths and exported symbols, so it cannot read file bodies, tests, or the README text. Arms B and C score excerpts of every chunk.",
+    "Contamination: p-queue, swr and async-cache-dedupe are public repositories, and the model may recognise them from paths and export names. The A-control-blind row removes those names (paths and symbols anonymised, same contract text and file count). Compare A and A-control-blind before reading A's lead as task skill.",
+    "Arm A returns 5 files, so its MRR is truncated. mrrAt5 is the apples-to-apples MRR across arms.",
+    "Arm A is one stochastic sample per pair with no repeats. Its cost includes CLI context overhead per call (cache creation and reads), which depends on the CLI's prompt cache state.",
+    "The CLI may make an internal side call on a second model; it is counted in tokens and cost because it is in the reported envelope.",
+    "Arm C cold timings are measured on a fresh client and content cache, so they include SIE embedding of every chunk. SIE's own server-side state is not controlled. Model load is excluded by an untimed warm-up.",
+    "Arm C warm still calls SIE rerank, because the client does not cache rerank results.",
+    "Arm B and C candidate lists come from the union of top-30 dense and top-30 lexical chunks, not the whole corpus. A relevant file outside that union scores 0 reciprocal rank.",
+    "Currency cost exists only for Arm A (Claude CLI envelope). SIE reports no usage, so Arm C's SIE cost is unknown; its request count is in the budget field."
+  ]
+}

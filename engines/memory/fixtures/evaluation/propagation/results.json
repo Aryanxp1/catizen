@@ -1,0 +1,510 @@
+{
+  "schema": "catizen.propagation-eval-result/v1",
+  "generatedAt": "2026-12-06T08:31:05.506Z",
+  "corpus": {
+    "fixes": 270,
+    "repos": 12,
+    "measured": 12,
+    "missing": 0,
+    "positives": 8,
+    "unrelated": 4
+  },
+  "metrics": {
+    "precision": 0.9787,
+    "recall": 1,
+    "f1": 0.9892,
+    "truePositives": 46,
+    "falsePositives": 1,
+    "falseNegatives": 0,
+    "matchingPrecisionOnPositives": 0.9861,
+    "unrelatedFalsePositiveRate": 0,
+    "unrelatedWarnings": 0
+  },
+  "latencyMs": {
+    "p50": 178.191,
+    "p95": 257.64,
+    "max": 257.64,
+    "perRepoMs": {
+      "hono": 216.824,
+      "fastify": 161.423,
+      "express": 151.534,
+      "undici": 157.64,
+      "swr": 235.877,
+      "zustand": 257.64,
+      "p-queue": 246.252,
+      "zod": 178.191,
+      "click": 243.124,
+      "cobra": 225.151,
+      "ripgrep": 162.308,
+      "chalk": 151.024
+    }
+  },
+  "repos": [
+    {
+      "id": "hono",
+      "status": "OK",
+      "kind": "same-library",
+      "profile": {
+        "language": "javascript",
+        "name": "hono",
+        "dependencies": 22,
+        "families": [
+          "abort",
+          "caching",
+          "concurrency",
+          "connection-pool",
+          "cookie-auth",
+          "esm-env",
+          "listeners-timers",
+          "retry",
+          "timezone",
+          "transaction"
+        ],
+        "filesScanned": 291
+      },
+      "expected": [
+        "sha256:eaa0e647622a7e2d2e10911d60de6599cbcdd69a790a336d3ab45688cd94af3c",
+        "sha256:5bfec125bf8907d0aa799d7d1e6f62c7dcbebdaf3c08291f7c7a0a0ee23bf744",
+        "sha256:05a77e77f62ddf04403fca53631ba3f05de4f2682fdb04ec2245659b4f8453ea",
+        "sha256:feb073cf03f53b58ff083cd1623becdb850feaf11a55ddf24e7fe0638b9bb81d"
+      ],
+      "matched": [
+        "sha256:eaa0e647622a7e2d2e10911d60de6599cbcdd69a790a336d3ab45688cd94af3c",
+        "sha256:5bfec125bf8907d0aa799d7d1e6f62c7dcbebdaf3c08291f7c7a0a0ee23bf744",
+        "sha256:05a77e77f62ddf04403fca53631ba3f05de4f2682fdb04ec2245659b4f8453ea",
+        "sha256:feb073cf03f53b58ff083cd1623becdb850feaf11a55ddf24e7fe0638b9bb81d"
+      ],
+      "truePositives": 4,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1,
+      "falsePositiveRate": 0,
+      "latencyMs": 216.824
+    },
+    {
+      "id": "fastify",
+      "status": "OK",
+      "kind": "same-library",
+      "profile": {
+        "language": "javascript",
+        "name": "fastify",
+        "dependencies": 50,
+        "families": [
+          "abort",
+          "caching",
+          "concurrency",
+          "cookie-auth",
+          "esm-env",
+          "listeners-timers",
+          "retry"
+        ],
+        "filesScanned": 70
+      },
+      "expected": [
+        "sha256:37e37126057afff7012fe099d8c9a3dd96450f55b1eca073d79e9711daea5c6a",
+        "sha256:129ba33d4c8ee74303c5915c880b55b991b93dc04e1f719261a8f9c53724cf63",
+        "sha256:775191d97a1082d5700af37b9ed1dfc90b1457a43e4fd73e7f767c292c617f4d",
+        "sha256:c5241f766652423b720e698a1fd2d407644955f49d7d54f43c83557c09a859df",
+        "sha256:b920600dded5b9354b68f8392d12b3b8c55b0acb6971187ca77f4e64b777b787",
+        "sha256:10dda960452a63be296d2484fe0da8638960c8ad6a732208b1238a961e65a794",
+        "sha256:a9c3b256f25cdeda9ccf651153a301841fb3f563122346211de179a7c48b904a",
+        "sha256:097de11f585d7831487de23007ce1007d4d9158d472e352c033f79e7d5053db6"
+      ],
+      "matched": [
+        "sha256:37e37126057afff7012fe099d8c9a3dd96450f55b1eca073d79e9711daea5c6a",
+        "sha256:129ba33d4c8ee74303c5915c880b55b991b93dc04e1f719261a8f9c53724cf63",
+        "sha256:775191d97a1082d5700af37b9ed1dfc90b1457a43e4fd73e7f767c292c617f4d",
+        "sha256:c5241f766652423b720e698a1fd2d407644955f49d7d54f43c83557c09a859df",
+        "sha256:b920600dded5b9354b68f8392d12b3b8c55b0acb6971187ca77f4e64b777b787",
+        "sha256:10dda960452a63be296d2484fe0da8638960c8ad6a732208b1238a961e65a794",
+        "sha256:a9c3b256f25cdeda9ccf651153a301841fb3f563122346211de179a7c48b904a",
+        "sha256:097de11f585d7831487de23007ce1007d4d9158d472e352c033f79e7d5053db6",
+        "sha256:64dcbd6d51389867b8511f1c48614b52ae3b72f4d0828266f83b9aaec6e1e208"
+      ],
+      "truePositives": 8,
+      "falsePositives": 1,
+      "falseNegatives": 0,
+      "precision": 0.8889,
+      "recall": 1,
+      "falsePositiveRate": 0.0038,
+      "latencyMs": 161.423
+    },
+    {
+      "id": "express",
+      "status": "OK",
+      "kind": "same-library",
+      "profile": {
+        "language": "javascript",
+        "name": "express",
+        "dependencies": 44,
+        "families": [
+          "abort",
+          "caching",
+          "concurrency",
+          "cookie-auth",
+          "esm-env",
+          "listeners-timers"
+        ],
+        "filesScanned": 50
+      },
+      "expected": [
+        "sha256:6651211534dd44fe28cb8f0f8b8a0fcbede06556a9d55fae50ce5e04bfc7d4a7",
+        "sha256:0a2bbb97b47b7fbb562da700b5ce33cfbe2851653f595e3b5fb3a304554f139a"
+      ],
+      "matched": [
+        "sha256:6651211534dd44fe28cb8f0f8b8a0fcbede06556a9d55fae50ce5e04bfc7d4a7",
+        "sha256:0a2bbb97b47b7fbb562da700b5ce33cfbe2851653f595e3b5fb3a304554f139a"
+      ],
+      "truePositives": 2,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1,
+      "falsePositiveRate": 0,
+      "latencyMs": 151.534
+    },
+    {
+      "id": "undici",
+      "status": "OK",
+      "kind": "same-library",
+      "profile": {
+        "language": "javascript",
+        "name": "undici",
+        "dependencies": 22,
+        "families": [
+          "abort",
+          "caching",
+          "concurrency",
+          "connection-pool",
+          "cookie-auth",
+          "esm-env",
+          "listeners-timers",
+          "retry",
+          "timezone",
+          "transaction"
+        ],
+        "filesScanned": 245
+      },
+      "expected": [
+        "sha256:d34834b058ca19a0146537f822de1e4548037304b2d134dac198a4cb8d140c8e",
+        "sha256:0e395796b84eb3ec35e4f008c5133276a69518937277e1a5a37b1d502503f606",
+        "sha256:a0fbee969b6973da994e877e5fd891b46b42ebaf5624c859c65fb04ad81d94dd",
+        "sha256:cadee7b22ab9163fa08b9259e9e82e2e802a0263244cdc747bf967b0f195571d",
+        "sha256:397d524497951eb3e24b556f6e7d5e7309be819016a0cd8a5bfebf18e6ee9340",
+        "sha256:72841f204dab44154882a66663b00240b2d3c93f4e9047fbb19e4e9e4dc68eef",
+        "sha256:dfc19627016ed51f4828d25fde3b0712742de66299c1d420c09c8ada63126656",
+        "sha256:7c48c4d57497cf439df48014c8a1d01b5e6bfb3560f757192aa82e922e1e869c",
+        "sha256:f1c624802d7bc93e0906da34e0950ed77b43c9e9c7fcdae820d9df9747705c22",
+        "sha256:874eb4edab0f29d9a4b1d099feb4803bdd892c30fed432d957d05fe4fc9fe01e",
+        "sha256:779d08d320fe6797c1e3c793efe9fb1cb08825a69458f6809fc744d940f282ce",
+        "sha256:e67fa0e38c3296545c2440062dd7385a9d75e157281acaf84c483de6e98453d8"
+      ],
+      "matched": [
+        "sha256:d34834b058ca19a0146537f822de1e4548037304b2d134dac198a4cb8d140c8e",
+        "sha256:0e395796b84eb3ec35e4f008c5133276a69518937277e1a5a37b1d502503f606",
+        "sha256:a0fbee969b6973da994e877e5fd891b46b42ebaf5624c859c65fb04ad81d94dd",
+        "sha256:cadee7b22ab9163fa08b9259e9e82e2e802a0263244cdc747bf967b0f195571d",
+        "sha256:397d524497951eb3e24b556f6e7d5e7309be819016a0cd8a5bfebf18e6ee9340",
+        "sha256:72841f204dab44154882a66663b00240b2d3c93f4e9047fbb19e4e9e4dc68eef",
+        "sha256:dfc19627016ed51f4828d25fde3b0712742de66299c1d420c09c8ada63126656",
+        "sha256:7c48c4d57497cf439df48014c8a1d01b5e6bfb3560f757192aa82e922e1e869c",
+        "sha256:f1c624802d7bc93e0906da34e0950ed77b43c9e9c7fcdae820d9df9747705c22",
+        "sha256:874eb4edab0f29d9a4b1d099feb4803bdd892c30fed432d957d05fe4fc9fe01e",
+        "sha256:779d08d320fe6797c1e3c793efe9fb1cb08825a69458f6809fc744d940f282ce",
+        "sha256:e67fa0e38c3296545c2440062dd7385a9d75e157281acaf84c483de6e98453d8"
+      ],
+      "truePositives": 12,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1,
+      "falsePositiveRate": 0,
+      "latencyMs": 157.64
+    },
+    {
+      "id": "swr",
+      "status": "OK",
+      "kind": "same-library",
+      "profile": {
+        "language": "javascript",
+        "name": "swr",
+        "dependencies": 30,
+        "families": [
+          "abort",
+          "caching",
+          "concurrency",
+          "cookie-auth",
+          "esm-env",
+          "listeners-timers",
+          "retry",
+          "transaction"
+        ],
+        "filesScanned": 133
+      },
+      "expected": [
+        "sha256:dbfc0a6370489da661de7ec6b607b2a00ccaeb24489c8e9372e738cee835060a",
+        "sha256:32e003d547462a480a80e302abc6092d3d1003eb58605755ef387b9e6f771321",
+        "sha256:374ed84b8195796ffab15e49dcfb267e541d0e73a2902853d0bb64b39ddd8e05",
+        "sha256:89a20c293083cb495cb61dff6dffb275f2bc4b06e8c67d4e5de25163f1ddc341",
+        "sha256:69e9e7d1c925f92449a151e12a3666e1defce9f310969f359dc75718da794d54",
+        "sha256:564a62442c348f4156e9d756daea4b66c4d4adadce44a097d80b022d5f9122ec",
+        "sha256:0938a59e029eb7662b5a43c67b0a95ab8bf92a0c5d7ef66d44f85702439f0da9"
+      ],
+      "matched": [
+        "sha256:dbfc0a6370489da661de7ec6b607b2a00ccaeb24489c8e9372e738cee835060a",
+        "sha256:32e003d547462a480a80e302abc6092d3d1003eb58605755ef387b9e6f771321",
+        "sha256:374ed84b8195796ffab15e49dcfb267e541d0e73a2902853d0bb64b39ddd8e05",
+        "sha256:89a20c293083cb495cb61dff6dffb275f2bc4b06e8c67d4e5de25163f1ddc341",
+        "sha256:69e9e7d1c925f92449a151e12a3666e1defce9f310969f359dc75718da794d54",
+        "sha256:564a62442c348f4156e9d756daea4b66c4d4adadce44a097d80b022d5f9122ec",
+        "sha256:0938a59e029eb7662b5a43c67b0a95ab8bf92a0c5d7ef66d44f85702439f0da9"
+      ],
+      "truePositives": 7,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1,
+      "falsePositiveRate": 0,
+      "latencyMs": 235.877
+    },
+    {
+      "id": "zustand",
+      "status": "OK",
+      "kind": "same-library",
+      "profile": {
+        "language": "javascript",
+        "name": "zustand",
+        "dependencies": 39,
+        "families": [
+          "abort",
+          "caching",
+          "concurrency",
+          "cookie-auth",
+          "esm-env",
+          "listeners-timers",
+          "transaction"
+        ],
+        "filesScanned": 36
+      },
+      "expected": [
+        "sha256:f1696846fed664db6c3dc0f3dcdbfa6e8f9518c08c438656e086f2f56f942180",
+        "sha256:b386d95a3b06c11d71bd325e22290fd1ab4ed7951bec7d61ee258568f66762da",
+        "sha256:0b985f559e146c0b41e496e58ed0799019b226e8ec6ee442ead134a2effad75c"
+      ],
+      "matched": [
+        "sha256:f1696846fed664db6c3dc0f3dcdbfa6e8f9518c08c438656e086f2f56f942180",
+        "sha256:b386d95a3b06c11d71bd325e22290fd1ab4ed7951bec7d61ee258568f66762da",
+        "sha256:0b985f559e146c0b41e496e58ed0799019b226e8ec6ee442ead134a2effad75c"
+      ],
+      "truePositives": 3,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1,
+      "falsePositiveRate": 0,
+      "latencyMs": 257.64
+    },
+    {
+      "id": "p-queue",
+      "status": "OK",
+      "kind": "same-library",
+      "profile": {
+        "language": "javascript",
+        "name": "p-queue",
+        "dependencies": 11,
+        "families": [
+          "abort",
+          "caching",
+          "concurrency",
+          "esm-env",
+          "listeners-timers",
+          "transaction"
+        ],
+        "filesScanned": 7
+      },
+      "expected": [
+        "sha256:7fc88dd5cb632e62e1a392185561c81d134558eedeede2d63a6fbea920152a5a"
+      ],
+      "matched": [
+        "sha256:7fc88dd5cb632e62e1a392185561c81d134558eedeede2d63a6fbea920152a5a"
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1,
+      "falsePositiveRate": 0,
+      "latencyMs": 246.252
+    },
+    {
+      "id": "zod",
+      "status": "OK",
+      "kind": "same-library",
+      "profile": {
+        "language": "javascript",
+        "name": "zod",
+        "dependencies": 34,
+        "families": [
+          "abort",
+          "caching",
+          "concurrency",
+          "connection-pool",
+          "cookie-auth",
+          "esm-env",
+          "listeners-timers",
+          "retry",
+          "timezone",
+          "transaction"
+        ],
+        "filesScanned": 320
+      },
+      "expected": [
+        "sha256:d16c0d4650b4c2e45b832637e438f9c7996947a19d297f7ceccae6311e7d35ec",
+        "sha256:1fe20c52dcb1853c4e73e34347fd72b159632dee4386124a629fa5009e8fa665",
+        "sha256:af457dc9e078efe402c27018231d4f05e3817dfb6f8d08aae3114147908f3703",
+        "sha256:b5d652dc4de81ef5463277180f280ec7747cc4f20f4ac0a7c47127d232cc80ea",
+        "sha256:d823971fd763bfe313926e5e0287e38f3eb40e4598945f2151df17b57dc6a6fe",
+        "sha256:b46d82af90ca00c8eb1d5ea9ad07ab77df6f7e55a31af859ec6760d12f07abab",
+        "sha256:dc923bcb754c9c2d3c1f6ab364690c251812359ca257089b1e20ebaa2a43b3f1",
+        "sha256:4bf0b9532e139a4732b628714fbea27481611284424e6fdac73402375b646a75",
+        "sha256:19cb94e0ed4a49707caca3935426f03e3ef5ddd1d6bc00d4837e6bd623b01bab"
+      ],
+      "matched": [
+        "sha256:d16c0d4650b4c2e45b832637e438f9c7996947a19d297f7ceccae6311e7d35ec",
+        "sha256:1fe20c52dcb1853c4e73e34347fd72b159632dee4386124a629fa5009e8fa665",
+        "sha256:af457dc9e078efe402c27018231d4f05e3817dfb6f8d08aae3114147908f3703",
+        "sha256:b5d652dc4de81ef5463277180f280ec7747cc4f20f4ac0a7c47127d232cc80ea",
+        "sha256:d823971fd763bfe313926e5e0287e38f3eb40e4598945f2151df17b57dc6a6fe",
+        "sha256:b46d82af90ca00c8eb1d5ea9ad07ab77df6f7e55a31af859ec6760d12f07abab",
+        "sha256:dc923bcb754c9c2d3c1f6ab364690c251812359ca257089b1e20ebaa2a43b3f1",
+        "sha256:4bf0b9532e139a4732b628714fbea27481611284424e6fdac73402375b646a75",
+        "sha256:19cb94e0ed4a49707caca3935426f03e3ef5ddd1d6bc00d4837e6bd623b01bab"
+      ],
+      "truePositives": 9,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1,
+      "falsePositiveRate": 0,
+      "latencyMs": 178.191
+    },
+    {
+      "id": "click",
+      "status": "OK",
+      "kind": "unrelated",
+      "profile": {
+        "language": "python",
+        "name": "click",
+        "dependencies": 0,
+        "families": [
+          "abort",
+          "caching",
+          "concurrency",
+          "cookie-auth",
+          "esm-env",
+          "listeners-timers",
+          "retry",
+          "timezone",
+          "transaction"
+        ],
+        "filesScanned": 32
+      },
+      "expected": [],
+      "matched": [],
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1,
+      "falsePositiveRate": 0,
+      "latencyMs": 243.124
+    },
+    {
+      "id": "cobra",
+      "status": "OK",
+      "kind": "unrelated",
+      "profile": {
+        "language": "go",
+        "name": "cobra",
+        "dependencies": 0,
+        "families": [
+          "abort",
+          "caching",
+          "concurrency",
+          "cookie-auth",
+          "esm-env",
+          "timezone"
+        ],
+        "filesScanned": 36
+      },
+      "expected": [],
+      "matched": [],
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1,
+      "falsePositiveRate": 0,
+      "latencyMs": 225.151
+    },
+    {
+      "id": "ripgrep",
+      "status": "OK",
+      "kind": "unrelated",
+      "profile": {
+        "language": "rust",
+        "name": "ripgrep",
+        "dependencies": 0,
+        "families": [
+          "abort",
+          "caching",
+          "concurrency",
+          "connection-pool",
+          "cookie-auth",
+          "esm-env",
+          "listeners-timers",
+          "retry",
+          "timezone",
+          "transaction"
+        ],
+        "filesScanned": 89
+      },
+      "expected": [],
+      "matched": [],
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1,
+      "falsePositiveRate": 0,
+      "latencyMs": 162.308
+    },
+    {
+      "id": "chalk",
+      "status": "OK",
+      "kind": "unrelated",
+      "profile": {
+        "language": "javascript",
+        "name": "chalk",
+        "dependencies": 9,
+        "families": [
+          "abort",
+          "caching",
+          "concurrency",
+          "listeners-timers"
+        ],
+        "filesScanned": 6
+      },
+      "expected": [],
+      "matched": [],
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1,
+      "falsePositiveRate": 0,
+      "latencyMs": 151.024
+    }
+  ]
+}

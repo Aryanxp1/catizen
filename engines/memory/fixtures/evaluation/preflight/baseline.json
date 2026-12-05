@@ -1,0 +1,1144 @@
+{
+  "schema": "catizen.preflight-eval-result/v1",
+  "generatedAt": "2026-12-06T08:28:05.342Z",
+  "corpus": {
+    "fixes": 270,
+    "positives": 30,
+    "negatives": 32,
+    "cases": 62
+  },
+  "metrics": {
+    "precisionAt1": 0.0333,
+    "precisionAt3": 0.0111,
+    "warningPrecision": 0.025,
+    "recall": 0.0323,
+    "caseRecall": 0.0333,
+    "f1": 0.0165,
+    "falseInjectionRate": 0.3125,
+    "falseInjectionCount": 10
+  },
+  "latencyMs": {
+    "p50": 18.184,
+    "p95": 20.473,
+    "mean": 18.798,
+    "max": 81.572,
+    "samples": 62,
+    "fixesPerCall": 270
+  },
+  "failures": [
+    {
+      "id": "pos-axios-negative-timeout",
+      "isNegative": false,
+      "expected": [
+        "sha256:cb8f638d3d740b54318200cea5e70f5dd957a8546aca6871b23b0ca21a3ae5d0"
+      ],
+      "returned": []
+    },
+    {
+      "id": "pos-axios-redirect-prototype",
+      "isNegative": false,
+      "expected": [
+        "sha256:52348bed1b02bca060c51006861c90dc8c20219ab858a7154a553c02620f8c16"
+      ],
+      "returned": []
+    },
+    {
+      "id": "pos-axios-socket-path-normalization",
+      "isNegative": false,
+      "expected": [
+        "sha256:d5a7651619ebc2bc616bc79288e7e776e4b6425511f84035df81e65c71e6f1d7"
+      ],
+      "returned": []
+    },
+    {
+      "id": "pos-axios-slash-baseurl",
+      "isNegative": false,
+      "expected": [
+        "sha256:aa847656ac5972f096fd321fe67f36e6bf9d4687a69460fbe5e3bb84d291d214"
+      ],
+      "returned": []
+    },
+    {
+      "id": "pos-zod-record-proto",
+      "isNegative": false,
+      "expected": [
+        "sha256:d16c0d4650b4c2e45b832637e438f9c7996947a19d297f7ceccae6311e7d35ec"
+      ],
+      "returned": []
+    },
+    {
+      "id": "pos-zod-intersection-recursion",
+      "isNegative": false,
+      "expected": [
+        "sha256:b5d652dc4de81ef5463277180f280ec7747cc4f20f4ac0a7c47127d232cc80ea"
+      ],
+      "returned": []
+    },
+    {
+      "id": "pos-zod-union-error-explosion",
+      "isNegative": false,
+      "expected": [
+        "sha256:dc923bcb754c9c2d3c1f6ab364690c251812359ca257089b1e20ebaa2a43b3f1"
+      ],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ]
+    },
+    {
+      "id": "pos-zod-jsonschema-allof",
+      "isNegative": false,
+      "expected": [
+        "sha256:4bf0b9532e139a4732b628714fbea27481611284424e6fdac73402375b646a75"
+      ],
+      "returned": []
+    },
+    {
+      "id": "pos-express-content-length-transfer-encoding",
+      "isNegative": false,
+      "expected": [
+        "sha256:6651211534dd44fe28cb8f0f8b8a0fcbede06556a9d55fae50ce5e04bfc7d4a7"
+      ],
+      "returned": [
+        "sha256:0a2bbb97b47b7fbb562da700b5ce33cfbe2851653f595e3b5fb3a304554f139a",
+        "sha256:34a2d1ca16cc9701d225795f3db347b7acd3678f8365ff92b360e69750389cb3",
+        "sha256:37e37126057afff7012fe099d8c9a3dd96450f55b1eca073d79e9711daea5c6a"
+      ]
+    },
+    {
+      "id": "pos-fastify-removeheader-raw",
+      "isNegative": false,
+      "expected": [
+        "sha256:37e37126057afff7012fe099d8c9a3dd96450f55b1eca073d79e9711daea5c6a"
+      ],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa",
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000"
+      ]
+    },
+    {
+      "id": "pos-fastify-preclose-once",
+      "isNegative": false,
+      "expected": [
+        "sha256:775191d97a1082d5700af37b9ed1dfc90b1457a43e4fd73e7f767c292c617f4d"
+      ],
+      "returned": []
+    },
+    {
+      "id": "pos-fastify-serializer-cache-key",
+      "isNegative": false,
+      "expected": [
+        "sha256:b920600dded5b9354b68f8392d12b3b8c55b0acb6971187ca77f4e64b777b787",
+        "sha256:097de11f585d7831487de23007ce1007d4d9158d472e352c033f79e7d5053db6"
+      ],
+      "returned": [
+        "sha256:9941b2ba4a0d349dff16b15e8bb13124829d74a455bb1b889f8bf55ebbf32ce5"
+      ]
+    },
+    {
+      "id": "pos-hono-wildcard-optional",
+      "isNegative": false,
+      "expected": [
+        "sha256:eaa0e647622a7e2d2e10911d60de6599cbcdd69a790a336d3ab45688cd94af3c"
+      ],
+      "returned": []
+    },
+    {
+      "id": "pos-hono-basicauth-undefined",
+      "isNegative": false,
+      "expected": [
+        "sha256:5bfec125bf8907d0aa799d7d1e6f62c7dcbebdaf3c08291f7c7a0a0ee23bf744"
+      ],
+      "returned": []
+    },
+    {
+      "id": "pos-hono-writesse-retry-injection",
+      "isNegative": false,
+      "expected": [
+        "sha256:feb073cf03f53b58ff083cd1623becdb850feaf11a55ddf24e7fe0638b9bb81d"
+      ],
+      "returned": [
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000"
+      ]
+    },
+    {
+      "id": "pos-nest-fastify-shutdown-keepalive",
+      "isNegative": false,
+      "expected": [
+        "sha256:64dcbd6d51389867b8511f1c48614b52ae3b72f4d0828266f83b9aaec6e1e208"
+      ],
+      "returned": []
+    },
+    {
+      "id": "pos-undici-retry-abort-backoff",
+      "isNegative": false,
+      "expected": [
+        "sha256:397d524497951eb3e24b556f6e7d5e7309be819016a0cd8a5bfebf18e6ee9340"
+      ],
+      "returned": [
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000",
+        "sha256:75207f4244cdf72bdb3cf8cdbb842aee7a71ba6aba80842410350364a7e9e8fd"
+      ]
+    },
+    {
+      "id": "pos-undici-deduplicate-abort",
+      "isNegative": false,
+      "expected": [
+        "sha256:cadee7b22ab9163fa08b9259e9e82e2e802a0263244cdc747bf967b0f195571d"
+      ],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ]
+    },
+    {
+      "id": "pos-undici-retry-streaming-body",
+      "isNegative": false,
+      "expected": [
+        "sha256:f1c624802d7bc93e0906da34e0950ed77b43c9e9c7fcdae820d9df9747705c22"
+      ],
+      "returned": [
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000"
+      ]
+    },
+    {
+      "id": "pos-undici-headers-timeout-1xx",
+      "isNegative": false,
+      "expected": [
+        "sha256:874eb4edab0f29d9a4b1d099feb4803bdd892c30fed432d957d05fe4fc9fe01e"
+      ],
+      "returned": []
+    },
+    {
+      "id": "pos-pqueue-abort-listener-leak",
+      "isNegative": false,
+      "expected": [
+        "sha256:7fc88dd5cb632e62e1a392185561c81d134558eedeede2d63a6fbea920152a5a"
+      ],
+      "returned": [
+        "sha256:75207f4244cdf72bdb3cf8cdbb842aee7a71ba6aba80842410350364a7e9e8fd",
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000"
+      ]
+    },
+    {
+      "id": "pos-swr-suspense-resolved-undefined",
+      "isNegative": false,
+      "expected": [
+        "sha256:89a20c293083cb495cb61dff6dffb275f2bc4b06e8c67d4e5de25163f1ddc341"
+      ],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ]
+    },
+    {
+      "id": "pos-swr-subscription-leak",
+      "isNegative": false,
+      "expected": [
+        "sha256:564a62442c348f4156e9d756daea4b66c4d4adadce44a097d80b022d5f9122ec"
+      ],
+      "returned": [
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000",
+        "sha256:75207f4244cdf72bdb3cf8cdbb842aee7a71ba6aba80842410350364a7e9e8fd"
+      ]
+    },
+    {
+      "id": "pos-zustand-clearstorage-rehydrate",
+      "isNegative": false,
+      "expected": [
+        "sha256:f1696846fed664db6c3dc0f3dcdbfa6e8f9518c08c438656e086f2f56f942180"
+      ],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ]
+    },
+    {
+      "id": "pos-zustand-promiselike-storage",
+      "isNegative": false,
+      "expected": [
+        "sha256:0b985f559e146c0b41e496e58ed0799019b226e8ec6ee442ead134a2effad75c"
+      ],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ]
+    },
+    {
+      "id": "pos-tanstack-gc-timers",
+      "isNegative": false,
+      "expected": [
+        "sha256:fce043833aec68dfb06c2375f3db49b35e44a6f57b8313e2e70a9e3792325c96"
+      ],
+      "returned": [
+        "sha256:75207f4244cdf72bdb3cf8cdbb842aee7a71ba6aba80842410350364a7e9e8fd",
+        "sha256:9941b2ba4a0d349dff16b15e8bb13124829d74a455bb1b889f8bf55ebbf32ce5",
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000"
+      ]
+    },
+    {
+      "id": "pos-tanstack-usequeries-combine",
+      "isNegative": false,
+      "expected": [
+        "sha256:e67ad557f999894cfab5c28ced8ae1e622b8c3af9a78a1b1b9534cbff5ce2428"
+      ],
+      "returned": []
+    },
+    {
+      "id": "pos-trpc-undefined-headers",
+      "isNegative": false,
+      "expected": [
+        "sha256:c5f5610e786db9caa8f040cc21cfa07281a3e362b38dfc89ed0abf95f2e3dbb4"
+      ],
+      "returned": []
+    },
+    {
+      "id": "pos-ioredis-offline-command-timeout",
+      "isNegative": false,
+      "expected": [
+        "sha256:18b67c6e804bc630bcf7fa398c282cf397dfdf1fe1e53a4079acf1f8ed7770ed"
+      ],
+      "returned": []
+    },
+    {
+      "id": "pos-tokio-length-delimited-zero-frame",
+      "isNegative": false,
+      "expected": [
+        "sha256:83e50f95a5b50e97be0d56575d460ba10e8762af5a64c5d2bcf77e287035f430"
+      ],
+      "returned": [
+        "sha256:83e50f95a5b50e97be0d56575d460ba10e8762af5a64c5d2bcf77e287035f430",
+        "sha256:9b80f0de25f476ad19666ded3a5efa74cfa08cc51a3b43d0d2e4c71e0f7a77bd",
+        "sha256:a089701478cbd818d1c6310230fe2a006c76a8f9c5e0879e13d5f4bdef573497"
+      ]
+    },
+    {
+      "id": "neg-lru-cache-eviction",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:9941b2ba4a0d349dff16b15e8bb13124829d74a455bb1b889f8bf55ebbf32ce5"
+      ]
+    },
+    {
+      "id": "neg-stripe-webhook-retry",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000"
+      ]
+    },
+    {
+      "id": "neg-redux-saga-race",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ]
+    },
+    {
+      "id": "neg-worker-pool-transcode",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ]
+    },
+    {
+      "id": "neg-etag-cdn-worker",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:9941b2ba4a0d349dff16b15e8bb13124829d74a455bb1b889f8bf55ebbf32ce5",
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ]
+    },
+    {
+      "id": "neg-thumbnail-cache-leak",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:9941b2ba4a0d349dff16b15e8bb13124829d74a455bb1b889f8bf55ebbf32ce5"
+      ]
+    },
+    {
+      "id": "neg-react-query-optimistic-rollback",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa",
+        "sha256:02bf0f9122ce53a3ff8d3e83735e8c6e93b9197a4c3af13307eb24e30856550a",
+        "sha256:252813222aec58f121086041d0ce63a7caeecd7ae76ec951815283f7b9b3f24a"
+      ]
+    },
+    {
+      "id": "neg-websocket-reconnect",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000"
+      ]
+    },
+    {
+      "id": "neg-django-s3-retry",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:4ec8fcc42addc61780891524e186a052dcd319861a35be51f984a56ae1d43d71",
+        "sha256:5068dae93b13a39e51046e284bd8f09ce778abbf731eb2ec785bb3edd7098791",
+        "sha256:63c6247c9942646dc61c740399b5e2af3c0591cc4958b839994216cc66032c78"
+      ]
+    },
+    {
+      "id": "neg-graphql-redis-ttl-cache",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:9941b2ba4a0d349dff16b15e8bb13124829d74a455bb1b889f8bf55ebbf32ce5"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "pos-axios-negative-timeout",
+      "isNegative": false,
+      "expected": [
+        "sha256:cb8f638d3d740b54318200cea5e70f5dd957a8546aca6871b23b0ca21a3ae5d0"
+      ],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "pos-axios-redirect-prototype",
+      "isNegative": false,
+      "expected": [
+        "sha256:52348bed1b02bca060c51006861c90dc8c20219ab858a7154a553c02620f8c16"
+      ],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "pos-axios-socket-path-normalization",
+      "isNegative": false,
+      "expected": [
+        "sha256:d5a7651619ebc2bc616bc79288e7e776e4b6425511f84035df81e65c71e6f1d7"
+      ],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "pos-axios-slash-baseurl",
+      "isNegative": false,
+      "expected": [
+        "sha256:aa847656ac5972f096fd321fe67f36e6bf9d4687a69460fbe5e3bb84d291d214"
+      ],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "pos-zod-record-proto",
+      "isNegative": false,
+      "expected": [
+        "sha256:d16c0d4650b4c2e45b832637e438f9c7996947a19d297f7ceccae6311e7d35ec"
+      ],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "pos-zod-intersection-recursion",
+      "isNegative": false,
+      "expected": [
+        "sha256:b5d652dc4de81ef5463277180f280ec7747cc4f20f4ac0a7c47127d232cc80ea"
+      ],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "pos-zod-union-error-explosion",
+      "isNegative": false,
+      "expected": [
+        "sha256:dc923bcb754c9c2d3c1f6ab364690c251812359ca257089b1e20ebaa2a43b3f1"
+      ],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 1,
+      "promptLength": 265
+    },
+    {
+      "id": "pos-zod-jsonschema-allof",
+      "isNegative": false,
+      "expected": [
+        "sha256:4bf0b9532e139a4732b628714fbea27481611284424e6fdac73402375b646a75"
+      ],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "pos-express-content-length-transfer-encoding",
+      "isNegative": false,
+      "expected": [
+        "sha256:6651211534dd44fe28cb8f0f8b8a0fcbede06556a9d55fae50ce5e04bfc7d4a7"
+      ],
+      "returned": [
+        "sha256:0a2bbb97b47b7fbb562da700b5ce33cfbe2851653f595e3b5fb3a304554f139a",
+        "sha256:34a2d1ca16cc9701d225795f3db347b7acd3678f8365ff92b360e69750389cb3",
+        "sha256:37e37126057afff7012fe099d8c9a3dd96450f55b1eca073d79e9711daea5c6a"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 3,
+      "promptLength": 486
+    },
+    {
+      "id": "pos-fastify-removeheader-raw",
+      "isNegative": false,
+      "expected": [
+        "sha256:37e37126057afff7012fe099d8c9a3dd96450f55b1eca073d79e9711daea5c6a"
+      ],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa",
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 2,
+      "promptLength": 486
+    },
+    {
+      "id": "pos-fastify-preclose-once",
+      "isNegative": false,
+      "expected": [
+        "sha256:775191d97a1082d5700af37b9ed1dfc90b1457a43e4fd73e7f767c292c617f4d"
+      ],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "pos-fastify-serializer-cache-key",
+      "isNegative": false,
+      "expected": [
+        "sha256:b920600dded5b9354b68f8392d12b3b8c55b0acb6971187ca77f4e64b777b787",
+        "sha256:097de11f585d7831487de23007ce1007d4d9158d472e352c033f79e7d5053db6"
+      ],
+      "returned": [
+        "sha256:9941b2ba4a0d349dff16b15e8bb13124829d74a455bb1b889f8bf55ebbf32ce5"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 1,
+      "promptLength": 234
+    },
+    {
+      "id": "pos-hono-wildcard-optional",
+      "isNegative": false,
+      "expected": [
+        "sha256:eaa0e647622a7e2d2e10911d60de6599cbcdd69a790a336d3ab45688cd94af3c"
+      ],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "pos-hono-basicauth-undefined",
+      "isNegative": false,
+      "expected": [
+        "sha256:5bfec125bf8907d0aa799d7d1e6f62c7dcbebdaf3c08291f7c7a0a0ee23bf744"
+      ],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "pos-hono-writesse-retry-injection",
+      "isNegative": false,
+      "expected": [
+        "sha256:feb073cf03f53b58ff083cd1623becdb850feaf11a55ddf24e7fe0638b9bb81d"
+      ],
+      "returned": [
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 1,
+      "promptLength": 265
+    },
+    {
+      "id": "pos-nest-fastify-shutdown-keepalive",
+      "isNegative": false,
+      "expected": [
+        "sha256:64dcbd6d51389867b8511f1c48614b52ae3b72f4d0828266f83b9aaec6e1e208"
+      ],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "pos-undici-retry-abort-backoff",
+      "isNegative": false,
+      "expected": [
+        "sha256:397d524497951eb3e24b556f6e7d5e7309be819016a0cd8a5bfebf18e6ee9340"
+      ],
+      "returned": [
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000",
+        "sha256:75207f4244cdf72bdb3cf8cdbb842aee7a71ba6aba80842410350364a7e9e8fd"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 2,
+      "promptLength": 439
+    },
+    {
+      "id": "pos-undici-deduplicate-abort",
+      "isNegative": false,
+      "expected": [
+        "sha256:cadee7b22ab9163fa08b9259e9e82e2e802a0263244cdc747bf967b0f195571d"
+      ],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 1,
+      "promptLength": 265
+    },
+    {
+      "id": "pos-undici-retry-streaming-body",
+      "isNegative": false,
+      "expected": [
+        "sha256:f1c624802d7bc93e0906da34e0950ed77b43c9e9c7fcdae820d9df9747705c22"
+      ],
+      "returned": [
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 1,
+      "promptLength": 265
+    },
+    {
+      "id": "pos-undici-headers-timeout-1xx",
+      "isNegative": false,
+      "expected": [
+        "sha256:874eb4edab0f29d9a4b1d099feb4803bdd892c30fed432d957d05fe4fc9fe01e"
+      ],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "pos-pqueue-abort-listener-leak",
+      "isNegative": false,
+      "expected": [
+        "sha256:7fc88dd5cb632e62e1a392185561c81d134558eedeede2d63a6fbea920152a5a"
+      ],
+      "returned": [
+        "sha256:75207f4244cdf72bdb3cf8cdbb842aee7a71ba6aba80842410350364a7e9e8fd",
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 2,
+      "promptLength": 439
+    },
+    {
+      "id": "pos-swr-suspense-resolved-undefined",
+      "isNegative": false,
+      "expected": [
+        "sha256:89a20c293083cb495cb61dff6dffb275f2bc4b06e8c67d4e5de25163f1ddc341"
+      ],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 1,
+      "promptLength": 265
+    },
+    {
+      "id": "pos-swr-subscription-leak",
+      "isNegative": false,
+      "expected": [
+        "sha256:564a62442c348f4156e9d756daea4b66c4d4adadce44a097d80b022d5f9122ec"
+      ],
+      "returned": [
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000",
+        "sha256:75207f4244cdf72bdb3cf8cdbb842aee7a71ba6aba80842410350364a7e9e8fd"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 2,
+      "promptLength": 439
+    },
+    {
+      "id": "pos-zustand-clearstorage-rehydrate",
+      "isNegative": false,
+      "expected": [
+        "sha256:f1696846fed664db6c3dc0f3dcdbfa6e8f9518c08c438656e086f2f56f942180"
+      ],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 1,
+      "promptLength": 265
+    },
+    {
+      "id": "pos-zustand-promiselike-storage",
+      "isNegative": false,
+      "expected": [
+        "sha256:0b985f559e146c0b41e496e58ed0799019b226e8ec6ee442ead134a2effad75c"
+      ],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 1,
+      "promptLength": 265
+    },
+    {
+      "id": "pos-tanstack-gc-timers",
+      "isNegative": false,
+      "expected": [
+        "sha256:fce043833aec68dfb06c2375f3db49b35e44a6f57b8313e2e70a9e3792325c96"
+      ],
+      "returned": [
+        "sha256:75207f4244cdf72bdb3cf8cdbb842aee7a71ba6aba80842410350364a7e9e8fd",
+        "sha256:9941b2ba4a0d349dff16b15e8bb13124829d74a455bb1b889f8bf55ebbf32ce5",
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 3,
+      "promptLength": 408
+    },
+    {
+      "id": "pos-tanstack-usequeries-combine",
+      "isNegative": false,
+      "expected": [
+        "sha256:e67ad557f999894cfab5c28ced8ae1e622b8c3af9a78a1b1b9534cbff5ce2428"
+      ],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "pos-trpc-undefined-headers",
+      "isNegative": false,
+      "expected": [
+        "sha256:c5f5610e786db9caa8f040cc21cfa07281a3e362b38dfc89ed0abf95f2e3dbb4"
+      ],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "pos-ioredis-offline-command-timeout",
+      "isNegative": false,
+      "expected": [
+        "sha256:18b67c6e804bc630bcf7fa398c282cf397dfdf1fe1e53a4079acf1f8ed7770ed"
+      ],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "pos-tokio-length-delimited-zero-frame",
+      "isNegative": false,
+      "expected": [
+        "sha256:83e50f95a5b50e97be0d56575d460ba10e8762af5a64c5d2bcf77e287035f430"
+      ],
+      "returned": [
+        "sha256:83e50f95a5b50e97be0d56575d460ba10e8762af5a64c5d2bcf77e287035f430",
+        "sha256:9b80f0de25f476ad19666ded3a5efa74cfa08cc51a3b43d0d2e4c71e0f7a77bd",
+        "sha256:a089701478cbd818d1c6310230fe2a006c76a8f9c5e0879e13d5f4bdef573497"
+      ],
+      "relevantTop1": 1,
+      "relevantTop3": 1,
+      "returnedTop3": 3,
+      "promptLength": 474
+    },
+    {
+      "id": "neg-postgres-migration-timeout",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-lru-cache-eviction",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:9941b2ba4a0d349dff16b15e8bb13124829d74a455bb1b889f8bf55ebbf32ce5"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 1,
+      "promptLength": 234
+    },
+    {
+      "id": "neg-streaming-csv-export",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-csp-header-koa",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-stripe-webhook-retry",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 1,
+      "promptLength": 265
+    },
+    {
+      "id": "neg-ajv-json-config",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-oauth-react-native",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-redux-saga-race",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 1,
+      "promptLength": 265
+    },
+    {
+      "id": "neg-worker-pool-transcode",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 1,
+      "promptLength": 265
+    },
+    {
+      "id": "neg-cursor-pagination",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-log-redaction",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-brotli-compression",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-etag-cdn-worker",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:9941b2ba4a0d349dff16b15e8bb13124829d74a455bb1b889f8bf55ebbf32ce5",
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 2,
+      "promptLength": 455
+    },
+    {
+      "id": "neg-vite-hmr-migration",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-fetch-wrapper-cancellation",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-express-rate-limiter",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-json-lines-ingestion",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-thumbnail-cache-leak",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:9941b2ba4a0d349dff16b15e8bb13124829d74a455bb1b889f8bf55ebbf32ce5"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 1,
+      "promptLength": 234
+    },
+    {
+      "id": "neg-react-query-optimistic-rollback",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:7c41c2c41b22d7c41fcf180f13fbda82652832abf0610b407c5fb779ea8419fa",
+        "sha256:02bf0f9122ce53a3ff8d3e83735e8c6e93b9197a4c3af13307eb24e30856550a",
+        "sha256:252813222aec58f121086041d0ce63a7caeecd7ae76ec951815283f7b9b3f24a"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 3,
+      "promptLength": 434
+    },
+    {
+      "id": "neg-temporal-timezone",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-healthcheck-postgres-redis",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-esbuild-externalize",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-circuit-breaker",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-sql-injection-postgres",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-websocket-reconnect",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:cac26201ceca1fdf20d7d7d96327b033c84a8736e5755600dbfef1bc94638000"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 1,
+      "promptLength": 265
+    },
+    {
+      "id": "neg-rust-wasm-bounds",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-go-logger-allocations",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-django-s3-retry",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:4ec8fcc42addc61780891524e186a052dcd319861a35be51f984a56ae1d43d71",
+        "sha256:5068dae93b13a39e51046e284bd8f09ce778abbf731eb2ec785bb3edd7098791",
+        "sha256:63c6247c9942646dc61c740399b5e2af3c0591cc4958b839994216cc66032c78"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 3,
+      "promptLength": 486
+    },
+    {
+      "id": "neg-vue-virtualized-table",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-debounce-search",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-cjs-to-esm",
+      "isNegative": true,
+      "expected": [],
+      "returned": [],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 0,
+      "promptLength": 0
+    },
+    {
+      "id": "neg-graphql-redis-ttl-cache",
+      "isNegative": true,
+      "expected": [],
+      "returned": [
+        "sha256:9941b2ba4a0d349dff16b15e8bb13124829d74a455bb1b889f8bf55ebbf32ce5"
+      ],
+      "relevantTop1": 0,
+      "relevantTop3": 0,
+      "returnedTop3": 1,
+      "promptLength": 234
+    }
+  ]
+}

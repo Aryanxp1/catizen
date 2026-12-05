@@ -1,0 +1,57 @@
+{
+  "frozen": "2026-12-02",
+  "labeling": "Relevant paths are the non-test source files changed by the upstream fix commit (source cases) or the reviewed implementation cited by the transfer decision (Qyu). Labels were fixed before any ranking was run.",
+  "pairs": [
+    {
+      "id": "p-queue-source",
+      "split": "development",
+      "vaccine": "fixtures/cases/p-queue-241-queued-abort/vaccine.json",
+      "repo": "https://github.com/sindresorhus/p-queue",
+      "revision": "3bd13ea130b105d8521e0ba4115a68671967200d",
+      "relevant": [
+        "source/index.ts",
+        "source/priority-queue.ts",
+        "source/queue.ts"
+      ],
+      "labelSource": "git diff 3bd13ea a64b316 -- source"
+    },
+    {
+      "id": "qyu-transfer",
+      "split": "held-out",
+      "vaccine": "fixtures/cases/p-queue-241-queued-abort/vaccine.json",
+      "repo": "https://github.com/shtaif/Qyu",
+      "revision": "bb808810baa516a3b89bc62844d7611f0dc2c98e",
+      "relevant": [
+        "src/QyuBase.ts"
+      ],
+      "labelSource": "fixtures/transfer/queue-cancellation.md (QyuBase.add L125-L174)"
+    },
+    {
+      "id": "swr-source",
+      "split": "development",
+      "vaccine": "fixtures/cases/swr-4355-stale-page/vaccine.json",
+      "repo": "https://github.com/vercel/swr",
+      "revision": "9ed1240a4cf799e316a793c22c6800cc6482d389",
+      "relevant": [
+        "src/infinite/index.ts",
+        "src/infinite/types.ts"
+      ],
+      "labelSource": "git diff 9ed1240 475d81a -- src"
+    },
+    {
+      "id": "async-cache-dedupe-source",
+      "split": "development",
+      "vaccine": "fixtures/cases/async-deduplication/vaccine.json",
+      "repo": "https://github.com/mcollina/async-cache-dedupe",
+      "revision": "9d7bcdbf867885245747fa62567f07056c229fa0",
+      "relevant": [
+        "src/cache.js"
+      ],
+      "labelSource": "git diff 9d7bcdb a469e2a -- src"
+    }
+  ],
+  "limits": {
+    "maxDocuments": 5000,
+    "note": "Raised from the 2000 default because one pinned snapshot has 3721 chunks; identical for every arm."
+  }
+}

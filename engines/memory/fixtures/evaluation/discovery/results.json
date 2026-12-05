@@ -1,0 +1,476 @@
+{
+  "generatedAt": "2026-12-06T09:04:13.298Z",
+  "environment": {
+    "node": "v26.8.2",
+    "platform": "linux-x64",
+    "maxRuns": 80,
+    "budgetMs": 55000,
+    "runTimeoutMs": 10000,
+    "repeats": 3,
+    "seeds": {
+      "buggy": 7,
+      "fixed": 13,
+      "healthy": 29
+    }
+  },
+  "packages": [
+    {
+      "id": "async-cache-dedupe",
+      "package": "async-cache-dedupe",
+      "repo": "https://github.com/mcollina/async-cache-dedupe.git",
+      "issueUrl": "https://github.com/mcollina/async-cache-dedupe/issues/164",
+      "prUrl": "https://github.com/mcollina/async-cache-dedupe/pull/197",
+      "buggySha": "9d7bcdbf867885245747fa62567f07056c229fa0",
+      "fixedSha": "a469e2a944823bfddcb5d211eff58100141c8aa0",
+      "buggy": {
+        "status": "DISCOVERED",
+        "runs": 80,
+        "inconclusiveRuns": 0,
+        "baselineStatus": "ok",
+        "baselineViolation": null,
+        "confirmed": 1,
+        "falsePositives": 1,
+        "discoveries": [
+          {
+            "status": "confirmed",
+            "violation": "overlapping stale reads started 3 concurrent upstream fetches for the same key (expected at most 1)",
+            "operators": [
+              "duplicate",
+              "state_transition",
+              "cancel"
+            ],
+            "scheduleEvents": 5,
+            "minimizedEvents": 3,
+            "reproductions": 3,
+            "foundAtRun": 11,
+            "testFile": ".catizen/regressions/discovered-5bc44a30b7a4.test.mjs",
+            "qualification": {
+              "passes": 3,
+              "runs": 3,
+              "qualified": true
+            },
+            "derivative": {
+              "title": "async-cache-dedupe stale refresh: overlapping stale reads started 3 concurrent upstream fetches for the same key (expected at most 1)",
+              "symptom": "overlapping stale reads started 3 concurrent upstream fetches for the same key (expected at most 1)",
+              "context": "async-cache-dedupe stale refresh under duplicate + state_transition + cancel (minimized to 3 operation(s))",
+              "failureFamily": "concurrency",
+              "evidenceLevel": "independently-verified",
+              "scheduleDigest": "sha256:2390eedcb1ca43066b1598ff0631adb469ae439db9f9c29d50b7eb86431a10d5",
+              "parentScenario": ".catizen/scenarios/async-cache-dedupe.scenario.mjs",
+              "publishable": true,
+              "reason": "Fails on the target and passes on the corrected revision in every repetition."
+            }
+          }
+        ],
+        "wallMs": 24202,
+        "runsToFind": 11,
+        "primaryViolation": "overlapping stale reads started 3 concurrent upstream fetches for the same key (expected at most 1)",
+        "primaryOperators": [
+          "duplicate",
+          "state_transition",
+          "cancel"
+        ],
+        "primaryMinimizedEvents": 3,
+        "primaryReproductions": 3,
+        "emittedPrimary": {
+          "testFile": ".catizen/regressions/discovered-5bc44a30b7a4.test.mjs",
+          "qualifiedInEngine": true,
+          "failsOnBuggyEveryTime": true,
+          "passesOnFixedEveryTime": true,
+          "buggyExitCodes": [
+            1,
+            1,
+            1
+          ],
+          "fixedExitCodes": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "fixed": {
+        "status": "NO_DISCOVERY",
+        "runs": 80,
+        "inconclusiveRuns": 0,
+        "baselineStatus": "ok",
+        "baselineViolation": null,
+        "confirmed": 0,
+        "falsePositives": 0,
+        "discoveries": [],
+        "wallMs": 20228
+      },
+      "emitted": [
+        {
+          "testFile": ".catizen/regressions/discovered-5bc44a30b7a4.test.mjs",
+          "qualifiedInEngine": true,
+          "failsOnBuggyEveryTime": true,
+          "passesOnFixedEveryTime": true,
+          "buggyExitCodes": [
+            1,
+            1,
+            1
+          ],
+          "fixedExitCodes": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-queue",
+      "package": "p-queue",
+      "repo": "https://github.com/sindresorhus/p-queue.git",
+      "issueUrl": "https://github.com/sindresorhus/p-queue/issues/241",
+      "prUrl": "https://github.com/sindresorhus/p-queue/pull/241",
+      "buggySha": "3bd13ea130b105d8521e0ba4115a68671967200d",
+      "fixedSha": "a64b31663680f975571b6d7003b4dec86012c536",
+      "buggy": {
+        "status": "DISCOVERED",
+        "runs": 80,
+        "inconclusiveRuns": 0,
+        "baselineStatus": "ok",
+        "baselineViolation": null,
+        "confirmed": 1,
+        "falsePositives": 1,
+        "discoveries": [
+          {
+            "status": "confirmed",
+            "violation": "aborting a queued task did not reject until the running task finished (queued task waited 113ms after abort)",
+            "operators": [
+              "state_transition",
+              "duplicate",
+              "cancel"
+            ],
+            "scheduleEvents": 6,
+            "minimizedEvents": 3,
+            "reproductions": 3,
+            "foundAtRun": 5,
+            "testFile": ".catizen/regressions/discovered-37d249603746.test.mjs",
+            "qualification": {
+              "passes": 3,
+              "runs": 3,
+              "qualified": true
+            },
+            "derivative": {
+              "title": "p-queue queued abort: aborting a queued task did not reject until the running task finished (queued task waited 113ms afte",
+              "symptom": "aborting a queued task did not reject until the running task finished (queued task waited 113ms after abort)",
+              "context": "p-queue queued abort under state_transition + duplicate + cancel (minimized to 3 operation(s))",
+              "failureFamily": "state-transition",
+              "evidenceLevel": "independently-verified",
+              "scheduleDigest": "sha256:9633bf9260110d49003b9806f14b2dd015a4f104dbc9cd96c1e1d69d31e38939",
+              "parentScenario": ".catizen/scenarios/p-queue.scenario.mjs",
+              "publishable": true,
+              "reason": "Fails on the target and passes on the corrected revision in every repetition."
+            }
+          }
+        ],
+        "wallMs": 31676,
+        "runsToFind": 5,
+        "primaryViolation": "aborting a queued task did not reject until the running task finished (queued task waited 113ms after abort)",
+        "primaryOperators": [
+          "state_transition",
+          "duplicate",
+          "cancel"
+        ],
+        "primaryMinimizedEvents": 3,
+        "primaryReproductions": 3,
+        "emittedPrimary": {
+          "testFile": ".catizen/regressions/discovered-37d249603746.test.mjs",
+          "qualifiedInEngine": true,
+          "failsOnBuggyEveryTime": true,
+          "passesOnFixedEveryTime": true,
+          "buggyExitCodes": [
+            1,
+            1,
+            1
+          ],
+          "fixedExitCodes": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "fixed": {
+        "status": "NO_DISCOVERY",
+        "runs": 80,
+        "inconclusiveRuns": 0,
+        "baselineStatus": "ok",
+        "baselineViolation": null,
+        "confirmed": 0,
+        "falsePositives": 0,
+        "discoveries": [],
+        "wallMs": 27890
+      },
+      "emitted": [
+        {
+          "testFile": ".catizen/regressions/discovered-37d249603746.test.mjs",
+          "qualifiedInEngine": true,
+          "failsOnBuggyEveryTime": true,
+          "passesOnFixedEveryTime": true,
+          "buggyExitCodes": [
+            1,
+            1,
+            1
+          ],
+          "fixedExitCodes": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fastq",
+      "package": "fastq",
+      "repo": "https://github.com/mcollina/fastq.git",
+      "issueUrl": "https://github.com/mcollina/fastq/issues/107",
+      "prUrl": "https://github.com/mcollina/fastq/pull/107",
+      "buggySha": "be305967511b91f80453a095b7b6d95b895f1d00",
+      "fixedSha": "87b02edd259aa411a6851010e1f2f2441e26ce21",
+      "buggy": {
+        "status": "DISCOVERED",
+        "runs": 80,
+        "inconclusiveRuns": 0,
+        "baselineStatus": "ok",
+        "baselineViolation": null,
+        "confirmed": 1,
+        "falsePositives": 1,
+        "discoveries": [
+          {
+            "status": "confirmed",
+            "violation": "fastq ran 3 workers concurrently with concurrency 1",
+            "operators": [
+              "state_transition",
+              "duplicate",
+              "cancel"
+            ],
+            "scheduleEvents": 7,
+            "minimizedEvents": 4,
+            "reproductions": 3,
+            "foundAtRun": 5,
+            "testFile": ".catizen/regressions/discovered-19fcc8cfc550.test.mjs",
+            "qualification": {
+              "passes": 3,
+              "runs": 3,
+              "qualified": true
+            },
+            "derivative": {
+              "title": "fastq abort queued tasks: fastq ran 3 workers concurrently with concurrency 1",
+              "symptom": "fastq ran 3 workers concurrently with concurrency 1",
+              "context": "fastq abort queued tasks under state_transition + duplicate + cancel (minimized to 4 operation(s))",
+              "failureFamily": "state-transition",
+              "evidenceLevel": "independently-verified",
+              "scheduleDigest": "sha256:12609bc9b66894c75844c1781baac6f326fdea4c87080c8a30a8ee9bbe63dc1c",
+              "parentScenario": ".catizen/scenarios/fastq.scenario.mjs",
+              "publishable": true,
+              "reason": "Fails on the target and passes on the corrected revision in every repetition."
+            }
+          }
+        ],
+        "wallMs": 23001,
+        "runsToFind": 5,
+        "primaryViolation": "fastq ran 3 workers concurrently with concurrency 1",
+        "primaryOperators": [
+          "state_transition",
+          "duplicate",
+          "cancel"
+        ],
+        "primaryMinimizedEvents": 4,
+        "primaryReproductions": 3,
+        "emittedPrimary": {
+          "testFile": ".catizen/regressions/discovered-19fcc8cfc550.test.mjs",
+          "qualifiedInEngine": true,
+          "failsOnBuggyEveryTime": true,
+          "passesOnFixedEveryTime": true,
+          "buggyExitCodes": [
+            1,
+            1,
+            1
+          ],
+          "fixedExitCodes": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "fixed": {
+        "status": "NO_DISCOVERY",
+        "runs": 80,
+        "inconclusiveRuns": 0,
+        "baselineStatus": "ok",
+        "baselineViolation": null,
+        "confirmed": 0,
+        "falsePositives": 0,
+        "discoveries": [],
+        "wallMs": 19045
+      },
+      "emitted": [
+        {
+          "testFile": ".catizen/regressions/discovered-19fcc8cfc550.test.mjs",
+          "qualifiedInEngine": true,
+          "failsOnBuggyEveryTime": true,
+          "passesOnFixedEveryTime": true,
+          "buggyExitCodes": [
+            1,
+            1,
+            1
+          ],
+          "fixedExitCodes": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quick-lru",
+      "package": "quick-lru",
+      "repo": "https://github.com/sindresorhus/quick-lru.git",
+      "issueUrl": "https://github.com/sindresorhus/quick-lru/issues/36",
+      "prUrl": "https://github.com/sindresorhus/quick-lru/pull/36",
+      "buggySha": "6ee4b6e9a7391f4536324ea1df909839d5d2734d",
+      "fixedSha": "6a9c875c93ae7e149f0e39c14690e41fd26a1129",
+      "buggy": {
+        "status": "DISCOVERED",
+        "runs": 80,
+        "inconclusiveRuns": 0,
+        "baselineStatus": "ok",
+        "baselineViolation": null,
+        "confirmed": 1,
+        "falsePositives": 1,
+        "discoveries": [
+          {
+            "status": "confirmed",
+            "violation": "quick-lru dropped a value written with a 60000ms maxAge immediately (got undefined, expected value-1)",
+            "operators": [
+              "cancel",
+              "vary_input"
+            ],
+            "scheduleEvents": 2,
+            "minimizedEvents": 1,
+            "reproductions": 3,
+            "foundAtRun": 4,
+            "testFile": ".catizen/regressions/discovered-9bd08373f574.test.mjs",
+            "qualification": {
+              "passes": 3,
+              "runs": 3,
+              "qualified": true
+            },
+            "derivative": {
+              "title": "quick-lru per-set maxAge: quick-lru dropped a value written with a 60000ms maxAge immediately (got undefined, expected value-1",
+              "symptom": "quick-lru dropped a value written with a 60000ms maxAge immediately (got undefined, expected value-1)",
+              "context": "quick-lru per-set maxAge under cancel + vary_input (minimized to 1 operation(s))",
+              "failureFamily": "cancellation",
+              "evidenceLevel": "independently-verified",
+              "scheduleDigest": "sha256:51e5f6fee9f105e6a68871a8cb53c17c5babf252f6835c3567d400f8c52a49a9",
+              "parentScenario": ".catizen/scenarios/quick-lru.scenario.mjs",
+              "publishable": true,
+              "reason": "Fails on the target and passes on the corrected revision in every repetition."
+            }
+          }
+        ],
+        "wallMs": 8922,
+        "runsToFind": 4,
+        "primaryViolation": "quick-lru dropped a value written with a 60000ms maxAge immediately (got undefined, expected value-1)",
+        "primaryOperators": [
+          "cancel",
+          "vary_input"
+        ],
+        "primaryMinimizedEvents": 1,
+        "primaryReproductions": 3,
+        "emittedPrimary": {
+          "testFile": ".catizen/regressions/discovered-9bd08373f574.test.mjs",
+          "qualifiedInEngine": true,
+          "failsOnBuggyEveryTime": true,
+          "passesOnFixedEveryTime": true,
+          "buggyExitCodes": [
+            1,
+            1,
+            1
+          ],
+          "fixedExitCodes": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "fixed": {
+        "status": "NO_DISCOVERY",
+        "runs": 80,
+        "inconclusiveRuns": 0,
+        "baselineStatus": "ok",
+        "baselineViolation": null,
+        "confirmed": 0,
+        "falsePositives": 0,
+        "discoveries": [],
+        "wallMs": 8214
+      },
+      "emitted": [
+        {
+          "testFile": ".catizen/regressions/discovered-9bd08373f574.test.mjs",
+          "qualifiedInEngine": true,
+          "failsOnBuggyEveryTime": true,
+          "passesOnFixedEveryTime": true,
+          "buggyExitCodes": [
+            1,
+            1,
+            1
+          ],
+          "fixedExitCodes": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "healthyPackages": [
+    {
+      "id": "p-limit",
+      "package": "p-limit",
+      "repo": "https://github.com/sindresorhus/p-limit.git",
+      "healthySha": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+      "status": "NO_DISCOVERY",
+      "runs": 80,
+      "inconclusiveRuns": 0,
+      "baselineStatus": "ok",
+      "baselineViolation": null,
+      "confirmed": 0,
+      "falsePositives": 0,
+      "discoveries": [],
+      "wallMs": 17047
+    },
+    {
+      "id": "p-timeout",
+      "package": "p-timeout",
+      "repo": "https://github.com/sindresorhus/p-timeout.git",
+      "healthySha": "4a2445f4e9b7cc5b1902cbc54ef55e210acafd45",
+      "status": "NO_DISCOVERY",
+      "runs": 80,
+      "inconclusiveRuns": 0,
+      "baselineStatus": "ok",
+      "baselineViolation": null,
+      "confirmed": 0,
+      "falsePositives": 0,
+      "discoveries": [],
+      "wallMs": 15063
+    }
+  ],
+  "summary": {
+    "bugPackages": 4,
+    "bugsFound": 4,
+    "qualified": 4,
+    "falsePositivesOnFixed": 0,
+    "falsePositivesOnHealthy": 0,
+    "fixedBaselineViolations": 0
+  }
+}

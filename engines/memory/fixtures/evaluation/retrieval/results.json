@@ -1,0 +1,1040 @@
+{
+  "frozen": "2026-12-02",
+  "labeling": "Relevant paths are the non-test source files changed by the upstream fix commit (source cases) or the reviewed implementation cited by the transfer decision (Qyu). Labels were fixed before any ranking was run.",
+  "limits": {
+    "maxDocuments": 5000,
+    "note": "Raised from the 2000 default because one pinned snapshot has 3721 chunks; identical for every arm."
+  },
+  "models": {
+    "embed": "sentence-transformers/all-MiniLM-L6-v2",
+    "rerank": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  },
+  "sie": {
+    "baseUrl": "http://127.0.0.1:18080",
+    "cacheEnabled": true,
+    "maxBatchSize": 32
+  },
+  "isolation": {
+    "clients": "one fresh InferenceClient per (pair, SIE arm); none shared across pairs or arms",
+    "contentCache": "MemoryInferenceCache(8192), FIFO eviction, one instance per client",
+    "passes": "cold then warm on the same client; warm hits can only come from that arm's own cold pass",
+    "excludedFromWallMs": "client creation and model verification, index building, and the untimed server warm-up",
+    "serverWarmupMs": 162,
+    "rerankCache": "not cached by the client: warm C-full still issues one rerank call per pair",
+    "cacheLookups": "hits and misses are content-cache lookups; each pass looks up 1 query text plus every document text; misses are the texts sent to SIE"
+  },
+  "budget": {
+    "maxCredits": null,
+    "settledCredits": 0,
+    "unknownUsageRequests": 394,
+    "remainingCredits": null,
+    "exhausted": false
+  },
+  "note": "Wall times are per (pair, arm, pass) and include SIE round trips; server-side caching of SIE itself, if any, is not controlled.",
+  "summary": {
+    "B-lexical": {
+      "cold": {
+        "errors": 0,
+        "pairs": 4,
+        "recallAt1": "0/4",
+        "recallAt5": "0/4",
+        "mrr": 0.092,
+        "scorable": {
+          "pairs": 4,
+          "recallAt1": "0/4",
+          "recallAt5": "0/4",
+          "mrr": 0.092
+        },
+        "totalWallMs": 212,
+        "sieEmbedTextsSent": 0,
+        "sieRerankDocs": 0
+      },
+      "warm": {
+        "errors": 0,
+        "pairs": 4,
+        "recallAt1": "0/4",
+        "recallAt5": "0/4",
+        "mrr": 0.092,
+        "scorable": {
+          "pairs": 4,
+          "recallAt1": "0/4",
+          "recallAt5": "0/4",
+          "mrr": 0.092
+        },
+        "totalWallMs": 229,
+        "sieEmbedTextsSent": 0,
+        "sieRerankDocs": 0
+      }
+    },
+    "C-dense-norerank": {
+      "cold": {
+        "errors": 0,
+        "pairs": 4,
+        "recallAt1": "0/4",
+        "recallAt5": "1/4",
+        "mrr": 0.178,
+        "scorable": {
+          "pairs": 4,
+          "recallAt1": "0/4",
+          "recallAt5": "1/4",
+          "mrr": 0.178
+        },
+        "totalWallMs": 184873,
+        "sieEmbedTextsSent": 5972,
+        "sieRerankDocs": 0
+      },
+      "warm": {
+        "errors": 0,
+        "pairs": 4,
+        "recallAt1": "0/4",
+        "recallAt5": "1/4",
+        "mrr": 0.178,
+        "scorable": {
+          "pairs": 4,
+          "recallAt1": "0/4",
+          "recallAt5": "1/4",
+          "mrr": 0.178
+        },
+        "totalWallMs": 368,
+        "sieEmbedTextsSent": 0,
+        "sieRerankDocs": 0
+      }
+    },
+    "C-full": {
+      "cold": {
+        "errors": 0,
+        "pairs": 4,
+        "recallAt1": "0/4",
+        "recallAt5": "2/4",
+        "mrr": 0.263,
+        "scorable": {
+          "pairs": 4,
+          "recallAt1": "0/4",
+          "recallAt5": "2/4",
+          "mrr": 0.263
+        },
+        "totalWallMs": 193886,
+        "sieEmbedTextsSent": 5972,
+        "sieRerankDocs": 80
+      },
+      "warm": {
+        "errors": 0,
+        "pairs": 4,
+        "recallAt1": "0/4",
+        "recallAt5": "2/4",
+        "mrr": 0.263,
+        "scorable": {
+          "pairs": 4,
+          "recallAt1": "0/4",
+          "recallAt5": "2/4",
+          "mrr": 0.263
+        },
+        "totalWallMs": 8479,
+        "sieEmbedTextsSent": 0,
+        "sieRerankDocs": 80
+      }
+    }
+  },
+  "runs": [
+    {
+      "pair": "p-queue-source",
+      "split": "development",
+      "arm": "B-lexical",
+      "commit": "3bd13ea130b105d8521e0ba4115a68671967200d",
+      "chunks": 820,
+      "corpus": {
+        "indexedFiles": 15,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "cache": "cold",
+      "status": "OK",
+      "firstRelevantRank": 8,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.125,
+      "top5": [
+        "readme.md:881",
+        "readme.md:340",
+        "readme.md:259",
+        "readme.md:166",
+        "source/options.ts:111"
+      ],
+      "candidates": 30,
+      "wallMs": 39,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null
+    },
+    {
+      "pair": "p-queue-source",
+      "split": "development",
+      "arm": "B-lexical",
+      "commit": "3bd13ea130b105d8521e0ba4115a68671967200d",
+      "chunks": 820,
+      "corpus": {
+        "indexedFiles": 15,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "cache": "warm",
+      "status": "OK",
+      "firstRelevantRank": 8,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.125,
+      "top5": [
+        "readme.md:881",
+        "readme.md:340",
+        "readme.md:259",
+        "readme.md:166",
+        "source/options.ts:111"
+      ],
+      "candidates": 30,
+      "wallMs": 31,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null,
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "p-queue-source",
+      "split": "development",
+      "arm": "C-dense-norerank",
+      "commit": "3bd13ea130b105d8521e0ba4115a68671967200d",
+      "chunks": 820,
+      "corpus": {
+        "indexedFiles": 15,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "cache": "cold",
+      "status": "OK",
+      "firstRelevantRank": 16,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.0625,
+      "top5": [
+        "readme.md:881",
+        "readme.md:348",
+        "source/options.ts:111",
+        "readme.md:340",
+        "readme.md:268"
+      ],
+      "candidates": 50,
+      "wallMs": 27216,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 821,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": {
+        "hits": 0,
+        "misses": 821
+      }
+    },
+    {
+      "pair": "p-queue-source",
+      "split": "development",
+      "arm": "C-dense-norerank",
+      "commit": "3bd13ea130b105d8521e0ba4115a68671967200d",
+      "chunks": 820,
+      "corpus": {
+        "indexedFiles": 15,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "cache": "warm",
+      "status": "OK",
+      "firstRelevantRank": 16,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.0625,
+      "top5": [
+        "readme.md:881",
+        "readme.md:348",
+        "source/options.ts:111",
+        "readme.md:340",
+        "readme.md:268"
+      ],
+      "candidates": 50,
+      "wallMs": 47,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 821,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": {
+        "hits": 821,
+        "misses": 0
+      },
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "p-queue-source",
+      "split": "development",
+      "arm": "C-full",
+      "commit": "3bd13ea130b105d8521e0ba4115a68671967200d",
+      "chunks": 820,
+      "corpus": {
+        "indexedFiles": 15,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "cache": "cold",
+      "status": "OK",
+      "firstRelevantRank": 19,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.05263157894736842,
+      "top5": [
+        "readme.md:280",
+        "readme.md:259",
+        "readme.md:166",
+        "readme.md:310",
+        "readme.md:881"
+      ],
+      "candidates": 50,
+      "wallMs": 27375,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 821,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 0,
+        "misses": 821
+      }
+    },
+    {
+      "pair": "p-queue-source",
+      "split": "development",
+      "arm": "C-full",
+      "commit": "3bd13ea130b105d8521e0ba4115a68671967200d",
+      "chunks": 820,
+      "corpus": {
+        "indexedFiles": 15,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "cache": "warm",
+      "status": "OK",
+      "firstRelevantRank": 19,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.05263157894736842,
+      "top5": [
+        "readme.md:280",
+        "readme.md:259",
+        "readme.md:166",
+        "readme.md:310",
+        "readme.md:881"
+      ],
+      "candidates": 50,
+      "wallMs": 1813,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 821,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 821,
+        "misses": 0
+      },
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "qyu-transfer",
+      "split": "held-out",
+      "arm": "B-lexical",
+      "commit": "bb808810baa516a3b89bc62844d7611f0dc2c98e",
+      "chunks": 291,
+      "corpus": {
+        "indexedFiles": 18,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "cache": "cold",
+      "status": "OK",
+      "firstRelevantRank": 11,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.09090909090909091,
+      "top5": [
+        "src/qyu.spec.ts:322",
+        "README.md:188",
+        "src/qyu.spec.ts:184",
+        "README.md:209",
+        "src/qyu.spec.ts:353"
+      ],
+      "candidates": 30,
+      "wallMs": 9,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null
+    },
+    {
+      "pair": "qyu-transfer",
+      "split": "held-out",
+      "arm": "B-lexical",
+      "commit": "bb808810baa516a3b89bc62844d7611f0dc2c98e",
+      "chunks": 291,
+      "corpus": {
+        "indexedFiles": 18,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "cache": "warm",
+      "status": "OK",
+      "firstRelevantRank": 11,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.09090909090909091,
+      "top5": [
+        "src/qyu.spec.ts:322",
+        "README.md:188",
+        "src/qyu.spec.ts:184",
+        "README.md:209",
+        "src/qyu.spec.ts:353"
+      ],
+      "candidates": 30,
+      "wallMs": 9,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null,
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "qyu-transfer",
+      "split": "held-out",
+      "arm": "C-dense-norerank",
+      "commit": "bb808810baa516a3b89bc62844d7611f0dc2c98e",
+      "chunks": 291,
+      "corpus": {
+        "indexedFiles": 18,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "cache": "cold",
+      "status": "OK",
+      "firstRelevantRank": 10,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.1,
+      "top5": [
+        "README.md:188",
+        "src/qyu.spec.ts:322",
+        "README.md:209",
+        "src/qyu.spec.ts:353",
+        "README.md:404"
+      ],
+      "candidates": 40,
+      "wallMs": 9715,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 292,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": {
+        "hits": 0,
+        "misses": 292
+      }
+    },
+    {
+      "pair": "qyu-transfer",
+      "split": "held-out",
+      "arm": "C-dense-norerank",
+      "commit": "bb808810baa516a3b89bc62844d7611f0dc2c98e",
+      "chunks": 291,
+      "corpus": {
+        "indexedFiles": 18,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "cache": "warm",
+      "status": "OK",
+      "firstRelevantRank": 10,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.1,
+      "top5": [
+        "README.md:188",
+        "src/qyu.spec.ts:322",
+        "README.md:209",
+        "src/qyu.spec.ts:353",
+        "README.md:404"
+      ],
+      "candidates": 40,
+      "wallMs": 15,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 292,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": {
+        "hits": 292,
+        "misses": 0
+      },
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "qyu-transfer",
+      "split": "held-out",
+      "arm": "C-full",
+      "commit": "bb808810baa516a3b89bc62844d7611f0dc2c98e",
+      "chunks": 291,
+      "corpus": {
+        "indexedFiles": 18,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "cache": "cold",
+      "status": "OK",
+      "firstRelevantRank": 6,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.16666666666666666,
+      "top5": [
+        "src/qyu.spec.ts:322",
+        "src/qyu.spec.ts:353",
+        "src/qyu.spec.ts:336",
+        "README.md:188",
+        "README.md:209"
+      ],
+      "candidates": 40,
+      "wallMs": 11602,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 292,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 0,
+        "misses": 292
+      }
+    },
+    {
+      "pair": "qyu-transfer",
+      "split": "held-out",
+      "arm": "C-full",
+      "commit": "bb808810baa516a3b89bc62844d7611f0dc2c98e",
+      "chunks": 291,
+      "corpus": {
+        "indexedFiles": 18,
+        "excludedByReason": {},
+        "relevantMissing": []
+      },
+      "cache": "warm",
+      "status": "OK",
+      "firstRelevantRank": 6,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.16666666666666666,
+      "top5": [
+        "src/qyu.spec.ts:322",
+        "src/qyu.spec.ts:353",
+        "src/qyu.spec.ts:336",
+        "README.md:188",
+        "README.md:209"
+      ],
+      "candidates": 40,
+      "wallMs": 1836,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 292,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 292,
+        "misses": 0
+      },
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "swr-source",
+      "split": "development",
+      "arm": "B-lexical",
+      "commit": "9ed1240a4cf799e316a793c22c6800cc6482d389",
+      "chunks": 3798,
+      "corpus": {
+        "indexedFiles": 284,
+        "excludedByReason": {
+          "generatedOrDependency": 4
+        },
+        "relevantMissing": []
+      },
+      "cache": "cold",
+      "status": "OK",
+      "firstRelevantRank": 16,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.0625,
+      "top5": [
+        "test/e2e/promise-scenarios.test.ts:166",
+        "src/_internal/types.ts:12",
+        "README.md:19",
+        "test/e2e/site/app/rsc-unstable-preload-conditional/page.tsx:13",
+        "README.md:53"
+      ],
+      "candidates": 30,
+      "wallMs": 129,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null
+    },
+    {
+      "pair": "swr-source",
+      "split": "development",
+      "arm": "B-lexical",
+      "commit": "9ed1240a4cf799e316a793c22c6800cc6482d389",
+      "chunks": 3798,
+      "corpus": {
+        "indexedFiles": 284,
+        "excludedByReason": {
+          "generatedOrDependency": 4
+        },
+        "relevantMissing": []
+      },
+      "cache": "warm",
+      "status": "OK",
+      "firstRelevantRank": 16,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.0625,
+      "top5": [
+        "test/e2e/promise-scenarios.test.ts:166",
+        "src/_internal/types.ts:12",
+        "README.md:19",
+        "test/e2e/site/app/rsc-unstable-preload-conditional/page.tsx:13",
+        "README.md:53"
+      ],
+      "candidates": 30,
+      "wallMs": 149,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null,
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "swr-source",
+      "split": "development",
+      "arm": "C-dense-norerank",
+      "commit": "9ed1240a4cf799e316a793c22c6800cc6482d389",
+      "chunks": 3798,
+      "corpus": {
+        "indexedFiles": 284,
+        "excludedByReason": {
+          "generatedOrDependency": 4
+        },
+        "relevantMissing": []
+      },
+      "cache": "cold",
+      "status": "OK",
+      "firstRelevantRank": 2,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.5,
+      "top5": [
+        "src/_internal/types.ts:12",
+        "src/infinite/index.ts:195",
+        "src/_internal/utils/cache.ts:119",
+        "src/index/use-swr.ts:444",
+        "src/infinite/index.ts:129"
+      ],
+      "candidates": 54,
+      "wallMs": 114795,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 3799,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": {
+        "hits": 0,
+        "misses": 3799
+      }
+    },
+    {
+      "pair": "swr-source",
+      "split": "development",
+      "arm": "C-dense-norerank",
+      "commit": "9ed1240a4cf799e316a793c22c6800cc6482d389",
+      "chunks": 3798,
+      "corpus": {
+        "indexedFiles": 284,
+        "excludedByReason": {
+          "generatedOrDependency": 4
+        },
+        "relevantMissing": []
+      },
+      "cache": "warm",
+      "status": "OK",
+      "firstRelevantRank": 2,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.5,
+      "top5": [
+        "src/_internal/types.ts:12",
+        "src/infinite/index.ts:195",
+        "src/_internal/utils/cache.ts:119",
+        "src/index/use-swr.ts:444",
+        "src/infinite/index.ts:129"
+      ],
+      "candidates": 54,
+      "wallMs": 232,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 3799,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": {
+        "hits": 3799,
+        "misses": 0
+      },
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "swr-source",
+      "split": "development",
+      "arm": "C-full",
+      "commit": "9ed1240a4cf799e316a793c22c6800cc6482d389",
+      "chunks": 3798,
+      "corpus": {
+        "indexedFiles": 284,
+        "excludedByReason": {
+          "generatedOrDependency": 4
+        },
+        "relevantMissing": []
+      },
+      "cache": "cold",
+      "status": "OK",
+      "firstRelevantRank": 3,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.3333333333333333,
+      "top5": [
+        "src/index/use-swr.ts:444",
+        "src/_internal/types.ts:12",
+        "src/infinite/index.ts:129",
+        "src/index/use-swr.ts:276",
+        "src/infinite/index.ts:195"
+      ],
+      "candidates": 54,
+      "wallMs": 122461,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 3799,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 0,
+        "misses": 3799
+      }
+    },
+    {
+      "pair": "swr-source",
+      "split": "development",
+      "arm": "C-full",
+      "commit": "9ed1240a4cf799e316a793c22c6800cc6482d389",
+      "chunks": 3798,
+      "corpus": {
+        "indexedFiles": 284,
+        "excludedByReason": {
+          "generatedOrDependency": 4
+        },
+        "relevantMissing": []
+      },
+      "cache": "warm",
+      "status": "OK",
+      "firstRelevantRank": 3,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.3333333333333333,
+      "top5": [
+        "src/index/use-swr.ts:444",
+        "src/_internal/types.ts:12",
+        "src/infinite/index.ts:129",
+        "src/index/use-swr.ts:276",
+        "src/infinite/index.ts:195"
+      ],
+      "candidates": 54,
+      "wallMs": 2319,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 3799,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 3799,
+        "misses": 0
+      },
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "async-cache-dedupe-source",
+      "split": "development",
+      "arm": "B-lexical",
+      "commit": "9d7bcdbf867885245747fa62567f07056c229fa0",
+      "chunks": 1059,
+      "corpus": {
+        "indexedFiles": 38,
+        "excludedByReason": {
+          "generatedOrDependency": 1
+        },
+        "relevantMissing": []
+      },
+      "cache": "cold",
+      "status": "OK",
+      "firstRelevantRank": 11,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.09090909090909091,
+      "top5": [
+        "README.md:107",
+        "README.md:49",
+        "README.md:244",
+        "README.md:225",
+        "src/storage/memory.js:20"
+      ],
+      "candidates": 30,
+      "wallMs": 35,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null
+    },
+    {
+      "pair": "async-cache-dedupe-source",
+      "split": "development",
+      "arm": "B-lexical",
+      "commit": "9d7bcdbf867885245747fa62567f07056c229fa0",
+      "chunks": 1059,
+      "corpus": {
+        "indexedFiles": 38,
+        "excludedByReason": {
+          "generatedOrDependency": 1
+        },
+        "relevantMissing": []
+      },
+      "cache": "warm",
+      "status": "OK",
+      "firstRelevantRank": 11,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.09090909090909091,
+      "top5": [
+        "README.md:107",
+        "README.md:49",
+        "README.md:244",
+        "README.md:225",
+        "src/storage/memory.js:20"
+      ],
+      "candidates": 30,
+      "wallMs": 40,
+      "calls": {
+        "embedCalls": 0,
+        "embedTexts": 0,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": null,
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "async-cache-dedupe-source",
+      "split": "development",
+      "arm": "C-dense-norerank",
+      "commit": "9d7bcdbf867885245747fa62567f07056c229fa0",
+      "chunks": 1059,
+      "corpus": {
+        "indexedFiles": 38,
+        "excludedByReason": {
+          "generatedOrDependency": 1
+        },
+        "relevantMissing": []
+      },
+      "cache": "cold",
+      "status": "OK",
+      "firstRelevantRank": 20,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.05,
+      "top5": [
+        "README.md:49",
+        "README.md:225",
+        "README.md:12",
+        "README.md:107",
+        "test/stale.test.js:85"
+      ],
+      "candidates": 57,
+      "wallMs": 33147,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 1060,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": {
+        "hits": 0,
+        "misses": 1060
+      }
+    },
+    {
+      "pair": "async-cache-dedupe-source",
+      "split": "development",
+      "arm": "C-dense-norerank",
+      "commit": "9d7bcdbf867885245747fa62567f07056c229fa0",
+      "chunks": 1059,
+      "corpus": {
+        "indexedFiles": 38,
+        "excludedByReason": {
+          "generatedOrDependency": 1
+        },
+        "relevantMissing": []
+      },
+      "cache": "warm",
+      "status": "OK",
+      "firstRelevantRank": 20,
+      "hitAt1": false,
+      "hitAt5": false,
+      "reciprocalRank": 0.05,
+      "top5": [
+        "README.md:49",
+        "README.md:225",
+        "README.md:12",
+        "README.md:107",
+        "test/stale.test.js:85"
+      ],
+      "candidates": 57,
+      "wallMs": 74,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 1060,
+        "rerankCalls": 0,
+        "rerankDocs": 0
+      },
+      "cacheLookups": {
+        "hits": 1060,
+        "misses": 0
+      },
+      "sameRankingAsCold": true
+    },
+    {
+      "pair": "async-cache-dedupe-source",
+      "split": "development",
+      "arm": "C-full",
+      "commit": "9d7bcdbf867885245747fa62567f07056c229fa0",
+      "chunks": 1059,
+      "corpus": {
+        "indexedFiles": 38,
+        "excludedByReason": {
+          "generatedOrDependency": 1
+        },
+        "relevantMissing": []
+      },
+      "cache": "cold",
+      "status": "OK",
+      "firstRelevantRank": 2,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.5,
+      "top5": [
+        "test/stale.test.js:85",
+        "src/cache.js:18",
+        "README.md:107",
+        "test/stale.test.js:60",
+        "README.md:49"
+      ],
+      "candidates": 57,
+      "wallMs": 32448,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 1060,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 0,
+        "misses": 1060
+      }
+    },
+    {
+      "pair": "async-cache-dedupe-source",
+      "split": "development",
+      "arm": "C-full",
+      "commit": "9d7bcdbf867885245747fa62567f07056c229fa0",
+      "chunks": 1059,
+      "corpus": {
+        "indexedFiles": 38,
+        "excludedByReason": {
+          "generatedOrDependency": 1
+        },
+        "relevantMissing": []
+      },
+      "cache": "warm",
+      "status": "OK",
+      "firstRelevantRank": 2,
+      "hitAt1": false,
+      "hitAt5": true,
+      "reciprocalRank": 0.5,
+      "top5": [
+        "test/stale.test.js:85",
+        "src/cache.js:18",
+        "README.md:107",
+        "test/stale.test.js:60",
+        "README.md:49"
+      ],
+      "candidates": 57,
+      "wallMs": 2511,
+      "calls": {
+        "embedCalls": 2,
+        "embedTexts": 1060,
+        "rerankCalls": 1,
+        "rerankDocs": 20
+      },
+      "cacheLookups": {
+        "hits": 1060,
+        "misses": 0
+      },
+      "sameRankingAsCold": true
+    }
+  ]
+}

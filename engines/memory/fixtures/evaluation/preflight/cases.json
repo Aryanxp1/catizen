@@ -1,0 +1,563 @@
+{
+  "schema": "catizen.preflight-eval/v1",
+  "description": "Labeled implementation requests for PRE-01..03 precision/recall. Positive cases name one or more fixes in data/community-fixes.json that genuinely apply; negative cases share surface keywords with the library but should receive no constraint.",
+  "cases": [
+    {
+      "id": "pos-axios-negative-timeout",
+      "request": "Add deadline-based request timeouts to our axios client so a computed budget that is already negative fails with a timeout error instead of crashing the process.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:cb8f638d3d740b54318200cea5e70f5dd957a8546aca6871b23b0ca21a3ae5d0"
+      ],
+      "isNegative": false,
+      "rationale": "Same adapter, same negative-budget edge case, same ERR_OUT_OF_RANGE crash."
+    },
+    {
+      "id": "pos-axios-redirect-prototype",
+      "request": "Harden our axios redirect handling against prototype pollution: follow-redirects currently reads unset options off Object.prototype, letting a redirect hijack credentials.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:52348bed1b02bca060c51006861c90dc8c20219ab858a7154a553c02620f8c16"
+      ],
+      "isNegative": false,
+      "rationale": "Axios follow-redirects option lookup under Object.prototype pollution."
+    },
+    {
+      "id": "pos-axios-socket-path-normalization",
+      "request": "Our axios adapter validates allowedSocketPaths against a normalized path but then connects with the raw socketPath; normalize consistently to prevent SSRF with unix sockets.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:d5a7651619ebc2bc616bc79288e7e776e4b6425511f84035df81e65c71e6f1d7"
+      ],
+      "isNegative": false,
+      "rationale": "Axios unix socket allowlist bypass through raw socketPath."
+    },
+    {
+      "id": "pos-axios-slash-baseurl",
+      "request": "Prevent axios from turning a relative request into a request to another host when baseURL is just a slash, for example protocol-relative URLs.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:aa847656ac5972f096fd321fe67f36e6bf9d4687a69460fbe5e3bb84d291d214"
+      ],
+      "isNegative": false,
+      "rationale": "Axios baseURL joining of a slash-only value and protocol-relative request URLs."
+    },
+    {
+      "id": "pos-zod-record-proto",
+      "request": "A z.record key schema whose toString returns __proto__ is replacing the parsed object prototype; make the record guard reject it.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:d16c0d4650b4c2e45b832637e438f9c7996947a19d297f7ceccae6311e7d35ec"
+      ],
+      "isNegative": false,
+      "rationale": "Zod record prototype-pollution guard."
+    },
+    {
+      "id": "pos-zod-intersection-recursion",
+      "request": "safeParse on z.intersection of two different recursive schemas overflows the stack on cyclic input.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:b5d652dc4de81ef5463277180f280ec7747cc4f20f4ac0a7c47127d232cc80ea"
+      ],
+      "isNegative": false,
+      "rationale": "Zod intersection result merge on cyclic input."
+    },
+    {
+      "id": "pos-zod-union-error-explosion",
+      "request": "Parsing invalid cyclic input with a recursive z.union builds an exponentially large error message; cap or dedupe the repeated union issues.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:dc923bcb754c9c2d3c1f6ab364690c251812359ca257089b1e20ebaa2a43b3f1"
+      ],
+      "isNegative": false,
+      "rationale": "Zod recursive union error aggregation."
+    },
+    {
+      "id": "pos-zod-jsonschema-allof",
+      "request": "z.fromJSONSchema ignores additionalProperties: false next to an open allOf member, so extra keys like role pass validation.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:4bf0b9532e139a4732b628714fbea27481611284424e6fdac73402375b646a75"
+      ],
+      "isNegative": false,
+      "rationale": "Zod fromJSONSchema allOf/additionalProperties bypass."
+    },
+    {
+      "id": "pos-express-content-length-transfer-encoding",
+      "request": "res.send() is adding Content-Length even when middleware already set Transfer-Encoding, producing an invalid response.",
+      "language": "javascript",
+      "expectedFixIds": [
+        "sha256:6651211534dd44fe28cb8f0f8b8a0fcbede06556a9d55fae50ce5e04bfc7d4a7"
+      ],
+      "isNegative": false,
+      "rationale": "Express res.send header combination."
+    },
+    {
+      "id": "pos-fastify-removeheader-raw",
+      "request": "reply.removeHeader does not clear a header that Node middleware set through reply.raw.setHeader, so it is still sent to the client.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:37e37126057afff7012fe099d8c9a3dd96450f55b1eca073d79e9711daea5c6a"
+      ],
+      "isNegative": false,
+      "rationale": "Fastify reply header API mixed with the raw ServerResponse."
+    },
+    {
+      "id": "pos-fastify-preclose-once",
+      "request": "Our preClose hook runs once per plugin in the encapsulation tree instead of exactly once when the server closes.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:775191d97a1082d5700af37b9ed1dfc90b1457a43e4fd73e7f767c292c617f4d"
+      ],
+      "isNegative": false,
+      "rationale": "Fastify lifecycle hook encapsulation."
+    },
+    {
+      "id": "pos-fastify-serializer-cache-key",
+      "request": "compileSerializationSchema reuses a serializer compiled for another httpStatus or contentType; the cache key must include both.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:b920600dded5b9354b68f8392d12b3b8c55b0acb6971187ca77f4e64b777b787",
+        "sha256:097de11f585d7831487de23007ce1007d4d9158d472e352c033f79e7d5053db6"
+      ],
+      "isNegative": false,
+      "rationale": "Fastify serialization function cache key; the corpus contains a duplicate/backport of the same defect, so both fixes are relevant."
+    },
+    {
+      "id": "pos-hono-wildcard-optional",
+      "request": "In our Hono router a route with a wildcard followed by an optional parameter (/files/*/:name?) over-matches and runs the handler twice; fix the trie expansion.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:eaa0e647622a7e2d2e10911d60de6599cbcdd69a790a336d3ab45688cd94af3c"
+      ],
+      "isNegative": false,
+      "rationale": "Hono router optional-parameter expansion after a wildcard."
+    },
+    {
+      "id": "pos-hono-basicauth-undefined",
+      "request": "basicAuth still accepts the literal string undefined when the password comes from an unset environment variable; reject missing credentials.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:5bfec125bf8907d0aa799d7d1e6f62c7dcbebdaf3c08291f7c7a0a0ee23bf744"
+      ],
+      "isNegative": false,
+      "rationale": "Hono basicAuth checking unset credentials."
+    },
+    {
+      "id": "pos-hono-writesse-retry-injection",
+      "request": "writeSSE writes a retry value containing a newline verbatim, letting a caller inject extra SSE fields; validate it like event and id.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:feb073cf03f53b58ff083cd1623becdb850feaf11a55ddf24e7fe0638b9bb81d"
+      ],
+      "isNegative": false,
+      "rationale": "Hono SSE streaming helper input validation."
+    },
+    {
+      "id": "pos-nest-fastify-shutdown-keepalive",
+      "request": "In NestJS app.close() with the Fastify adapter hangs on kept-alive connections during graceful shutdown; close idle sockets instead of waiting forever.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:64dcbd6d51389867b8511f1c48614b52ae3b72f4d0828266f83b9aaec6e1e208"
+      ],
+      "isNegative": false,
+      "rationale": "NestJS Fastify adapter shutdown with keep-alive sockets."
+    },
+    {
+      "id": "pos-undici-retry-abort-backoff",
+      "request": "abort() on an undici RetryAgent request waiting in retry backoff does not reject until the timer elapses; reject immediately.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:397d524497951eb3e24b556f6e7d5e7309be819016a0cd8a5bfebf18e6ee9340"
+      ],
+      "isNegative": false,
+      "rationale": "undici RetryAgent abort during backoff wait."
+    },
+    {
+      "id": "pos-undici-deduplicate-abort",
+      "request": "With undici interceptors.deduplicate(), a second request that joins an in-flight request hangs forever when it is aborted.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:cadee7b22ab9163fa08b9259e9e82e2e802a0263244cdc747bf967b0f195571d"
+      ],
+      "isNegative": false,
+      "rationale": "undici deduplicate interceptor and AbortSignal."
+    },
+    {
+      "id": "pos-undici-retry-streaming-body",
+      "request": "The retry and redirect interceptors re-send a consumed ReadableStream request body as empty; buffer it or reject bodies that cannot be replayed.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:f1c624802d7bc93e0906da34e0950ed77b43c9e9c7fcdae820d9df9747705c22"
+      ],
+      "isNegative": false,
+      "rationale": "undici retry/redirect replay of a streaming body."
+    },
+    {
+      "id": "pos-undici-headers-timeout-1xx",
+      "request": "The undici HTTP/1 headersTimeout restarts on every 1xx interim response, so a server can postpone the final response forever.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:874eb4edab0f29d9a4b1d099feb4803bdd892c30fed432d957d05fe4fc9fe01e"
+      ],
+      "isNegative": false,
+      "rationale": "undici HTTP/1 parser timer handling of informational responses."
+    },
+    {
+      "id": "pos-pqueue-abort-listener-leak",
+      "request": "Reusing one AbortSignal across thousands of queued p-queue tasks leaks an abort listener per task; remove listeners when tasks settle.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:7fc88dd5cb632e62e1a392185561c81d134558eedeede2d63a6fbea920152a5a"
+      ],
+      "isNegative": false,
+      "rationale": "p-queue abort listener lifecycle."
+    },
+    {
+      "id": "pos-swr-suspense-resolved-undefined",
+      "request": "SWR suspense mode suspends on its own already-resolved undefined promise and flashes a fallback; do not suspend when data is already present.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:89a20c293083cb495cb61dff6dffb275f2bc4b06e8c67d4e5de25163f1ddc341"
+      ],
+      "isNegative": false,
+      "rationale": "SWR use() with its internal resolvedUndef promise."
+    },
+    {
+      "id": "pos-swr-subscription-leak",
+      "request": "useSWRSubscription keeps dead entries after the last subscriber unmounts; clean up the ref-counted subscription maps.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:564a62442c348f4156e9d756daea4b66c4d4adadce44a097d80b022d5f9122ec"
+      ],
+      "isNegative": false,
+      "rationale": "SWR subscription ref-count cleanup."
+    },
+    {
+      "id": "pos-zustand-clearstorage-rehydrate",
+      "request": "Zustand persist.clearStorage() can be undone by an in-flight async rehydrate that writes the cleared values back; guard the hydration generation.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:f1696846fed664db6c3dc0f3dcdbfa6e8f9518c08c438656e086f2f56f942180"
+      ],
+      "isNegative": false,
+      "rationale": "Zustand persist clearStorage racing async rehydrate."
+    },
+    {
+      "id": "pos-zustand-promiselike-storage",
+      "request": "Zustand persist does not await PromiseLike storage reads and migrations that are not native Promises.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:0b985f559e146c0b41e496e58ed0799019b226e8ec6ee442ead134a2effad75c"
+      ],
+      "isNegative": false,
+      "rationale": "Zustand persist thenable storage/migration support."
+    },
+    {
+      "id": "pos-tanstack-gc-timers",
+      "request": "TanStack Query leaves GC timers running for queries and mutations that were already removed from the cache.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:fce043833aec68dfb06c2375f3db49b35e44a6f57b8313e2e70a9e3792325c96"
+      ],
+      "isNegative": false,
+      "rationale": "TanStack Query garbage-collection timer lifecycle."
+    },
+    {
+      "id": "pos-tanstack-usequeries-combine",
+      "request": "useQueries with a stable combine returns a result built from the previous query list after the list changes.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:e67ad557f999894cfab5c28ced8ae1e622b8c3af9a78a1b1b9534cbff5ce2428"
+      ],
+      "isNegative": false,
+      "rationale": "TanStack Query useQueries combine memoization."
+    },
+    {
+      "id": "pos-trpc-undefined-headers",
+      "request": "tRPC HTTP links send headers with undefined values as the string undefined; omit them instead.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:c5f5610e786db9caa8f040cc21cfa07281a3e362b38dfc89ed0abf95f2e3dbb4"
+      ],
+      "isNegative": false,
+      "rationale": "tRPC HTTP link header serialization."
+    },
+    {
+      "id": "pos-ioredis-offline-command-timeout",
+      "request": "ioredis Cluster commandTimeout does not apply while commands wait in the offline queue, so they hang instead of timing out.",
+      "language": "typescript",
+      "expectedFixIds": [
+        "sha256:18b67c6e804bc630bcf7fa398c282cf397dfdf1fe1e53a4079acf1f8ed7770ed"
+      ],
+      "isNegative": false,
+      "rationale": "ioredis cluster command timeout with the offline queue."
+    },
+    {
+      "id": "pos-tokio-length-delimited-zero-frame",
+      "request": "Tokio's LengthDelimitedCodec spins forever on a zero-length frame when num_skip(0) is used; guard the empty frame case.",
+      "language": "rust",
+      "expectedFixIds": [
+        "sha256:83e50f95a5b50e97be0d56575d460ba10e8762af5a64c5d2bcf77e287035f430"
+      ],
+      "isNegative": false,
+      "rationale": "Tokio LengthDelimitedCodec zero-length frame handling."
+    },
+    {
+      "id": "neg-postgres-migration-timeout",
+      "request": "Add a timeout to our Postgres migration runner so a long ALTER TABLE cannot block deploys.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares 'timeout' and Postgres vocabulary; no HTTP client or library failure mechanism applies."
+    },
+    {
+      "id": "neg-lru-cache-eviction",
+      "request": "Implement cache eviction for the in-memory LRU memoizer used by our settings service.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares 'cache' and 'memo'; ordinary application cache policy, no library-specific defect."
+    },
+    {
+      "id": "neg-streaming-csv-export",
+      "request": "Add streaming CSV export for large reports in the admin dashboard.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares 'stream' and CSV output; no HTTP body replay or decoder defect."
+    },
+    {
+      "id": "neg-csp-header-koa",
+      "request": "Set a Content-Security-Policy header on every HTML response in our Koa server.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares 'header' and 'response' with Express header fixes, but a Koa security header is unrelated."
+    },
+    {
+      "id": "neg-stripe-webhook-retry",
+      "request": "Retry failed Stripe webhook deliveries with exponential backoff and a dead-letter queue.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares 'retry' and 'backoff'; application-level webhook delivery, not a client library defect."
+    },
+    {
+      "id": "neg-ajv-json-config",
+      "request": "Parse a JSON configuration file and validate it with ajv before boot.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares JSON schema validation vocabulary but uses ajv, not zod."
+    },
+    {
+      "id": "neg-oauth-react-native",
+      "request": "Add Google OAuth login with PKCE to our React Native app.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares auth/oauth surface words; no basicAuth, cookie or session defect applies."
+    },
+    {
+      "id": "neg-redux-saga-race",
+      "request": "Fix an async race in our Redux saga when the user switches accounts.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares async/race vocabulary with concurrency fixes but uses Redux, not zustand/swr."
+    },
+    {
+      "id": "neg-worker-pool-transcode",
+      "request": "Add a worker thread pool to speed up image transcoding.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares 'worker' and 'pool'; CPU work scheduling, not a connection or abort defect."
+    },
+    {
+      "id": "neg-cursor-pagination",
+      "request": "Implement cursor-based pagination for the audit log API.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares 'cursor'; pagination API design, not a database protocol cursor bug."
+    },
+    {
+      "id": "neg-log-redaction",
+      "request": "Add structured logging with request IDs and log redaction for secrets.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares redaction/secrets with a NestJS logger fix but the stack and mechanism differ."
+    },
+    {
+      "id": "neg-brotli-compression",
+      "request": "Compress API responses with Brotli and set Vary: Accept-Encoding.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares compression/HTTP header terms with Go and Python server fixes; wrong ecosystem."
+    },
+    {
+      "id": "neg-etag-cdn-worker",
+      "request": "Add ETag caching to our CDN edge worker for static assets.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares ETag/caching with the Express ETag fix, but an edge worker is not Express res.send."
+    },
+    {
+      "id": "neg-vite-hmr-migration",
+      "request": "Migrate our build from Webpack to Vite and fix the HMR reload loop.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares Vite/HMR vocabulary with a Vite plugin-cache fix; the mechanism is unrelated."
+    },
+    {
+      "id": "neg-fetch-wrapper-cancellation",
+      "request": "Add request cancellation with AbortController to our browser fetch wrapper so users can leave a page.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares fetch/abort vocabulary; UI cancellation is not the undici retry or deduplicate defect."
+    },
+    {
+      "id": "neg-express-rate-limiter",
+      "request": "Implement a rate limiter for our Express API using Redis.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Hard negative: names Express, but no header/etag/TE mechanism from the library applies."
+    },
+    {
+      "id": "neg-json-lines-ingestion",
+      "request": "Add JSON line-delimited parsing for our log ingestion pipeline.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares JSON/parsing; no schema or serialization defect from the library."
+    },
+    {
+      "id": "neg-thumbnail-cache-leak",
+      "request": "Fix a memory leak in our image thumbnail cache when components unmount.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares memory leak/cache/unmount with SWR subscription and svelte derived fixes; no matching library or API."
+    },
+    {
+      "id": "neg-react-query-optimistic-rollback",
+      "request": "Add optimistic updates to our React Query mutations with rollback on error.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Hard negative: names React Query/TanStack, but rollback/optimistic mutation semantics are not one of the known defects."
+    },
+    {
+      "id": "neg-temporal-timezone",
+      "request": "Convert our date formatting to the Temporal API instead of the moment timezone database.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares timezone/date parsing with date fixes; no ORM or HTTP parser involved."
+    },
+    {
+      "id": "neg-healthcheck-postgres-redis",
+      "request": "Add a health check endpoint that pings Postgres and Redis on startup.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Hard negative: names Postgres and Redis, but a startup probe is not a protocol or timeout defect."
+    },
+    {
+      "id": "neg-esbuild-externalize",
+      "request": "Bundle our Lambda function with esbuild and externalize the AWS SDK v3 packages.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares bundling/externalize with Vite's Bun fix, but the bundler and mechanism differ."
+    },
+    {
+      "id": "neg-circuit-breaker",
+      "request": "Add a circuit breaker around our payments service HTTP calls with half-open probing.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares HTTP/retry vocabulary; resilience pattern rather than a client library defect."
+    },
+    {
+      "id": "neg-sql-injection-postgres",
+      "request": "Fix a SQL injection in our raw Postgres query builder.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares SQL/Postgres/query; injection hardening, not identifier escaping or a driver bug."
+    },
+    {
+      "id": "neg-websocket-reconnect",
+      "request": "Add WebSocket reconnection with exponential backoff in our chat client.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares reconnect/backoff; WebSocket reconnect is not the EventSource or cluster reconnect defect."
+    },
+    {
+      "id": "neg-rust-wasm-bounds",
+      "request": "Add array index boundary checks to our WebAssembly parser to prevent a panic.",
+      "language": "rust",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Same language as tokio/hyper fixes and shares panic/bounds, but the subsystem is unrelated."
+    },
+    {
+      "id": "neg-go-logger-allocations",
+      "request": "Optimize our Go HTTP server to reduce allocations in the logger middleware.",
+      "language": "go",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Same language as gin/echo fixes and shares middleware/HTTP, but no auth or routing defect."
+    },
+    {
+      "id": "neg-django-s3-retry",
+      "request": "Add retry logic to our Django management command for flaky S3 uploads.",
+      "language": "python",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Hard negative: names Django and retry, but no date, header or ORM defect applies."
+    },
+    {
+      "id": "neg-vue-virtualized-table",
+      "request": "Implement a virtualized table for 100k rows in our Vue dashboard.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Hard negative: names Vue and table, but a virtualized UI table is not the Vapor foster-parenting defect."
+    },
+    {
+      "id": "neg-debounce-search",
+      "request": "Add a debounce to our search input so we do not fire a request per keystroke.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares request/async; UI debouncing is unrelated to queue or cache defects."
+    },
+    {
+      "id": "neg-cjs-to-esm",
+      "request": "Convert our CommonJS CLI to ESM and fix require() of JSON files.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares ESM/CommonJS; migration mechanics, not a bundler or runtime defect from the library."
+    },
+    {
+      "id": "neg-graphql-redis-ttl-cache",
+      "request": "Add a caching layer in front of our GraphQL resolver using Redis TTL.",
+      "language": "typescript",
+      "expectedFixIds": [],
+      "isNegative": true,
+      "rationale": "Shares cache/TTL/Redis; application caching, not a driver command-timeout or client cache defect."
+    }
+  ]
+}
