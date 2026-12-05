@@ -1,0 +1,17 @@
+{
+  "name": "@catizen/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/worker.ts",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@catizen/engine": "0.1.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1"
+  }
+}
