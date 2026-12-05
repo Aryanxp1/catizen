@@ -1,0 +1,93 @@
+{
+  "mode": "repeated-check",
+  "measuredAt": "2026-12-06T18:00:57.563Z",
+  "package": "/tmp/catizen-v05.tgz",
+  "spendsApiTokens": false,
+  "warmRuns": 5,
+  "referenceSource": "fixtures/evaluation/agent/results-0.3.0.json aggregate arm A wallSeconds median (historical, different run)",
+  "cases": [
+    {
+      "scenario": "http-negative-timeout-protected",
+      "cold": {
+        "ms": 2350,
+        "exitCode": 0,
+        "statuses": [
+          "PASS"
+        ],
+        "reason": null,
+        "stderrTail": ""
+      },
+      "warm": [
+        {
+          "ms": 452,
+          "exitCode": 0,
+          "statuses": [
+            "CACHED_PASS"
+          ],
+          "reason": null,
+          "stderrTail": ""
+        },
+        {
+          "ms": 417,
+          "exitCode": 0,
+          "statuses": [
+            "CACHED_PASS"
+          ],
+          "reason": null,
+          "stderrTail": ""
+        },
+        {
+          "ms": 454,
+          "exitCode": 0,
+          "statuses": [
+            "CACHED_PASS"
+          ],
+          "reason": null,
+          "stderrTail": ""
+        },
+        {
+          "ms": 463,
+          "exitCode": 0,
+          "statuses": [
+            "CACHED_PASS"
+          ],
+          "reason": null,
+          "stderrTail": ""
+        },
+        {
+          "ms": 404,
+          "exitCode": 0,
+          "statuses": [
+            "CACHED_PASS"
+          ],
+          "reason": null,
+          "stderrTail": ""
+        }
+      ],
+      "warmMs": [
+        452,
+        417,
+        454,
+        463,
+        404
+      ],
+      "warmMedianMs": 452,
+      "warmCachedPassAll": true,
+      "frontierTokens": 0,
+      "frontierTokensMethod": "OPENAI_BASE_URL, ANTHROPIC_BASE_URL and CATIZEN_API_URL pointed at http://127.0.0.1:9 with API keys removed; exit 0 on every warm rerun means no frontier response was needed",
+      "regressionProbe": {
+        "attempted": true,
+        "guardExitCode": 1,
+        "guardMs": 2442,
+        "guardStatuses": [
+          "FAIL"
+        ],
+        "guardReason": null,
+        "restored": true,
+        "afterRestoreExitCode": 0
+      },
+      "referenceAgentMedianWallMs": 40814,
+      "speedupVsAgentMedian": 90.29646017699115
+    }
+  ]
+}
