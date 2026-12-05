@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "vaccines": [
+    {
+      "digest": "sha256:<approved manifest hash>",
+      "manifest": "vaccine.json",
+      "imageId": "sha256:<approved local image ID>",
+      "adapter": {
+        "path": "adapter.mjs",
+        "digest": "sha256:<reviewed adapter hash>"
+      },
+      "required": true,
+      "watchPaths": ["source/index.ts"],
+      "evidence": ["https://github.com/sindresorhus/p-queue/issues/241"]
+    }
+  ]
+}
