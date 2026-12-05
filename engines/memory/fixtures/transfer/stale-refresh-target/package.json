@@ -1,0 +1,9 @@
+{
+  "name": "catizen-stale-refresh-transfer-runtime",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "stale-while-revalidate-cache": "3.4.2"
+  }
+}

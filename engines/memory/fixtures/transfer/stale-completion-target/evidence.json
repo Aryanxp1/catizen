@@ -1,0 +1,93 @@
+{
+  "package": {
+    "name": "@tanstack/query-core",
+    "version": "5.108.4",
+    "license": "MIT",
+    "revision": "b76051ab6375cda69c97be5651f04d88c93145ee"
+  },
+  "vaccine": "fixtures/cases/swr-4355-stale-page/vaccine.json",
+  "imageId": "sha256:31809f5da7a39cd91da9fbe6ca62cfcf07a58f02f56da3a2a83d171fbda6429c",
+  "adapterDigest": "sha256:ece912b5f52dc6214941291a85038ba2afe634d2a508a2fd28faafcbefa411eb",
+  "packageLockDigest": "sha256:56114be341a1ea77b92cdebf20118f72c8bfe255e005ef2e89636369ba8333d4",
+  "manifestDigest": "sha256:599fe0a62094420e1b7ba296e4601e0772243e1e2029cabdbef359428be38fdc",
+  "runs": [
+    {
+      "outputDigest": "sha256:65a4d3aa900a1161635cf2c18f7147c6eeffcca0ccf4ecdb526e2e8cf3685e4f",
+      "status": "PASS"
+    },
+    {
+      "outputDigest": "sha256:65a4d3aa900a1161635cf2c18f7147c6eeffcca0ccf4ecdb526e2e8cf3685e4f",
+      "status": "PASS"
+    },
+    {
+      "outputDigest": "sha256:65a4d3aa900a1161635cf2c18f7147c6eeffcca0ccf4ecdb526e2e8cf3685e4f",
+      "status": "PASS"
+    }
+  ],
+  "result": {
+    "manifestDigest": "sha256:599fe0a62094420e1b7ba296e4601e0772243e1e2029cabdbef359428be38fdc",
+    "seed": 0,
+    "controls": [
+      {
+        "id": "ordinaryRevalidation",
+        "trace": [
+          {
+            "id": "start",
+            "op": "startSingle",
+            "outcome": "completed"
+          },
+          {
+            "id": "newer",
+            "op": "resolveFresh",
+            "outcome": "completed"
+          },
+          {
+            "id": "page",
+            "op": "observePage",
+            "outcome": "completed",
+            "value": "fresh"
+          }
+        ],
+        "assertion": {
+          "op": "eq",
+          "actual": "fresh",
+          "expected": "fresh",
+          "holds": true
+        }
+      }
+    ],
+    "experiment": {
+      "id": "experiment",
+      "trace": [
+        {
+          "id": "start",
+          "op": "startPair",
+          "outcome": "completed"
+        },
+        {
+          "id": "newer",
+          "op": "resolveNewer",
+          "outcome": "completed"
+        },
+        {
+          "id": "older",
+          "op": "resolveOlder",
+          "outcome": "completed"
+        },
+        {
+          "id": "page",
+          "op": "observePage",
+          "outcome": "completed",
+          "value": "fresh"
+        }
+      ],
+      "assertion": {
+        "op": "eq",
+        "actual": "fresh",
+        "expected": "fresh",
+        "holds": true
+      }
+    },
+    "status": "PASS"
+  }
+}

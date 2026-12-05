@@ -1,0 +1,108 @@
+{
+  "package": {
+    "name": "stale-while-revalidate-cache",
+    "version": "3.4.2",
+    "license": "MIT",
+    "revision": "sha512-SZFJpZU77ce8+orZ25gEfx92wrcnX9yGi70xnp6FgOK/MGm8cvmu0ynMkWsiT3f9ZYs7E3JE6DHTTnNVgI43FQ=="
+  },
+  "vaccine": "fixtures/cases/async-deduplication/vaccine.json",
+  "imageId": "sha256:8dc9fe6e0e300a9559d32b7e81d34b4a75ac3778882bb69eb55f3e5f077510ab",
+  "adapterDigest": "sha256:21d3ae0c1dd0adbc6a168d13a59a20ce8236bf985bf1d0b275c65c276ce89943",
+  "packageLockDigest": "sha256:1f7a7c52ed6bddd250ed123188882405f0e0766a776a58c982f274e0049f80c9",
+  "manifestDigest": "sha256:37ccfb2ebe217e58346504358aa3ebc1064e4fda9c2af3be073dc460f5e8143f",
+  "runs": [
+    {
+      "outputDigest": "sha256:9be83e21c9d09035ec3ab40df33d4881cfb03b674ff5f1f16dcffdfc61fd3d2b",
+      "status": "PASS"
+    },
+    {
+      "outputDigest": "sha256:9be83e21c9d09035ec3ab40df33d4881cfb03b674ff5f1f16dcffdfc61fd3d2b",
+      "status": "PASS"
+    },
+    {
+      "outputDigest": "sha256:9be83e21c9d09035ec3ab40df33d4881cfb03b674ff5f1f16dcffdfc61fd3d2b",
+      "status": "PASS"
+    }
+  ],
+  "result": {
+    "manifestDigest": "sha256:37ccfb2ebe217e58346504358aa3ebc1064e4fda9c2af3be073dc460f5e8143f",
+    "seed": 0,
+    "controls": [
+      {
+        "id": "concurrentColdDedupe",
+        "trace": [
+          {
+            "id": "burst",
+            "op": "coldBurst",
+            "outcome": "completed"
+          },
+          {
+            "id": "observed",
+            "op": "observeCalls",
+            "outcome": "completed",
+            "value": 1
+          },
+          {
+            "id": "release",
+            "op": "release",
+            "outcome": "completed"
+          },
+          {
+            "id": "drain",
+            "op": "drain",
+            "outcome": "completed"
+          }
+        ],
+        "assertion": {
+          "op": "eq",
+          "actual": 1,
+          "expected": 1,
+          "holds": true
+        }
+      }
+    ],
+    "experiment": {
+      "id": "experiment",
+      "trace": [
+        {
+          "id": "prime",
+          "op": "prime",
+          "outcome": "completed"
+        },
+        {
+          "id": "age",
+          "op": "age",
+          "outcome": "completed"
+        },
+        {
+          "id": "burst",
+          "op": "staleBurst",
+          "outcome": "completed"
+        },
+        {
+          "id": "observed",
+          "op": "observeRefresh",
+          "outcome": "completed",
+          "value": 1
+        },
+        {
+          "id": "release",
+          "op": "release",
+          "outcome": "completed"
+        },
+        {
+          "id": "drain",
+          "op": "drain",
+          "outcome": "completed"
+        }
+      ],
+      "assertion": {
+        "op": "eq",
+        "actual": 1,
+        "expected": 1,
+        "holds": true
+      }
+    },
+    "status": "PASS"
+  }
+}

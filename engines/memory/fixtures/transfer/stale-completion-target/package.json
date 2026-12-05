@@ -1,0 +1,9 @@
+{
+  "name": "catizen-stale-completion-transfer-runtime",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@tanstack/query-core": "5.108.4"
+  }
+}

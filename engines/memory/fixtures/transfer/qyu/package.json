@@ -1,0 +1,9 @@
+{
+  "name": "catizen-qyu-transfer-runtime",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "qyu": "2.1.3"
+  }
+}
