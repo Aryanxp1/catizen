@@ -1,0 +1,3680 @@
+{
+  "schema": "catizen.library-qualification/v1",
+  "records": {
+    "sha256:cb8f638d3d740b54318200cea5e70f5dd957a8546aca6871b23b0ca21a3ae5d0": {
+      "fixId": "sha256:cb8f638d3d740b54318200cea5e70f5dd957a8546aca6871b23b0ca21a3ae5d0",
+      "repository": "https://github.com/axios/axios.git",
+      "fixedSha": "c0d4c900515a55bd1e258eee16adb25c404d56ed",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "85ffbafab1a3f4385b6a4118692a6995ce71d9d8",
+          "exitCode": 1,
+          "durationMs": 26365,
+          "outputDigest": "sha256:d614f00c0a35095490f0a46d543b7f54b91e2d610a37fc79579d76b67746461c",
+          "outputTail": "d state while running test file /work/tests/unit/adapters/http.test.js\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.Di8au7q4.js:\u001b[2m5399:33\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m ChildProcess.emit node:events:\u001b[2m514:28\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m ChildProcess._handle.onexit node:internal/child_process:\u001b[2m324:12\u001b[22m\u001b[39m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯\u001b[39m"
+        },
+        {
+          "revision": "fixed",
+          "sha": "c0d4c900515a55bd1e258eee16adb25c404d56ed",
+          "exitCode": 0,
+          "durationMs": 76642,
+          "outputDigest": "sha256:37c4e93c9f0838077ea33768f9fb14b9ff1df4920349c8b22630957a30a77b8d"
+        }
+      ],
+      "testFiles": [
+        "tests/unit/adapters/http.test.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "85ffbafab1a3f4385b6a4118692a6995ce71d9d8",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "tests/unit/adapters/http.test.js"
+      ],
+      "image": "node:24-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:00:01.414Z"
+    },
+    "sha256:52348bed1b02bca060c51006861c90dc8c20219ab858a7154a553c02620f8c16": {
+      "fixId": "sha256:52348bed1b02bca060c51006861c90dc8c20219ab858a7154a553c02620f8c16",
+      "repository": "https://github.com/axios/axios.git",
+      "fixedSha": "c021220d858f3d1ea10fe2838446fc70633de6d4",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "d2f8af14b57744832c5fb679ac1385df690993ee",
+          "exitCode": 11,
+          "durationMs": 2111,
+          "outputDigest": "sha256:808186674d936934da02ce8f8e2ce7d762824e5219558fde63077f4840acfa3b",
+          "outputTail": "be strictly equal:\n+ actual - expected\n\n+ 'http://127.0.0.1:34121/a/3?injected=1'\n- 'http://127.0.0.1:34121/a/3'\n                             ^\n      + expected - actual\n\n      -http://127.0.0.1:34121/a/3?injected=1\n      +http://127.0.0.1:34121/a/3\n      \n      at /work/test/unit/core/prototypePollution.js:1092:18\n      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+        },
+        {
+          "revision": "fixed",
+          "sha": "c021220d858f3d1ea10fe2838446fc70633de6d4",
+          "exitCode": 0,
+          "durationMs": 981,
+          "outputDigest": "sha256:13fb749db4e30f5d42092390b691e31c2d8b7cd6e5bb647738e5f597234d30f5"
+        }
+      ],
+      "testFiles": [
+        "test/unit/core/prototypePollution.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "d2f8af14b57744832c5fb679ac1385df690993ee",
+      "command": [
+        "node_modules/.bin/mocha",
+        "test/unit/core/prototypePollution.js"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:00:19.491Z"
+    },
+    "sha256:d5a7651619ebc2bc616bc79288e7e776e4b6425511f84035df81e65c71e6f1d7": {
+      "fixId": "sha256:d5a7651619ebc2bc616bc79288e7e776e4b6425511f84035df81e65c71e6f1d7",
+      "repository": "https://github.com/axios/axios.git",
+      "fixedSha": "c449e87d60b84388bb90c52a18cab0f14b4eb347",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "c021220d858f3d1ea10fe2838446fc70633de6d4",
+          "exitCode": 6,
+          "durationMs": 1109,
+          "outputDigest": "sha256:b353ddd230ff64bd2f36b39695caeaf1743404b92298f525d58112301482d6f9",
+          "outputTail": "t socket names exactly:\n\n      AssertionError [ERR_ASSERTION]: \"\\u0000x/../app.sock\"\n+ actual - expected\n\n+ 'ECONNREFUSED'\n- 'ERR_BAD_OPTION_VALUE'\n      + expected - actual\n\n      -ECONNREFUSED\n      +ERR_BAD_OPTION_VALUE\n      \n      at /work/test/unit/adapters/http.js:1421:16\n      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n      at async Promise.all (index 0)"
+        },
+        {
+          "revision": "fixed",
+          "sha": "c449e87d60b84388bb90c52a18cab0f14b4eb347",
+          "exitCode": 0,
+          "durationMs": 1078,
+          "outputDigest": "sha256:d42ef383a90b81a7feca3d3b0f540466104d8a522db42c1bab96b59852be9329"
+        }
+      ],
+      "testFiles": [
+        "test/unit/adapters/http.js",
+        "test/unit/core/prototypePollution.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "c021220d858f3d1ea10fe2838446fc70633de6d4",
+      "command": [
+        "node_modules/.bin/mocha",
+        "--grep",
+        "(?:should connect to the allow-listed socket when the path goes through a symlinked directory|should connect to the allow-listed socket when a relative path goes through a symlinked directory|should connect to the allow-listed socket when the path contains a NUL byte|should connect to the allow-listed socket when a relative path is longer than the absolute path|should keep connecting to the allow-listed socket when the working directory changes before a queued request connects|should connect to the socket path as given when no allowlist is set|should compare Linux abstract socket names exactly|should connect to an allow-listed Linux abstract socket|should keep an allow-listed relative socket path relative|should not connect to a socketPath set on Object\\.prototype|should not reject with an error set on Object\\.prototype)",
+        "test/unit/adapters/http.js",
+        "test/unit/core/prototypePollution.js"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:11:08.280Z"
+    },
+    "sha256:aa847656ac5972f096fd321fe67f36e6bf9d4687a69460fbe5e3bb84d291d214": {
+      "fixId": "sha256:aa847656ac5972f096fd321fe67f36e6bf9d4687a69460fbe5e3bb84d291d214",
+      "repository": "https://github.com/axios/axios.git",
+      "fixedSha": "644097e2222d092c3cff5690bd6170f12f0f7303",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "c449e87d60b84388bb90c52a18cab0f14b4eb347",
+          "exitCode": 14,
+          "durationMs": 747,
+          "outputDigest": "sha256:df8b877bda63ba748abe02a7cd9d9180a5c2a82c5658314bb6508536c057ce5f",
+          "outputTail": "onymous> (test/specs/helpers/combineURLs.spec.js:51:5)\n      at process.processImmediate (node:internal/timers:483:21)\n\n  14) helpers::combineURLs\n       should leave relative URLs untouched for a base URL with a path:\n     ReferenceError: expect is not defined\n      at Context.<anonymous> (test/specs/helpers/combineURLs.spec.js:59:5)\n      at process.processImmediate (node:internal/timers:483:21)"
+        },
+        {
+          "revision": "fixed",
+          "sha": "644097e2222d092c3cff5690bd6170f12f0f7303",
+          "exitCode": 14,
+          "durationMs": 963,
+          "outputDigest": "sha256:4bac7a3f391bf19638129ec15fef56e6bd1baf4f689e6bf6bff188085740e150",
+          "outputTail": "onymous> (test/specs/helpers/combineURLs.spec.js:51:5)\n      at process.processImmediate (node:internal/timers:483:21)\n\n  14) helpers::combineURLs\n       should leave relative URLs untouched for a base URL with a path:\n     ReferenceError: expect is not defined\n      at Context.<anonymous> (test/specs/helpers/combineURLs.spec.js:59:5)\n      at process.processImmediate (node:internal/timers:483:21)"
+        }
+      ],
+      "testFiles": [
+        "test/specs/core/buildFullPath.spec.js",
+        "test/specs/helpers/combineURLs.spec.js"
+      ],
+      "evidenceLevel": "agent-reported",
+      "status": "INCONCLUSIVE",
+      "reason": "ENVIRONMENT_FAILURE",
+      "buggySha": "c449e87d60b84388bb90c52a18cab0f14b4eb347",
+      "command": [
+        "node_modules/.bin/mocha",
+        "test/specs/core/buildFullPath.spec.js",
+        "test/specs/helpers/combineURLs.spec.js"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:09:02.855Z"
+    },
+    "sha256:6651211534dd44fe28cb8f0f8b8a0fcbede06556a9d55fae50ce5e04bfc7d4a7": {
+      "fixId": "sha256:6651211534dd44fe28cb8f0f8b8a0fcbede06556a9d55fae50ce5e04bfc7d4a7",
+      "repository": "https://github.com/expressjs/express.git",
+      "fixedSha": "18e5985b8a9d5e8423db0a9121f22bdaecd5b120",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "59e205a57a04fced6bb7b8ec0b5dec29461a9996",
+          "exitCode": 4,
+          "durationMs": 4503,
+          "outputDigest": "sha256:753b56ab166e83cbaaf88000fc5b7f4dfe3498f39a75b49203bda1f403b2d15a",
+          "outputTail": "'t be present with Transfer-Encoding\n      at Socket.socketOnData (node:_http_client:544:22)\n      at Socket.emit (node:events:524:28)\n      at addChunk (node:internal/streams/readable:561:12)\n      at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)\n      at Readable.push (node:internal/streams/readable:392:5)\n      at TCP.onStreamRead (node:internal/stream_base_commons:191:23)"
+        },
+        {
+          "revision": "fixed",
+          "sha": "18e5985b8a9d5e8423db0a9121f22bdaecd5b120",
+          "exitCode": 0,
+          "durationMs": 3283,
+          "outputDigest": "sha256:384fad1ca04b372887bb45a39c56d7a697578f2ac6959f6faba83472bfee3810"
+        }
+      ],
+      "testFiles": [
+        "test/res.send.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "59e205a57a04fced6bb7b8ec0b5dec29461a9996",
+      "command": [
+        "node_modules/.bin/mocha",
+        "--require",
+        "test/support/env",
+        "--check-leaks",
+        "test/res.send.js"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T08:57:11.487Z"
+    },
+    "sha256:0a2bbb97b47b7fbb562da700b5ce33cfbe2851653f595e3b5fb3a304554f139a": {
+      "fixId": "sha256:0a2bbb97b47b7fbb562da700b5ce33cfbe2851653f595e3b5fb3a304554f139a",
+      "repository": "https://github.com/expressjs/express.git",
+      "fixedSha": "9a34acf03cb818ff3f8bc40e44176e277a25cbb9",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "3ce6d0eb86e9d93529ff3191c6bb5db8ce6e72c8",
+          "exitCode": 1,
+          "durationMs": 4146,
+          "outputDigest": "sha256:5ebb925dedcca7361ad835c440cb52019eade6999127ccd9b4fb1c83c7a25df4",
+          "outputTail": "tion (node_modules/supertest/lib/test.js:285:13)\n      at Test.assert (node_modules/supertest/lib/test.js:164:23)\n      at Server.localAssert (node_modules/supertest/lib/test.js:120:14)\n      at Object.onceWrapper (node:events:638:28)\n      at Server.emit (node:events:524:28)\n      at emitCloseNT (node:net:2344:8)\n      at process.processTicksAndRejections (node:internal/process/task_queues:81:21)"
+        },
+        {
+          "revision": "fixed",
+          "sha": "9a34acf03cb818ff3f8bc40e44176e277a25cbb9",
+          "exitCode": 0,
+          "durationMs": 3109,
+          "outputDigest": "sha256:f79bf1c99e11db04ed7c1f7ed5880d34f158669c70a7444d804357e969247c8d"
+        }
+      ],
+      "testFiles": [
+        "test/res.send.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "3ce6d0eb86e9d93529ff3191c6bb5db8ce6e72c8",
+      "command": [
+        "node_modules/.bin/mocha",
+        "--require",
+        "test/support/env",
+        "--check-leaks",
+        "test/res.send.js"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T08:57:54.474Z"
+    },
+    "sha256:eaa0e647622a7e2d2e10911d60de6599cbcdd69a790a336d3ab45688cd94af3c": {
+      "fixId": "sha256:eaa0e647622a7e2d2e10911d60de6599cbcdd69a790a336d3ab45688cd94af3c",
+      "repository": "https://github.com/honojs/hono.git",
+      "fixedSha": "d07b2c1272493a79f569091d250fee24a36b576d",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "6a87bbf6ae51f93ca3953e9dea825d866ebd5c0d",
+          "exitCode": 1,
+          "durationMs": 2888,
+          "outputDigest": "sha256:c8980967858350e4248fd62fcc3784802bfab284e5b6b8bf573cb3749db88e2b",
+          "outputTail": "\u001b[2m❯\u001b[22m src/router/utils.test.ts:\u001b[2m23:12\u001b[22m\u001b[39m\n    \u001b[90m 21|\u001b[39m\n    \u001b[90m 22|\u001b[39m   it('checkOptionalParameter', () => {\n    \u001b[90m 23|\u001b[39m     expect(checkOptionalParameter('/api/animals/:type?')).toEqual([\n    \u001b[90m   |\u001b[39m            \u001b[31m^\u001b[39m\n    \u001b[90m 24|\u001b[39m       '/api/animals',\n    \u001b[90m 25|\u001b[39m       '/api/animals/:type',\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯\u001b[22m\u001b[39m"
+        },
+        {
+          "revision": "fixed",
+          "sha": "d07b2c1272493a79f569091d250fee24a36b576d",
+          "exitCode": 0,
+          "durationMs": 2094,
+          "outputDigest": "sha256:bda708ab1622d2b23f4c09ea3863a920b245ddc53691492945a1c1d1c125e1b1"
+        }
+      ],
+      "testFiles": [
+        "src/router/common.case.test.ts",
+        "src/router/utils.test.ts",
+        "src/utils/url.test.ts"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "6a87bbf6ae51f93ca3953e9dea825d866ebd5c0d",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "-t",
+        "(?:Should throw an error for an optional parameter right after a wildcard|checkOptionalParameter)",
+        "src/router/common.case.test.ts",
+        "src/router/utils.test.ts",
+        "src/utils/url.test.ts"
+      ],
+      "image": "node:22-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:58:33.093Z"
+    },
+    "sha256:5bfec125bf8907d0aa799d7d1e6f62c7dcbebdaf3c08291f7c7a0a0ee23bf744": {
+      "fixId": "sha256:5bfec125bf8907d0aa799d7d1e6f62c7dcbebdaf3c08291f7c7a0a0ee23bf744",
+      "repository": "https://github.com/honojs/hono.git",
+      "fixedSha": "dd30c11ee00db2c4712735de9f31287a92d4b852",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "5704c751370ebbdbb7d34587db0696277982274e",
+          "exitCode": 1,
+          "durationMs": 3174,
+          "outputDigest": "sha256:2b1fed3d3fedc6767a1fc75f078e6ef90323c85594f621d844bf115d8cccf5c6",
+          "outputTail": "ected [Function] to throw an error\u001b[39m\n\u001b[36m \u001b[2m❯\u001b[22m src/middleware/basic-auth/index.test.ts:\u001b[2m468:7\u001b[22m\u001b[39m\n    \u001b[90m466|\u001b[39m         { username: 'hono-b', password: undefined as unknown as string…\n    \u001b[90m467|\u001b[39m       )\n    \u001b[90m468|\u001b[39m     ).toThrow()\n    \u001b[90m   |\u001b[39m       \u001b[31m^\u001b[39m\n    \u001b[90m469|\u001b[39m   })\n    \u001b[90m470|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯\u001b[22m\u001b[39m"
+        },
+        {
+          "revision": "fixed",
+          "sha": "dd30c11ee00db2c4712735de9f31287a92d4b852",
+          "exitCode": 0,
+          "durationMs": 2409,
+          "outputDigest": "sha256:c35031c931caba120ff8dc1ce4150d731e5dad0c9815b42ce41b1b338414d6b7"
+        }
+      ],
+      "testFiles": [
+        "src/middleware/basic-auth/index.test.ts"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "5704c751370ebbdbb7d34587db0696277982274e",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "-t",
+        "(?:Should throw an error if the username is undefined|Should throw an error if the password of an additional user is undefined|Should accept an empty password)",
+        "src/middleware/basic-auth/index.test.ts"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:58:58.875Z"
+    },
+    "sha256:05a77e77f62ddf04403fca53631ba3f05de4f2682fdb04ec2245659b4f8453ea": {
+      "fixId": "sha256:05a77e77f62ddf04403fca53631ba3f05de4f2682fdb04ec2245659b4f8453ea",
+      "repository": "https://github.com/honojs/hono.git",
+      "fixedSha": "979ebdfd7a62000fabfdd7aafd5e1901a700d2aa",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "dd30c11ee00db2c4712735de9f31287a92d4b852",
+          "exitCode": 1,
+          "durationMs": 1899,
+          "outputDigest": "sha256:a75c9a6af1b3d57c8a4a2e3b3d4a37e3dd53724f4f35cfde9f5a794e88108012",
+          "outputTail": "0m 21|\u001b[39m   it('getMimeType returns undefined for an extension that is an inheri…\n    \u001b[90m 22|\u001b[39m     expect(getMimeType('hello.constructor')).toBeUndefined()\n    \u001b[90m   |\u001b[39m                                              \u001b[31m^\u001b[39m\n    \u001b[90m 23|\u001b[39m     expect(getMimeType('hello.constructor', mime)).toBeUndefined()\n    \u001b[90m 24|\u001b[39m   })\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m"
+        },
+        {
+          "revision": "fixed",
+          "sha": "979ebdfd7a62000fabfdd7aafd5e1901a700d2aa",
+          "exitCode": 0,
+          "durationMs": 1672,
+          "outputDigest": "sha256:7f0e81e05c296eaa7b8cf6b469ee505f3a73412aff0c71e9e9c814d919713574"
+        }
+      ],
+      "testFiles": [
+        "src/utils/mime.test.ts"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "dd30c11ee00db2c4712735de9f31287a92d4b852",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "-t",
+        "(?:getMimeType returns undefined for an extension that is an inherited property name)",
+        "src/utils/mime.test.ts"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:59:06.632Z"
+    },
+    "sha256:feb073cf03f53b58ff083cd1623becdb850feaf11a55ddf24e7fe0638b9bb81d": {
+      "fixId": "sha256:feb073cf03f53b58ff083cd1623becdb850feaf11a55ddf24e7fe0638b9bb81d",
+      "repository": "https://github.com/honojs/hono.git",
+      "fixedSha": "79f23af6080ad49f35f9e4fd1a4d9becb63c552f",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "a4b4e9344f54afec23e9b653807485d4418e0731",
+          "exitCode": 1,
+          "durationMs": 3121,
+          "outputDigest": "sha256:b6ef795ad4dbd91de875e6de8653aeeaf10329111158baf41ff83f864f3dff8a",
+          "outputTail": "await reader.read()\n    \u001b[90m555|\u001b[39m       const decodedValue = decoder.decode(value)\n    \u001b[90m556|\u001b[39m       expect(decodedValue).toContain('event: error')\n    \u001b[90m   |\u001b[39m                            \u001b[31m^\u001b[39m\n    \u001b[90m557|\u001b[39m       expect(decodedValue).not.toContain('injected')\n    \u001b[90m558|\u001b[39m       expect(onError).toBeCalledTimes(1)\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯\u001b[22m\u001b[39m"
+        },
+        {
+          "revision": "fixed",
+          "sha": "79f23af6080ad49f35f9e4fd1a4d9becb63c552f",
+          "exitCode": 0,
+          "durationMs": 2872,
+          "outputDigest": "sha256:a3ec6599f59e677ed0bfc586c251dd8f28bbffc91f9c5c15624d14c1f8f68d27"
+        }
+      ],
+      "testFiles": [
+        "src/helper/streaming/sse.test.tsx"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "a4b4e9344f54afec23e9b653807485d4418e0731",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "src/helper/streaming/sse.test.tsx"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:59:16.963Z"
+    },
+    "sha256:64dcbd6d51389867b8511f1c48614b52ae3b72f4d0828266f83b9aaec6e1e208": {
+      "fixId": "sha256:64dcbd6d51389867b8511f1c48614b52ae3b72f4d0828266f83b9aaec6e1e208",
+      "repository": "https://github.com/nestjs/nest.git",
+      "fixedSha": "247d87f6c7adec8fc06403a150c40ae0c616fce1",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "44e4f36ef72f40b6a0a517b2095464493ba3932f",
+          "exitCode": 1,
+          "durationMs": 6263,
+          "outputDigest": "sha256:e33a38ce79f6056ac9345dfd4e1696591ca6812b3fd0384d367a4cbe0bc6b381",
+          "outputTail": "aultReporter.onTestRunEnd node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m9852:9\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m14133:56\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m Vitest.report node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m14133:36\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m TestRun.end node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m12506:21\u001b[22m\u001b[39m"
+        },
+        {
+          "revision": "fixed",
+          "sha": "247d87f6c7adec8fc06403a150c40ae0c616fce1",
+          "exitCode": 0,
+          "durationMs": 5315,
+          "outputDigest": "sha256:183ae3f3a0194ee0ae978f18af6d94815d05c2fc51e8599a763b61cf27d47da1"
+        }
+      ],
+      "testFiles": [
+        "integration/graceful-shutdown/e2e/fastify.spec.ts",
+        "packages/platform-fastify/test/adapters/fastify-adapter.spec.ts"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "44e4f36ef72f40b6a0a517b2095464493ba3932f",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "-t",
+        "(?:should close the kept-alive connection of a request in flight once it is answered|should close the connection of a reply sent once shutting down|should close the connection of a raw response replied to once shutting down|should close once the requests in flight are answered, without waiting for their connections to time out)",
+        "integration/graceful-shutdown/e2e/fastify.spec.ts",
+        "packages/platform-fastify/test/adapters/fastify-adapter.spec.ts"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:55:41.235Z"
+    },
+    "sha256:670d4ce0f202060076410cac0393c0ee1179f51f8f0e995c9a22083b6803483e": {
+      "fixId": "sha256:670d4ce0f202060076410cac0393c0ee1179f51f8f0e995c9a22083b6803483e",
+      "repository": "https://github.com/nestjs/nest.git",
+      "fixedSha": "61580e2bd747fe8af8679443c27d856863701d25",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "cc26a1d34fbf12ad74c69c011101b7c43bb973d1",
+          "exitCode": 1,
+          "durationMs": 3172,
+          "outputDigest": "sha256:2599c4f119fe896d58b20712bbdeac26704eb881077ddbbb204cec8c7a9af363",
+          "outputTail": "aultReporter.onTestRunEnd node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m9852:9\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m14133:56\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m Vitest.report node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m14133:36\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m TestRun.end node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m12506:21\u001b[22m\u001b[39m"
+        },
+        {
+          "revision": "fixed",
+          "sha": "61580e2bd747fe8af8679443c27d856863701d25",
+          "exitCode": 0,
+          "durationMs": 3306,
+          "outputDigest": "sha256:81bd993d56870c074f54febc996ddb3cb75372b7f83f25df747448530d789b5c"
+        }
+      ],
+      "testFiles": [
+        "packages/core/test/nest-application-context.spec.ts"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "cc26a1d34fbf12ad74c69c011101b7c43bb973d1",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "packages/core/test/nest-application-context.spec.ts"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:56:02.493Z"
+    },
+    "sha256:374e3b8d4bebbdb4d5b0ac781dbcff5b70a245debaf5033d01a8b7d9ae038794": {
+      "fixId": "sha256:374e3b8d4bebbdb4d5b0ac781dbcff5b70a245debaf5033d01a8b7d9ae038794",
+      "repository": "https://github.com/nestjs/nest.git",
+      "fixedSha": "1d4240ead2bfd5535ed7b16c62303db80cc0eeaa",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "bf18b12f17562bc08cac5ea0d27bd3cf8992eef8",
+          "exitCode": 1,
+          "durationMs": 2242,
+          "outputDigest": "sha256:76b4e1a09c1efe8573059d8c5e99dee2076b53a95fee2ac9f067ae34843957eb",
+          "outputTail": "aultReporter.onTestRunEnd node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m9852:9\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m14133:56\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m Vitest.report node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m14133:36\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m TestRun.end node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m12506:21\u001b[22m\u001b[39m"
+        },
+        {
+          "revision": "fixed",
+          "sha": "1d4240ead2bfd5535ed7b16c62303db80cc0eeaa",
+          "exitCode": 0,
+          "durationMs": 2191,
+          "outputDigest": "sha256:c923b8180418f35cc8d4888b77b1878f24766c4d15d46a28e24cebfb60053843"
+        }
+      ],
+      "testFiles": [
+        "packages/core/test/guards/guards-consumer.spec.ts"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "bf18b12f17562bc08cac5ea0d27bd3cf8992eef8",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "-t",
+        "(?:should return false)",
+        "packages/core/test/guards/guards-consumer.spec.ts"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:56:12.569Z"
+    },
+    "sha256:7b5cbbb1a1b30f8d88fb3a06af2cdf501e6e98dbf9708308c961d0b96c75d499": {
+      "fixId": "sha256:7b5cbbb1a1b30f8d88fb3a06af2cdf501e6e98dbf9708308c961d0b96c75d499",
+      "repository": "https://github.com/nestjs/nest.git",
+      "fixedSha": "7d45d6ac24d63fab2af5b5c9b58a37f22ceec770",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "1d4240ead2bfd5535ed7b16c62303db80cc0eeaa",
+          "exitCode": 1,
+          "durationMs": 4893,
+          "outputDigest": "sha256:1c5269480babb1a8beafd137ed97e72300a49ecf2be4c3ab603035aa5f87e1c9",
+          "outputTail": "aultReporter.onTestRunEnd node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m9852:9\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m14133:56\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m Vitest.report node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m14133:36\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m TestRun.end node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m12506:21\u001b[22m\u001b[39m"
+        },
+        {
+          "revision": "fixed",
+          "sha": "7d45d6ac24d63fab2af5b5c9b58a37f22ceec770",
+          "exitCode": 0,
+          "durationMs": 4518,
+          "outputDigest": "sha256:7882fbef3140d0b3ee9ad9e569b56975859a201badd37f53906fe4b025e40110"
+        }
+      ],
+      "testFiles": [
+        "packages/microservices/test/server/server-rmq.spec.ts"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "1d4240ead2bfd5535ed7b16c62303db80cc0eeaa",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "-t",
+        "(?:should negative acknowledge a message the deserializer returns nothing for when noAck option is false|should not negative acknowledge it when noAck option is true)",
+        "packages/microservices/test/server/server-rmq.spec.ts"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:56:27.021Z"
+    },
+    "sha256:6b1cf278852e341b07caa017d34cd346cca159b325a00a85cf5c81d792636d24": {
+      "fixId": "sha256:6b1cf278852e341b07caa017d34cd346cca159b325a00a85cf5c81d792636d24",
+      "repository": "https://github.com/nestjs/nest.git",
+      "fixedSha": "03e9f78a57e611a74ea9000a056b4870324629e8",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "18326f418519b732805a8fbea0974fabf5189bf3",
+          "exitCode": 1,
+          "durationMs": 2478,
+          "outputDigest": "sha256:30465ed99f099c41a75af5e31d8f33ac7589ec7298342a22c7844f9675457a29",
+          "outputTail": "aultReporter.onTestRunEnd node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m9852:9\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m14133:56\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m Vitest.report node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m14133:36\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m TestRun.end node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m12506:21\u001b[22m\u001b[39m"
+        },
+        {
+          "revision": "fixed",
+          "sha": "03e9f78a57e611a74ea9000a056b4870324629e8",
+          "exitCode": 0,
+          "durationMs": 2222,
+          "outputDigest": "sha256:e4c7d873b427e4967a3726f4ccc16f549faf34e800804d882409630ccd6b5d2d"
+        }
+      ],
+      "testFiles": [
+        "packages/common/test/services/logger.service.spec.ts",
+        "packages/common/test/services/utils/redact.util.spec.ts"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "18326f418519b732805a8fbea0974fabf5189bf3",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "-t",
+        "(?:should mask the properties under symbol keys|should redact the values of enumerable symbol keys|should not match a symbol key by its description|should not traverse non-enumerable symbol keys)",
+        "packages/common/test/services/logger.service.spec.ts",
+        "packages/common/test/services/utils/redact.util.spec.ts"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:56:36.954Z"
+    },
+    "sha256:e2890b47ef4694db205325c7056959d9a045bfe5b10ddf63a480ad14640ff5c0": {
+      "fixId": "sha256:e2890b47ef4694db205325c7056959d9a045bfe5b10ddf63a480ad14640ff5c0",
+      "repository": "https://github.com/nestjs/nest.git",
+      "fixedSha": "83d65dc57a82d81e640626e235bec280e2c791aa",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "03e9f78a57e611a74ea9000a056b4870324629e8",
+          "exitCode": 1,
+          "durationMs": 7768,
+          "outputDigest": "sha256:0e272f178d25a1061384657303431d0bc1fc58f27ea572c13b6dbaab5a8e2d95",
+          "outputTail": "aultReporter.onTestRunEnd node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m9852:9\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m14133:56\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m Vitest.report node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m14133:36\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m TestRun.end node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:\u001b[2m12506:21\u001b[22m\u001b[39m"
+        },
+        {
+          "revision": "fixed",
+          "sha": "83d65dc57a82d81e640626e235bec280e2c791aa",
+          "exitCode": 0,
+          "durationMs": 7092,
+          "outputDigest": "sha256:269f501248f0196431fc24ac45f62ce9d733d6a988f821961f60079bc58e0d7b"
+        }
+      ],
+      "testFiles": [
+        "packages/core/test/injector/instance-wrapper.spec.ts",
+        "packages/testing/test/testing-module-builder.spec.ts"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "03e9f78a57e611a74ea9000a056b4870324629e8",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "-t",
+        "(?:should drop the previous scope when the given factory has none|should take the scope and durability of the given factory|should support transient instances after taking a transient scope|should support overriding a request-scoped provider with useFactory)",
+        "packages/core/test/injector/instance-wrapper.spec.ts",
+        "packages/testing/test/testing-module-builder.spec.ts"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:56:57.258Z"
+    },
+    "sha256:d34834b058ca19a0146537f822de1e4548037304b2d134dac198a4cb8d140c8e": {
+      "fixId": "sha256:d34834b058ca19a0146537f822de1e4548037304b2d134dac198a4cb8d140c8e",
+      "repository": "https://github.com/nodejs/undici.git",
+      "fixedSha": "5033aa1962dfcacd08529546956d166a1da092c5",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "7eb7c8ec8f23acd9c3da93a286162f8c1dc68326",
+          "exitCode": 1,
+          "durationMs": 1638,
+          "outputDigest": "sha256:be225cf19d568432e8dc26b10e962df6b3036d68651418485c416da887fb251f",
+          "outputTail": "ubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n      ...\n    1..1\nnot ok 1 - no_proxy\n  ---\n  duration_ms: 45.489108\n  type: 'suite'\n  location: '/work/test/env-http-proxy-agent.js:261:1'\n  failureType: 'subtestsFailed'\n  error: '1 subtest failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 1\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 472.363226"
+        },
+        {
+          "revision": "fixed",
+          "sha": "5033aa1962dfcacd08529546956d166a1da092c5",
+          "exitCode": 0,
+          "durationMs": 1094,
+          "outputDigest": "sha256:8a751a5e70713b7e1e37269abf4c197678e40061fabd08afafb4791dff1541fe"
+        }
+      ],
+      "testFiles": [
+        "test/env-http-proxy-agent.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "7eb7c8ec8f23acd9c3da93a286162f8c1dc68326",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:trailing dot is ignored on both sides)",
+        "test/env-http-proxy-agent.js"
+      ],
+      "image": "node:22-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:11:41.143Z"
+    },
+    "sha256:0e395796b84eb3ec35e4f008c5133276a69518937277e1a5a37b1d502503f606": {
+      "fixId": "sha256:0e395796b84eb3ec35e4f008c5133276a69518937277e1a5a37b1d502503f606",
+      "repository": "https://github.com/nodejs/undici.git",
+      "fixedSha": "73d6e9e19df47f85625d2dc082daa919ae6636c1",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "b111adbb675ebfcfa52790346dcd88e61c700818",
+          "exitCode": 1,
+          "durationMs": 1310,
+          "outputDigest": "sha256:fef36c0ca44ebd5de4fd321cabc3d9830e6170d4878dd170214a6a0f47c335c4",
+          "outputTail": "1:3)\n    Object.onceWrapper (node:events:633:28)\n    ClientHttp2Stream.emit (node:events:519:28)\n    emitCloseNT (node:internal/streams/destroy:148:10)\n    emitErrorCloseNT (node:internal/streams/destroy:130:3)\n    process.processTicksAndRejections (node:internal/process/task_queues:89:21)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 319.075313"
+        },
+        {
+          "revision": "fixed",
+          "sha": "73d6e9e19df47f85625d2dc082daa919ae6636c1",
+          "exitCode": 0,
+          "durationMs": 1000,
+          "outputDigest": "sha256:8f90bb2843fd0b61caafe6c4d575bb0e1da696f0f42b6b6992da8f224ea89d7a"
+        }
+      ],
+      "testFiles": [
+        "test/issue-5638.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "b111adbb675ebfcfa52790346dcd88e61c700818",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:h2 CONNECT settles when GOAWAY names an older stream)",
+        "test/issue-5638.js"
+      ],
+      "image": "node:22-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:11:56.694Z"
+    },
+    "sha256:a0fbee969b6973da994e877e5fd891b46b42ebaf5624c859c65fb04ad81d94dd": {
+      "fixId": "sha256:a0fbee969b6973da994e877e5fd891b46b42ebaf5624c859c65fb04ad81d94dd",
+      "repository": "https://github.com/nodejs/undici.git",
+      "fixedSha": "4ae29b24d6c14c5ee7e3644b94c964a602c786e1",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "7f50f74d02c275cb94e0d04c74c37f3d61b70cef",
+          "exitCode": 1,
+          "durationMs": 1349,
+          "outputDigest": "sha256:059a69df061ba66a789a40878ddaf8e10fe5c9f8108fe937a5d0e35333b817bf",
+          "outputTail": "work/test/node-test/global-dispatcher-version.js:128:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 319.818106"
+        },
+        {
+          "revision": "fixed",
+          "sha": "4ae29b24d6c14c5ee7e3644b94c964a602c786e1",
+          "exitCode": 0,
+          "durationMs": 781,
+          "outputDigest": "sha256:3f61c4dbfe2a031a2abc945a90d76a05801cc41907d44d23266d4626ceb27fdc"
+        }
+      ],
+      "testFiles": [
+        "test/node-test/global-dispatcher-version.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "7f50f74d02c275cb94e0d04c74c37f3d61b70cef",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:setGlobalDispatcher lets Node\\.js global fetch use a MockAgent interceptor)",
+        "test/node-test/global-dispatcher-version.js"
+      ],
+      "image": "node:22-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:12:11.053Z"
+    },
+    "sha256:cadee7b22ab9163fa08b9259e9e82e2e802a0263244cdc747bf967b0f195571d": {
+      "fixId": "sha256:cadee7b22ab9163fa08b9259e9e82e2e802a0263244cdc747bf967b0f195571d",
+      "repository": "https://github.com/nodejs/undici.git",
+      "fixedSha": "f387057bd1e01b01c2a6b7bc0eab57e3a1dc76e2",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "f7df237f02d2da057881294533c3348c785d2af3",
+          "exitCode": 1,
+          "durationMs": 3759,
+          "outputDigest": "sha256:bdeab8748b042728dd72f6b6bca28be25a56cdb50a611627453baae12dcaa780",
+          "outputTail": "s (node:internal/test_runner/test:744:7)\n      ...\n    1..2\nnot ok 1 - Deduplicate Interceptor\n  ---\n  duration_ms: 2043.397665\n  type: 'suite'\n  location: '/work/test/interceptors/deduplicate.js:12:1'\n  failureType: 'subtestsFailed'\n  error: '2 subtests failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 2\n# suites 1\n# pass 0\n# fail 2\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2442.919047"
+        },
+        {
+          "revision": "fixed",
+          "sha": "f387057bd1e01b01c2a6b7bc0eab57e3a1dc76e2",
+          "exitCode": 0,
+          "durationMs": 2164,
+          "outputDigest": "sha256:b138d034d96ea801542015d3e0b41a202cc418449d5e93ee8829a9d76d1228e9"
+        }
+      ],
+      "testFiles": [
+        "test/interceptors/deduplicate.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "f7df237f02d2da057881294533c3348c785d2af3",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:aborting a deduplicated request settles it with an AbortError|a deduplicated request with an already aborted signal rejects with an AbortError)",
+        "test/interceptors/deduplicate.js"
+      ],
+      "image": "node:22-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:12:28.509Z"
+    },
+    "sha256:397d524497951eb3e24b556f6e7d5e7309be819016a0cd8a5bfebf18e6ee9340": {
+      "fixId": "sha256:397d524497951eb3e24b556f6e7d5e7309be819016a0cd8a5bfebf18e6ee9340",
+      "repository": "https://github.com/nodejs/undici.git",
+      "fixedSha": "f7df237f02d2da057881294533c3348c785d2af3",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "8f9cc1d90e67c9b7db78b83405869db6cc4e5807",
+          "exitCode": null,
+          "durationMs": 195011,
+          "outputDigest": "sha256:76da6d9dc26e93179a0f794d0725f329b5d35b0a820d7acbe13ff1f5bc26072a",
+          "outputTail": "reType: 'unhandledRejection'\n  error: 'rejects long before the 3s custom backoff'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: false\n  operator: '=='\n  stack: |-\n    res.<computed> [as ok] (/work/node_modules/@matteo.collina/tspl/tspl.js:58:35)\n    /work/test/retry-handler.js:1906:9\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n  ..."
+        },
+        {
+          "revision": "fixed",
+          "sha": "f7df237f02d2da057881294533c3348c785d2af3",
+          "exitCode": 0,
+          "durationMs": 4260,
+          "outputDigest": "sha256:325b74c4cd68f114d38ffd764ba62343b57585ff1295e579470575d915ffbd57"
+        }
+      ],
+      "testFiles": [
+        "test/retry-handler.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "8f9cc1d90e67c9b7db78b83405869db6cc4e5807",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:Should abort immediately when aborted during the retry backoff|Should ignore a late retry decision after an abort during the backoff)",
+        "test/retry-handler.js"
+      ],
+      "image": "node:22-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:15:52.538Z"
+    },
+    "sha256:72841f204dab44154882a66663b00240b2d3c93f4e9047fbb19e4e9e4dc68eef": {
+      "fixId": "sha256:72841f204dab44154882a66663b00240b2d3c93f4e9047fbb19e4e9e4dc68eef",
+      "repository": "https://github.com/nodejs/undici.git",
+      "fixedSha": "c32ea13dd2ae7fff048433e36ec5f3661a58cb5d",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "f47454813afc871c1540c30347425785348bd54d",
+          "exitCode": null,
+          "durationMs": 195008,
+          "outputDigest": "sha256:9fa6a0335c5d43ffde392304618ff119a59bfe9b33793d4b6cc332b426b0d339",
+          "outputTail": "al'\n  stack: |-\n    res.<computed> [as strictEqual] (/work/node_modules/@matteo.collina/tspl/tspl.js:58:35)\n    TestContext.<anonymous> (/work/test/http2-informational.js:52:5)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ..."
+        },
+        {
+          "revision": "fixed",
+          "sha": "c32ea13dd2ae7fff048433e36ec5f3661a58cb5d",
+          "exitCode": 0,
+          "durationMs": 934,
+          "outputDigest": "sha256:16f4a17ac7093060d4c9728a2b36100507cd86b78912bff655be1a8c88ba36e9"
+        }
+      ],
+      "testFiles": [
+        "test/http2-informational.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "f47454813afc871c1540c30347425785348bd54d",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:h2 forwards 1xx informational responses to onInfo)",
+        "test/http2-informational.js"
+      ],
+      "image": "node:22-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:19:17.493Z"
+    },
+    "sha256:dfc19627016ed51f4828d25fde3b0712742de66299c1d420c09c8ada63126656": {
+      "fixId": "sha256:dfc19627016ed51f4828d25fde3b0712742de66299c1d420c09c8ada63126656",
+      "repository": "https://github.com/nodejs/undici.git",
+      "fixedSha": "b5b9b52614aa6fd9af9ecba86429ed983bcf35a9",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "d4d5eafb18482fe49515e044543d8151d16ec9b0",
+          "exitCode": null,
+          "durationMs": 195004,
+          "outputDigest": "sha256:d4a95c013297ea7a0084939b16cabd38eb1da5c75a6ccfdf52cf1eeecaab9ac1",
+          "outputTail": "eb/fetch/index.js:1081:19\n        node:internal/process/task_queues:140:7\n        AsyncResource.runInAsyncScope (node:async_hooks:206:9)\n        AsyncResource.runMicrotask (node:internal/process/task_queues:137:8)\n      ...\n# FakeTimers: clearTimeout was invoked to clear a native timer instead of one created by this library.\n# To automatically clean-up native timers, use `shouldClearNativeTimers`."
+        },
+        {
+          "revision": "fixed",
+          "sha": "b5b9b52614aa6fd9af9ecba86429ed983bcf35a9",
+          "exitCode": 0,
+          "durationMs": 835,
+          "outputDigest": "sha256:bab1fb82fd0cfa00250ff325c98ef16b0390e79c2c595724c6119b5c4344c4b7"
+        }
+      ],
+      "testFiles": [
+        "test/eventsource/eventsource-reconnect.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "d4d5eafb18482fe49515e044543d8151d16ec9b0",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:Should reconnect without an invalid lastEventId|Should reconnect and UTF-8 encode lastEventId)",
+        "test/eventsource/eventsource-reconnect.js"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:24:15.402Z"
+    },
+    "sha256:7c48c4d57497cf439df48014c8a1d01b5e6bfb3560f757192aa82e922e1e869c": {
+      "fixId": "sha256:7c48c4d57497cf439df48014c8a1d01b5e6bfb3560f757192aa82e922e1e869c",
+      "repository": "https://github.com/nodejs/undici.git",
+      "fixedSha": "c0b0f1ec8e4c62cc2a65ebf2b559f5bd76fbc3c1",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "b5b9b52614aa6fd9af9ecba86429ed983bcf35a9",
+          "exitCode": 1,
+          "durationMs": 1123,
+          "outputDigest": "sha256:9c8a741bc1c9d9a29ef34da4c6e11bf329d642e6d64c15f9670cf7d97364816a",
+          "outputTail": " not match pattern\n  ---\n  duration_ms: 0.081999\n  ...\n# Subtest: Cross-origin redirects strip credentials from array-of-tuples headers\nok 108 - Cross-origin redirects strip credentials from array-of-tuples headers # SKIP test name does not match pattern\n  ---\n  duration_ms: 0.119918\n  ...\n1..108\n# tests 108\n# suites 0\n# pass 3\n# fail 2\n# cancelled 0\n# skipped 103\n# todo 0\n# duration_ms 606.561977"
+        },
+        {
+          "revision": "fixed",
+          "sha": "c0b0f1ec8e4c62cc2a65ebf2b559f5bd76fbc3c1",
+          "exitCode": 0,
+          "durationMs": 1037,
+          "outputDigest": "sha256:98f1f05aa7e1b600b964fd6fb32d2c045e9ed5ee04f538ed70278a18d0aa5dd2"
+        }
+      ],
+      "testFiles": [
+        "test/interceptors/cache-redirect-origin.js",
+        "test/interceptors/interceptor-order.js",
+        "test/interceptors/redirect.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "b5b9b52614aa6fd9af9ecba86429ed983bcf35a9",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:reverse interceptor order \\(cache outside redirect\\) is rejected|compose rejects cache composed before redirect|compose allows cache composed after redirect regardless of deduplicate position|compose allows cache, redirect, and deduplicate on their own|compose allows unrelated interceptors with cache)",
+        "test/interceptors/cache-redirect-origin.js",
+        "test/interceptors/interceptor-order.js",
+        "test/interceptors/redirect.js"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:24:21.510Z"
+    },
+    "sha256:f1c624802d7bc93e0906da34e0950ed77b43c9e9c7fcdae820d9df9747705c22": {
+      "fixId": "sha256:f1c624802d7bc93e0906da34e0950ed77b43c9e9c7fcdae820d9df9747705c22",
+      "repository": "https://github.com/nodejs/undici.git",
+      "fixedSha": "aa441a09a462d8a03b9c7f06371fbdd1d0e2456e",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "27f2401e250f0ecc4a67b55f0c05221e64692967",
+          "exitCode": null,
+          "durationMs": 195006,
+          "outputDigest": "sha256:1cce84ceed46ccbbab7fdf4ff8be5b6e127a9d83f8936f7b8cbab502ed98c12e",
+          "outputTail": " process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: replays Buffer and array request bodies intact on a 307\nok 6 - replays Buffer and array request bodies intact on a 307\n  ---\n  duration_ms: 17.251846\n  type: 'test'\n  ..."
+        },
+        {
+          "revision": "fixed",
+          "sha": "aa441a09a462d8a03b9c7f06371fbdd1d0e2456e",
+          "exitCode": 0,
+          "durationMs": 2023,
+          "outputDigest": "sha256:acd12be6d8025363166ee2ce1658a98568efa5b57f0f1efa7e15a8989c1f04d5"
+        }
+      ],
+      "testFiles": [
+        "test/interceptors/redirect.js",
+        "test/interceptors/retry.js",
+        "test/redirect-request.js",
+        "test/retry-agent.js",
+        "test/retry-handler.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "27f2401e250f0ecc4a67b55f0c05221e64692967",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:should not follow redirects when using async iterable request bodies|does not re-send a consumed async iterable request body as empty on a 307|RedirectHandler\\.buildDispatch does not re-send a consumed async iterable request body as empty|replays Buffer and array request bodies intact on a 307|does not re-send a consumed async iterable request body as empty|does not re-send a consumed sync iterator request body as empty|replays Buffer and array request bodies intact on retry|does not re-send a consumed ReadableStream request body as empty)",
+        "test/interceptors/redirect.js",
+        "test/interceptors/retry.js",
+        "test/redirect-request.js",
+        "test/retry-agent.js",
+        "test/retry-handler.js"
+      ],
+      "image": "node:22-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:27:47.777Z"
+    },
+    "sha256:874eb4edab0f29d9a4b1d099feb4803bdd892c30fed432d957d05fe4fc9fe01e": {
+      "fixId": "sha256:874eb4edab0f29d9a4b1d099feb4803bdd892c30fed432d957d05fe4fc9fe01e",
+      "repository": "https://github.com/nodejs/undici.git",
+      "fixedSha": "7367063615fe8cd78fc8ab898373a8562e1d4807",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "aa441a09a462d8a03b9c7f06371fbdd1d0e2456e",
+          "exitCode": 1,
+          "durationMs": 764,
+          "outputDigest": "sha256:208ff23527621935d40bf03766e24f2a8a0f9916a07ebdcccd6b486d2465ab5a",
+          "outputTail": "/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n# Subtest: a final response after informational responses completes normally\nok 3 - a final response after informational responses completes normally\n  ---\n  duration_ms: 8.048746\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 1\n# fail 2\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 261.77972"
+        },
+        {
+          "revision": "fixed",
+          "sha": "7367063615fe8cd78fc8ab898373a8562e1d4807",
+          "exitCode": 0,
+          "durationMs": 709,
+          "outputDigest": "sha256:5298f1cb4053b4a59ca364ae97e43e5b005c02e9d6058094c134f188305477d1"
+        }
+      ],
+      "testFiles": [
+        "test/interim-headers-timeout.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "aa441a09a462d8a03b9c7f06371fbdd1d0e2456e",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:informational responses do not extend the headers timeout|a timed-out informational response frees a single-connection pool|a final response after informational responses completes normally)",
+        "test/interim-headers-timeout.js"
+      ],
+      "image": "node:22-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:27:53.013Z"
+    },
+    "sha256:779d08d320fe6797c1e3c793efe9fb1cb08825a69458f6809fc744d940f282ce": {
+      "fixId": "sha256:779d08d320fe6797c1e3c793efe9fb1cb08825a69458f6809fc744d940f282ce",
+      "repository": "https://github.com/nodejs/undici.git",
+      "fixedSha": "1c93e598b706407579c42f35eebd873abf8165c6",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "c0b0f1ec8e4c62cc2a65ebf2b559f5bd76fbc3c1",
+          "exitCode": null,
+          "durationMs": 195010,
+          "outputDigest": "sha256:d4874931b761c70545cccec9a0781147b7ec91e4d22bb7c2fae29aab3b428d71",
+          "outputTail": "TAP version 13\n# Subtest: a proxy that drops the CONNECT tunnel fails the request instead of looping\nnot ok 1 - a proxy that drops the CONNECT tunnel fails the request instead of looping\n  ---\n  duration_ms: 5008.816045\n  location: '/work/test/issue-3897.js:20:1'\n  failureType: 'testTimeoutFailure'\n  error: 'test timed out after 5000ms'\n  code: 'ERR_TEST_FAILURE'\n  ..."
+        },
+        {
+          "revision": "fixed",
+          "sha": "1c93e598b706407579c42f35eebd873abf8165c6",
+          "exitCode": 0,
+          "durationMs": 674,
+          "outputDigest": "sha256:3e5e2f1d06cdfa7b136b17aa5ed21739becd18c2373212c41c4aa80905352238"
+        }
+      ],
+      "testFiles": [
+        "test/issue-3897.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "c0b0f1ec8e4c62cc2a65ebf2b559f5bd76fbc3c1",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:a proxy that drops the CONNECT tunnel fails the request instead of looping)",
+        "test/issue-3897.js"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:38:30.852Z"
+    },
+    "sha256:e67fa0e38c3296545c2440062dd7385a9d75e157281acaf84c483de6e98453d8": {
+      "fixId": "sha256:e67fa0e38c3296545c2440062dd7385a9d75e157281acaf84c483de6e98453d8",
+      "repository": "https://github.com/nodejs/undici.git",
+      "fixedSha": "45cd9be15ed4959fdf3bf64d045016f67f72942b",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "9bcdf5443dd0ecb02eab6dc9d96eb7f2fe384554",
+          "exitCode": null,
+          "durationMs": 195010,
+          "outputDigest": "sha256:52f6cc04badcdfabec6bfa75d7515abec7139d2331f72092deb91833870d88b4",
+          "outputTail": "ctEqual'\n  stack: |-\n    res.<computed> [as strictEqual] (/work/node_modules/@matteo.collina/tspl/tspl.js:58:35)\n    TestContext.<anonymous> (/work/test/client-request.js:1773:8)\n    process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    async Test.run (node:internal/test_runner/test:1054:7)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ..."
+        },
+        {
+          "revision": "fixed",
+          "sha": "45cd9be15ed4959fdf3bf64d045016f67f72942b",
+          "exitCode": 0,
+          "durationMs": 1004,
+          "outputDigest": "sha256:2fc4e674fb758cfab557dd3f3849de96cdce1df05ec7a2073a7c64503907a535"
+        }
+      ],
+      "testFiles": [
+        "test/client-request.js",
+        "test/readable.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "9bcdf5443dd0ecb02eab6dc9d96eb7f2fe384554",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:errorless body\\.destroy\\(\\) on fully buffered response does not emit unhandled error|errorless body\\.destroy\\(\\) on in-flight response does not add duplicate error listeners|destroy\\(\\) without error before end does not cause unhandled error|destroy\\(\\) without error while reading does not cause unhandled error|destroy\\(err\\) with explicit error does not attach internal error listener)",
+        "test/client-request.js",
+        "test/readable.js"
+      ],
+      "image": "node:22-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:34:37.214Z"
+    },
+    "sha256:7fc88dd5cb632e62e1a392185561c81d134558eedeede2d63a6fbea920152a5a": {
+      "fixId": "sha256:7fc88dd5cb632e62e1a392185561c81d134558eedeede2d63a6fbea920152a5a",
+      "repository": "https://github.com/sindresorhus/p-queue.git",
+      "fixedSha": "e9074f06fff500a13e0ef7c910ff4fc2fe65b01c",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "5e400174a89395a44399713191b76544cf743fe5",
+          "exitCode": 1,
+          "durationMs": 1563,
+          "outputDigest": "sha256:2b3f8383c498445ff90b6e2b25733b2b17912cf2d5bd716714f1424100593283",
+          "outputTail": "e concurrent onRateLimit() calls # SKIP test name does not match pattern\n  ---\n  duration_ms: 0.068575\n  ...\n# Subtest: rate-limit when all queued tasks are aborted\nok 51 - rate-limit when all queued tasks are aborted # SKIP test name does not match pattern\n  ---\n  duration_ms: 0.066315\n  ...\n1..51\n# tests 51\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 50\n# todo 0\n# duration_ms 643.118162"
+        },
+        {
+          "revision": "fixed",
+          "sha": "e9074f06fff500a13e0ef7c910ff4fc2fe65b01c",
+          "exitCode": 0,
+          "durationMs": 1015,
+          "outputDigest": "sha256:45fe556550b82e51c16a077a27162dce684b9148af33cf36fdda7aea7d4870a3"
+        }
+      ],
+      "testFiles": [
+        "test/advanced.ts"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "5e400174a89395a44399713191b76544cf743fe5",
+      "command": [
+        "node",
+        "--import=tsx/esm",
+        "--test",
+        "--test-name-pattern",
+        "(?:abort listener is removed when job is completed)",
+        "test/advanced.ts"
+      ],
+      "image": "node:20-bookworm-slim",
+      "qualifiedAt": "2026-12-06T09:40:14.237Z"
+    },
+    "sha256:37e37126057afff7012fe099d8c9a3dd96450f55b1eca073d79e9711daea5c6a": {
+      "fixId": "sha256:37e37126057afff7012fe099d8c9a3dd96450f55b1eca073d79e9711daea5c6a",
+      "repository": "https://github.com/fastify/fastify.git",
+      "fixedSha": "e4ffc205328db294d550c5855d2573b33f5e9d62",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "ed664c344f4d7e0171f252d5e886db6d7d241770",
+          "exitCode": 1,
+          "durationMs": 926,
+          "outputDigest": "sha256:5cbfd156aa7bb5376f2322eec42970d208b19dfbe709aaf71119ea853a815ee3",
+          "outputTail": "eply.test.js:1167:12)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'raw',\n    expected: null,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+        },
+        {
+          "revision": "fixed",
+          "sha": "e4ffc205328db294d550c5855d2573b33f5e9d62",
+          "exitCode": 0,
+          "durationMs": 888,
+          "outputDigest": "sha256:3b0dc93b9b11a900afddb1d86951f912863d2b6c40fa7c6d1e56cd192112d90d"
+        }
+      ],
+      "testFiles": [
+        "test/internals/reply.test.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "ed664c344f4d7e0171f252d5e886db6d7d241770",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:reply\\.removeHeader removes raw headers|reply\\.removeHeader removes layered headers|reply\\.removeHeader does not throw after headers are sent)",
+        "test/internals/reply.test.js"
+      ],
+      "image": "node:26-slim",
+      "qualifiedAt": "2026-12-06T09:50:34.607Z"
+    },
+    "sha256:129ba33d4c8ee74303c5915c880b55b991b93dc04e1f719261a8f9c53724cf63": {
+      "fixId": "sha256:129ba33d4c8ee74303c5915c880b55b991b93dc04e1f719261a8f9c53724cf63",
+      "repository": "https://github.com/fastify/fastify.git",
+      "fixedSha": "27938ac777c15482a81881b29f86c82b025f7fae",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "a2f590563f111ebc8e92b8f17701909e9b19d4b7",
+          "exitCode": 1,
+          "durationMs": 786,
+          "outputDigest": "sha256:d28a599e34ffc5a092d4324e3d8cc2212c9c1f00092dd4aea3e41b8638a9387f",
+          "outputTail": "rnal/process/task_queues:104:5)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: { code: 'FST_ERR_DEC_MISSING_DEPENDENCY', name: 'FastifyError', statusCode: 500, message: \"The decorator is missing dependency 'body'.\" },\n    expected: undefined,\n    operator: 'doesNotThrow',\n    diff: 'simple'\n  }"
+        },
+        {
+          "revision": "fixed",
+          "sha": "27938ac777c15482a81881b29f86c82b025f7fae",
+          "exitCode": 0,
+          "durationMs": 756,
+          "outputDigest": "sha256:5c57d5f37646491bcf7220834963ef71b3f7871e5d2a448e181f77480a05b92a"
+        }
+      ],
+      "testFiles": [
+        "test/decorator-instance-properties.test.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "a2f590563f111ebc8e92b8f17701909e9b19d4b7",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:decorateRequest accepts built-in request properties as dependencies|decorateReply accepts built-in reply properties as dependencies|decorateRequest accepts built-in properties as dependencies inside a plugin|decorateRequest accepts built-in properties mixed with user decorators as dependencies|decorateRequest still throws FST_ERR_DEC_MISSING_DEPENDENCY for unknown dependencies)",
+        "test/decorator-instance-properties.test.js"
+      ],
+      "image": "node:26-slim",
+      "qualifiedAt": "2026-12-06T09:50:39.894Z"
+    },
+    "sha256:775191d97a1082d5700af37b9ed1dfc90b1457a43e4fd73e7f767c292c617f4d": {
+      "fixId": "sha256:775191d97a1082d5700af37b9ed1dfc90b1457a43e4fd73e7f767c292c617f4d",
+      "repository": "https://github.com/fastify/fastify.git",
+      "fixedSha": "f5ef34443c5be0cfc7fbde44f84253ef5d0ec66e",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "9a1535bcfe2a780cc6f9c6555df86e5072ca9a29",
+          "exitCode": 1,
+          "durationMs": 3008,
+          "outputDigest": "sha256:c4894b1c088f1489f5f1bfbd0efd5b8c9a75e5175ef7cc7a072e4cf931465b2b",
+          "outputTail": "k/test/close.test.js:699:12)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 3,\n    expected: 1,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+        },
+        {
+          "revision": "fixed",
+          "sha": "f5ef34443c5be0cfc7fbde44f84253ef5d0ec66e",
+          "exitCode": 0,
+          "durationMs": 2440,
+          "outputDigest": "sha256:b34e1b841436d28f41cf8a35e43c2c70493091b9c42c02864cdcfc64039c5375"
+        }
+      ],
+      "testFiles": [
+        "test/close.test.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "9a1535bcfe2a780cc6f9c6555df86e5072ca9a29",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:preClose runs exactly once with a child plugin|preClose runs exactly once with nested child plugins)",
+        "test/close.test.js"
+      ],
+      "image": "node:26-slim",
+      "qualifiedAt": "2026-12-06T09:50:53.466Z"
+    },
+    "sha256:c5241f766652423b720e698a1fd2d407644955f49d7d54f43c83557c09a859df": {
+      "fixId": "sha256:c5241f766652423b720e698a1fd2d407644955f49d7d54f43c83557c09a859df",
+      "repository": "https://github.com/fastify/fastify.git",
+      "fixedSha": "4176096a31f5b4c31512c36f578b08a596a72435",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "83e69762aff047940b376fc2a266d143499ef727",
+          "exitCode": 1,
+          "durationMs": 1903,
+          "outputDigest": "sha256:5d00cbaeebf0d8ed5dc8c7294aa9dad52102d22e11d08fbac6efa7335f75a626",
+          "outputTail": "st:347:18)\n      at /work/test/404s.test.js:1314:16\n      at /work/node_modules/light-my-request/lib/response.js:39:28\n      at process.processTicksAndRejections (node:internal/process/task_queues:85:11) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: { hello: 'world' },\n    expected: { preHandler: true, hello: 'world' },\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }"
+        },
+        {
+          "revision": "fixed",
+          "sha": "4176096a31f5b4c31512c36f578b08a596a72435",
+          "exitCode": 0,
+          "durationMs": 1928,
+          "outputDigest": "sha256:43d882f4f8128ebc7d5a4323e499c4ee9b47d222e85c3dd5cd17b858185d2312"
+        }
+      ],
+      "testFiles": [
+        "test/404s.test.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "83e69762aff047940b376fc2a266d143499ef727",
+      "command": [
+        "node",
+        "--test",
+        "test/404s.test.js"
+      ],
+      "image": "node:26-slim",
+      "qualifiedAt": "2026-12-06T09:51:10.604Z"
+    },
+    "sha256:b920600dded5b9354b68f8392d12b3b8c55b0acb6971187ca77f4e64b777b787": {
+      "fixId": "sha256:b920600dded5b9354b68f8392d12b3b8c55b0acb6971187ca77f4e64b777b787",
+      "repository": "https://github.com/fastify/fastify.git",
+      "fixedSha": "34402707b7743e11e58de0c05f03b455ae7cee41",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "a319fa2dfcfa03452a555c621afb867634946b23",
+          "exitCode": 1,
+          "durationMs": 840,
+          "outputDigest": "sha256:16caad9d1c8387c03875731f1f8f89b95b08e65c5dd8278d980c58445c1329b2",
+          "outputTail": "nal/test_runner/test:1409:7)\n      at async TestContext.<anonymous> (/work/test/internals/reply-serialize.test.js:205:3)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+        },
+        {
+          "revision": "fixed",
+          "sha": "34402707b7743e11e58de0c05f03b455ae7cee41",
+          "exitCode": 0,
+          "durationMs": 949,
+          "outputDigest": "sha256:adda6137279ba8fc05d9f6e64dd2608303598aa5ab480f5311d8a0092a1284a2"
+        }
+      ],
+      "testFiles": [
+        "test/internals/reply-serialize.test.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "a319fa2dfcfa03452a555c621afb867634946b23",
+      "command": [
+        "node",
+        "--test",
+        "test/internals/reply-serialize.test.js"
+      ],
+      "image": "node:26-slim",
+      "qualifiedAt": "2026-12-06T09:51:16.959Z"
+    },
+    "sha256:10dda960452a63be296d2484fe0da8638960c8ad6a732208b1238a961e65a794": {
+      "fixId": "sha256:10dda960452a63be296d2484fe0da8638960c8ad6a732208b1238a961e65a794",
+      "repository": "https://github.com/fastify/fastify.git",
+      "fixedSha": "a94dc370a08975eeb41597e4aa7f4202bcf8942c",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "485f1d8eb2eb315e93bfc433cf92080e1fc380c6",
+          "exitCode": 1,
+          "durationMs": 801,
+          "outputDigest": "sha256:9bea9d09b99897b7d77c75caeba5a2ae3534a202966124eb4b049342df756051",
+          "outputTail": "tions.test.js:868:14)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 200,\n    expected: 404,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+        },
+        {
+          "revision": "fixed",
+          "sha": "a94dc370a08975eeb41597e4aa7f4202bcf8942c",
+          "exitCode": 0,
+          "durationMs": 784,
+          "outputDigest": "sha256:088bb7523f81c4e837e72d1502faa359dbd65717c81e7f8d54562b7d45bea670"
+        }
+      ],
+      "testFiles": [
+        "test/router-options.test.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "485f1d8eb2eb315e93bfc433cf92080e1fc380c6",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:router is configured with the validated value of boolean router options)",
+        "test/router-options.test.js"
+      ],
+      "image": "node:26-slim",
+      "qualifiedAt": "2026-12-06T09:51:21.665Z"
+    },
+    "sha256:a9c3b256f25cdeda9ccf651153a301841fb3f563122346211de179a7c48b904a": {
+      "fixId": "sha256:a9c3b256f25cdeda9ccf651153a301841fb3f563122346211de179a7c48b904a",
+      "repository": "https://github.com/fastify/fastify.git",
+      "fixedSha": "c38830f1c658e11d0599ad15cf226f4f7ace7091",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "3b2e91883bbb6f2b1859c3f84464c275cf835e35",
+          "exitCode": null,
+          "durationMs": 195005,
+          "outputDigest": "sha256:6a479961f43c8b8c39ea45f34abd8e09d7ff00f6def36c0866bcb92d46bc438b",
+          "outputTail": "✖ listen works when the interface list cannot be enumerated (87.492865ms)"
+        },
+        {
+          "revision": "fixed",
+          "sha": "c38830f1c658e11d0599ad15cf226f4f7ace7091",
+          "exitCode": 0,
+          "durationMs": 706,
+          "outputDigest": "sha256:8faddf45e88a11e87a54aa88f08f62a55863fcb03f1ac55afc2eb4de7589c469"
+        }
+      ],
+      "testFiles": [
+        "test/listen.1.test.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "3b2e91883bbb6f2b1859c3f84464c275cf835e35",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "(?:listen works when the interface list cannot be enumerated)",
+        "test/listen.1.test.js"
+      ],
+      "image": "node:26-slim",
+      "qualifiedAt": "2026-12-06T09:54:40.470Z"
+    },
+    "sha256:097de11f585d7831487de23007ce1007d4d9158d472e352c033f79e7d5053db6": {
+      "fixId": "sha256:097de11f585d7831487de23007ce1007d4d9158d472e352c033f79e7d5053db6",
+      "repository": "https://github.com/fastify/fastify.git",
+      "fixedSha": "5bc73261b794f1bb710a34cef305e5c35351101b",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "903e6213c4dbd721f19ee58b54d1c45500e8a1c7",
+          "exitCode": 1,
+          "durationMs": 787,
+          "outputDigest": "sha256:995dcb4e7967490e02119ddccdf743018d7db14b4253a31c0b93ace710f203e8",
+          "outputTail": "nal/test_runner/test:1409:7)\n      at async TestContext.<anonymous> (/work/test/internals/reply-serialize.test.js:205:3)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+        },
+        {
+          "revision": "fixed",
+          "sha": "5bc73261b794f1bb710a34cef305e5c35351101b",
+          "exitCode": 0,
+          "durationMs": 787,
+          "outputDigest": "sha256:f5a75f62001fc4afd818efe2216cf695a2457a0bb8c8be364713e33252b25148"
+        }
+      ],
+      "testFiles": [
+        "test/internals/reply-serialize.test.js"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "903e6213c4dbd721f19ee58b54d1c45500e8a1c7",
+      "command": [
+        "node",
+        "--test",
+        "test/internals/reply-serialize.test.js"
+      ],
+      "image": "node:26-slim",
+      "qualifiedAt": "2026-12-06T09:54:46.088Z"
+    },
+    "sha256:d16c0d4650b4c2e45b832637e438f9c7996947a19d297f7ceccae6311e7d35ec": {
+      "fixId": "sha256:d16c0d4650b4c2e45b832637e438f9c7996947a19d297f7ceccae6311e7d35ec",
+      "repository": "https://github.com/colinhacks/zod.git",
+      "fixedSha": "90bf57b8e96a3729d766fff3185d39b2ab3ba016",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "c5ce5f60c1313d685ad20a2d86ef5db25aafd6fb",
+          "exitCode": 1,
+          "durationMs": 52495,
+          "outputDigest": "sha256:abb37ec3d361e3079d07bfc8dfb136016f011010c5be66701a1b924075fdb62a",
+          "outputTail": "\u001b[90m 24|\u001b[39m   expect(Object.isFrozen(actual), `frozenness mismatch at ${path}`).to…\n    \u001b[90m 25|\u001b[39m   \u001b[35mif\u001b[39m (expected \u001b[35minstanceof\u001b[39m \u001b[33mDate\u001b[39m) {\n\u001b[90m \u001b[2m❯\u001b[22m differential src/v4/core/tests/compile-differential.test.ts:\u001b[2m93:7\u001b[22m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m src/v4/core/tests/compile-differential.test.ts:\u001b[2m788:3\u001b[22m\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯\u001b[22m\u001b[39m"
+        },
+        {
+          "revision": "fixed",
+          "sha": "90bf57b8e96a3729d766fff3185d39b2ab3ba016",
+          "exitCode": 0,
+          "durationMs": 52568,
+          "outputDigest": "sha256:bd908f602c8f1cb1e6892eec897c2f011e72e7e045cf23ef5dc3f25a01e5c2c7"
+        }
+      ],
+      "testFiles": [
+        "packages/zod/src/v3/tests/record.test.ts",
+        "packages/zod/src/v4/classic/tests/record.test.ts",
+        "packages/zod/src/v4/core/tests/compile-differential.test.ts"
+      ],
+      "evidenceLevel": "reproduced",
+      "status": "QUALIFIED",
+      "buggySha": "c5ce5f60c1313d685ad20a2d86ef5db25aafd6fb",
+      "command": [
+        "node_modules/.bin/vitest",
+        "run",
+        "-t",
+        "(?:a key schema returning an object cannot write __proto__|a record key transformed into __proto__ is skipped)",
+        "packages/zod/src/v3/tests/record.test.ts",
+        "packages/zod/src/v4/classic/tests/record.test.ts",
+        "packages/zod/src/v4/core/tests/compile-differential.test.ts"
+      ],
+      "image": "node:24-bookworm-slim",
+      "qualifiedAt": "2026-12-06T10:06:16.353Z"
+    },
+    "sha256:4ad5c26b1c0dde55e2b0038231a76cfa8d2fa225f4417a949b576cd186f8d055": {
+      "fixId": "sha256:4ad5c26b1c0dde55e2b0038231a76cfa8d2fa225f4417a949b576cd186f8d055",
+      "repository": "https://github.com/urllib3/urllib3.git",
+      "fixedSha": "48113e7a5fa3b98a61467afa6bcbb0f9b7ca7207",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "a0cab2d084bd49fe347aea118daf0a26acd2c93c",
+          "exitCode": 1,
+          "durationMs": 8383,
+          "outputDigest": "sha256:d21fb77158919a578808589b1edc9ffbc8f13ca9819171c9867b21aec8162a80",
+          "outputTail": "if effect is not None:\n            if _is_exception(effect):\n>               raise effect\nE               zlib.error\n\n/usr/local/lib/python3.12/unittest/mock.py:1198: error\n=========================== short test summary info ============================\nFAILED test/test_response.py::TestResponse::test_decode_gzip_swallow_garbage_does_not_flush - zlib.error\n1 failed, 179 passed, 47 skipped in 4.54s"
+        },
+        {
+          "revision": "fixed",
+          "sha": "48113e7a5fa3b98a61467afa6bcbb0f9b7ca7207",
+          "exitCode": 0,
+          "durationMs": 8416,
+          "outputDigest": "sha256:4e6539b5c814e991b3816ca0b091efa20ee974e2cc589f5132b885f43c6a8796"
+        }
+      ],
+      "testFiles": [
+        "test/test_response.py"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "python",
+      "status": "QUALIFIED",
+      "buggySha": "a0cab2d084bd49fe347aea118daf0a26acd2c93c",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "test/test_response.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:26:09.902Z"
+    },
+    "sha256:4ec8fcc42addc61780891524e186a052dcd319861a35be51f984a56ae1d43d71": {
+      "fixId": "sha256:4ec8fcc42addc61780891524e186a052dcd319861a35be51f984a56ae1d43d71",
+      "repository": "https://github.com/urllib3/urllib3.git",
+      "fixedSha": "c284372e2e11639b4554d50bf6d1a5b1750c0df0",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "ef8b211bc9cc688a7d68242fbfb583f545793293",
+          "exitCode": 1,
+          "durationMs": 4982,
+          "outputDigest": "sha256:125312171b14d34fa2122afb2ba6715de08639a598a00f3ae102514f343c9320",
+          "outputTail": "y::test_backoff_overflow[-1.0-1025-0.0] - OverflowError: int too large to convert to float\nFAILED test/test_retry.py::TestRetry::test_backoff_overflow[5.562684646268003e-309-1025-1.0] - OverflowError: int too large to convert to float\nFAILED test/test_retry.py::TestRetry::test_zero_backoff_large_retry_count_with_jitter - OverflowError: int too large to convert to float\n7 failed, 68 passed in 1.10s"
+        },
+        {
+          "revision": "fixed",
+          "sha": "c284372e2e11639b4554d50bf6d1a5b1750c0df0",
+          "exitCode": 0,
+          "durationMs": 4392,
+          "outputDigest": "sha256:bc2570f153f46894ec2412e3db3f840e6cf1e37f7cc48f8854cf468e1756f756"
+        }
+      ],
+      "testFiles": [
+        "test/test_retry.py"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "python",
+      "status": "QUALIFIED",
+      "buggySha": "ef8b211bc9cc688a7d68242fbfb583f545793293",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "test/test_retry.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:27:31.143Z"
+    },
+    "sha256:4fc7682eef0c8a2e3f4944e448ecb0f0d03f972c55228863eae5d7ea717e285b": {
+      "fixId": "sha256:4fc7682eef0c8a2e3f4944e448ecb0f0d03f972c55228863eae5d7ea717e285b",
+      "repository": "https://github.com/urllib3/urllib3.git",
+      "fixedSha": "fdbc9b7007b69458439df1d374839cd96308568a",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "c5347bbd39203d68d7b0e3ffb83ced3e3b4b9109",
+          "exitCode": 1,
+          "durationMs": 9052,
+          "outputDigest": "sha256:a268b21843bd3949c4ebe57f1926d9090d014e1c921bc7c0b9f6deb99f202e6a",
+          "outputTail": "yyyyyyyyyyyyyyyyyyyy'\n  +  b'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'\n  +  b'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'\n  +  b'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'\n  +  b'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy')\n2 failed, 196 passed, 47 skipped in 5.07s"
+        },
+        {
+          "revision": "fixed",
+          "sha": "fdbc9b7007b69458439df1d374839cd96308568a",
+          "exitCode": 0,
+          "durationMs": 8392,
+          "outputDigest": "sha256:6176f51d7919407cdb88a2af705d0ba70d28d6305ae450e426dc2a6f940b9916"
+        }
+      ],
+      "testFiles": [
+        "test/test_response.py"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "python",
+      "status": "QUALIFIED",
+      "buggySha": "c5347bbd39203d68d7b0e3ffb83ced3e3b4b9109",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "test/test_response.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:28:57.064Z"
+    },
+    "sha256:d575ea287e78ecc4e072f8e4840c066f10312fc21e1f3c623064c8aa11a598e6": {
+      "fixId": "sha256:d575ea287e78ecc4e072f8e4840c066f10312fc21e1f3c623064c8aa11a598e6",
+      "repository": "https://github.com/urllib3/urllib3.git",
+      "fixedSha": "6da1f82193a6665544381002914aa82563386191",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "6ddeb83d01964d2b043704fd73072c3de14ca251",
+          "exitCode": 1,
+          "durationMs": 8833,
+          "outputDigest": "sha256:8cb5a6c462ed84bfd10555eaed9250091df78a67b793ad0d751f67f33cd23518",
+          "outputTail": "cabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabca'\n     b'bcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcab'\n     b'cabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc'\n  -  b'abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc')\n  +  b'abcabcabcabcabcabcabcabc')\n4 failed, 201 passed, 50 skipped in 4.88s"
+        },
+        {
+          "revision": "fixed",
+          "sha": "6da1f82193a6665544381002914aa82563386191",
+          "exitCode": 0,
+          "durationMs": 8513,
+          "outputDigest": "sha256:2a7083689d5587894a15c4825aedfcd039459af727b37890a26a81a6201db26d"
+        }
+      ],
+      "testFiles": [
+        "test/test_response.py"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "python",
+      "status": "QUALIFIED",
+      "buggySha": "6ddeb83d01964d2b043704fd73072c3de14ca251",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "test/test_response.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:30:37.744Z"
+    },
+    "sha256:a1084a46758de4f04ee74e98ad65024d92cb51bb3c43926fd1ef036286ae10a9": {
+      "fixId": "sha256:a1084a46758de4f04ee74e98ad65024d92cb51bb3c43926fd1ef036286ae10a9",
+      "repository": "https://github.com/urllib3/urllib3.git",
+      "fixedSha": "5a2177893de299c9693b82ab11ec9e20169ba0bc",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "c284372e2e11639b4554d50bf6d1a5b1750c0df0",
+          "exitCode": 4,
+          "durationMs": 2864,
+          "outputDigest": "sha256:6c570724977e0a4dfdabd23d69cc8bdfae05ac7c0ac176e9f1cdafa20f1567d2",
+          "outputTail": "ImportError while loading conftest '/work/test/conftest.py'.\ntest/__init__.py:38: in <module>\n    from urllib3.connectionpool import ConnectionPool\nsrc/urllib3/__init__.py:17: in <module>\n    from ._version import __version__\nE   ModuleNotFoundError: No module named 'urllib3._version'"
+        },
+        {
+          "revision": "fixed",
+          "sha": "5a2177893de299c9693b82ab11ec9e20169ba0bc",
+          "exitCode": 0,
+          "durationMs": 5193,
+          "outputDigest": "sha256:cb63b964f5b4c6fdbdc3499f86fa995d0cf925113568fa75a0eecd60c8e0d49d"
+        }
+      ],
+      "testFiles": [
+        "test/with_dummyserver/test_poolmanager.py"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "python",
+      "status": "QUALIFIED",
+      "buggySha": "c284372e2e11639b4554d50bf6d1a5b1750c0df0",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "test/with_dummyserver/test_poolmanager.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:31:20.890Z"
+    },
+    "sha256:dd098a83d1b72721a0ed54c56850af03f1d9e6448bab416d3c47457255aea327": {
+      "fixId": "sha256:dd098a83d1b72721a0ed54c56850af03f1d9e6448bab416d3c47457255aea327",
+      "repository": "https://github.com/urllib3/urllib3.git",
+      "fixedSha": "d9f9b0ad5b99247e06aa9a50b7a5747aa5c2e35d",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "01f386e3fa31aa2cc5787c044a3dc2640e6fd660",
+          "exitCode": 1,
+          "durationMs": 9145,
+          "outputDigest": "sha256:8985755aeb217067865c3dc8932cebfb9172a046f954d23f9ca82103b0c60984",
+          "outputTail": " - assert 11 == 4\n +  where 11 = <built-in method tell of _io.BytesIO object at 0x7f98daba3b00>()\n +    where <built-in method tell of _io.BytesIO object at 0x7f98daba3b00> = <_io.BytesIO object at 0x7f98daba3b00>.tell\nFAILED test/test_response.py::TestResponse::test_read_with_illegal_mix_decode_toggle_and_buffered_data - Failed: DID NOT RAISE RuntimeError\n7 failed, 207 passed, 50 skipped in 5.11s"
+        },
+        {
+          "revision": "fixed",
+          "sha": "d9f9b0ad5b99247e06aa9a50b7a5747aa5c2e35d",
+          "exitCode": 0,
+          "durationMs": 8592,
+          "outputDigest": "sha256:c760a1a3dec3c9f40b1e4f378e69aceeacc96c4933b7269c375863bf47880a69"
+        }
+      ],
+      "testFiles": [
+        "test/test_response.py"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "python",
+      "status": "QUALIFIED",
+      "buggySha": "01f386e3fa31aa2cc5787c044a3dc2640e6fd660",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "test/test_response.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:32:46.400Z"
+    },
+    "sha256:3f3777fea97c205f283914b8a0a200dc5f56286a0fc0bd68116d974537d90de8": {
+      "fixId": "sha256:3f3777fea97c205f283914b8a0a200dc5f56286a0fc0bd68116d974537d90de8",
+      "repository": "https://github.com/urllib3/urllib3.git",
+      "fixedSha": "2aa7e9c35234a90a1ce09b84dc7b706a6d604674",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "5feb993421a48a508bc70c78e745337cc6415265",
+          "exitCode": 1,
+          "durationMs": 4269,
+          "outputDigest": "sha256:b8739c49c31c0ca92806cd656dd56ad80806313ce3894f62bbe05bf899569e59",
+          "outputTail": "tLRUContainer::test_access_keeps_stored_key - AssertionError: assert ('foo',) is ('foo',)\n +  where ('foo',) = next(<odict_iterator object at 0x7f711af43150>)\n +    where <odict_iterator object at 0x7f711af43150> = iter(OrderedDict({('foo',): 1}))\n +      where OrderedDict({('foo',): 1}) = <urllib3._collections.RecentlyUsedContainer object at 0x7f711b2ebe00>._container\n1 failed, 49 passed in 0.42s"
+        },
+        {
+          "revision": "fixed",
+          "sha": "2aa7e9c35234a90a1ce09b84dc7b706a6d604674",
+          "exitCode": 0,
+          "durationMs": 4182,
+          "outputDigest": "sha256:86cba89d954918862c4b6017769aaeacecf6b870aba8d3fa920d752f96f8850c"
+        }
+      ],
+      "testFiles": [
+        "test/test_collections.py"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "python",
+      "status": "QUALIFIED",
+      "buggySha": "5feb993421a48a508bc70c78e745337cc6415265",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "test/test_collections.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:34:03.765Z"
+    },
+    "sha256:6f0af00ef6952a6377fc8e92df30d1c6bdc28e5e1f3991fff9d3fac48ca5b7a8": {
+      "fixId": "sha256:6f0af00ef6952a6377fc8e92df30d1c6bdc28e5e1f3991fff9d3fac48ca5b7a8",
+      "repository": "https://github.com/encode/httpx.git",
+      "fixedSha": "99cba6ac642b12f0331d069ae324402c54c4c600",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "ca51b4532a4495c38c8abf1a393dbd80099deae3",
+          "exitCode": 1,
+          "durationMs": 3417,
+          "outputDigest": "sha256:0c63ecf236f646214ce9ab9cb41125cc0b38e53c57f2b8e8b07a8a6ed5b4012b",
+          "outputTail": " request.headers[\"Authorization\"]\n        )\nE       assert 'response=\"1949323746fe6a43ef61f9606e7febea\"' in 'Digest username=\"Mufasa\", realm=\"testrealm@host.com\", nonce=\"dcd98b7102dd2f0e8b11d0f600bfb0c093\", uri=\"/dir/index.html\", response=\"5000ea523645c12ec255cd8a12a00ee0\", algorithm=MD5, opaque=\"5ccc069c403ebaf9f0171e9517f40e41\"'\n\ntests/test_auth.py:179: AssertionError\n1 failed, 7 passed in 0.09s"
+        },
+        {
+          "revision": "fixed",
+          "sha": "99cba6ac642b12f0331d069ae324402c54c4c600",
+          "exitCode": 0,
+          "durationMs": 3749,
+          "outputDigest": "sha256:77fdfe918870f639ee4ece217e9ca065e1999f84c4b1f5a5e7312abcb37cadce"
+        }
+      ],
+      "testFiles": [
+        "tests/test_auth.py"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "python",
+      "status": "QUALIFIED",
+      "buggySha": "ca51b4532a4495c38c8abf1a393dbd80099deae3",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_auth.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:37:08.493Z"
+    },
+    "sha256:15f7fad10b2a451d80edfadb7afd0a4e6831d29975b0374cb886f3c294884da8": {
+      "fixId": "sha256:15f7fad10b2a451d80edfadb7afd0a4e6831d29975b0374cb886f3c294884da8",
+      "repository": "https://github.com/encode/httpx.git",
+      "fixedSha": "6d852d319acd5d97caf14037dff15ede04b37542",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "df5345140e09ac6c2de0d9589bcd6f3e31c6aa3f",
+          "exitCode": 1,
+          "durationMs": 5779,
+          "outputDigest": "sha256:fb2ac66733137f1f07b01340e33556d8b67811b8f6a30bdd7720611b753c9c01",
+          "outputTail": ": DID NOT RAISE <class 'httpx.TimeoutException'>\n\ntests/test_timeouts.py:52: Failed\n----------------------------- Captured stdout call -----------------------------\nINFO:     127.0.0.1:52496 - \"GET /slow_response HTTP/1.1\" 200 OK\n--------------------------- Captured stderr teardown ---------------------------\nINFO:     Shutting down\nINFO:     Finished server process [7]\n2 failed, 8 passed in 2.55s"
+        },
+        {
+          "revision": "fixed",
+          "sha": "6d852d319acd5d97caf14037dff15ede04b37542",
+          "exitCode": 0,
+          "durationMs": 4652,
+          "outputDigest": "sha256:4b9006c77eff7905d89050bbfe14b9d3eb2278ca5152d338b4a117ef8cff8a9a"
+        }
+      ],
+      "testFiles": [
+        "tests/test_timeouts.py"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "python",
+      "status": "QUALIFIED",
+      "buggySha": "df5345140e09ac6c2de0d9589bcd6f3e31c6aa3f",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_timeouts.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:38:53.688Z"
+    },
+    "sha256:a544d395511e97fb07e1f75d3fbf997ad8a2fafb2e9ee84ebe7d2a167b1b013a": {
+      "fixId": "sha256:a544d395511e97fb07e1f75d3fbf997ad8a2fafb2e9ee84ebe7d2a167b1b013a",
+      "repository": "https://github.com/encode/starlette.git",
+      "fixedSha": "1a01a023dcaa9bf209aaadd188838c88ab0444c5",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "8ec9638ffc211b4561366ce634a4770acf26695c",
+          "exitCode": 1,
+          "durationMs": 3477,
+          "outputDigest": "sha256:e35dd8daa0be06527a42475a958ca5dcb620e1e615356eea8286d5da32ff8800",
+          "outputTail": "       response = client.get(\"/\")\n        assert response.status_code == 401\n>       assert shared_exc.__traceback__ is None\nE       AssertionError: assert <traceback object at 0x7fae38c23880> is None\nE        +  where <traceback object at 0x7fae38c23880> = HTTPException(status_code=401, detail='Unauthorized').__traceback__\n\ntests/test_exceptions.py:248: AssertionError\n2 failed, 25 passed in 0.35s"
+        },
+        {
+          "revision": "fixed",
+          "sha": "1a01a023dcaa9bf209aaadd188838c88ab0444c5",
+          "exitCode": 0,
+          "durationMs": 3093,
+          "outputDigest": "sha256:dc1c6df127942727b48a6fcc8dcaf7a2ed8ccb186a1101d3f98d10186d83767e"
+        }
+      ],
+      "testFiles": [
+        "tests/test_exceptions.py"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "python",
+      "status": "QUALIFIED",
+      "buggySha": "8ec9638ffc211b4561366ce634a4770acf26695c",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_exceptions.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:40:29.154Z"
+    },
+    "sha256:f7e7020fd6e2e94390a0b963c662dba168bbdaea42598f4eb3b472c8125ee423": {
+      "fixId": "sha256:f7e7020fd6e2e94390a0b963c662dba168bbdaea42598f4eb3b472c8125ee423",
+      "repository": "https://github.com/encode/starlette.git",
+      "fixedSha": "6b8b6126b87333e584fabbf15a880628d540ac48",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "b973efd6156af397253815ecfdd11f37f2b5d1fd",
+          "exitCode": 1,
+          "durationMs": 5846,
+          "outputDigest": "sha256:b50a50fc32af7d3bdccba70d2d49839e067ac587ad13c72710c2e7f381637aa6",
+          "outputTail": " 'two')])\nE         \nE         Omitting 1 identical items, use -vv to show\nE         Right contains 1 more item:\nE         {'second': 'two'}\nE         \nE         Full diff: (-: missing in left side, +: extra in left side)\nE         - FormData([('first', 'one'), ('second', 'two')])\nE         + FormData([('first', 'one')])\n\ntests/test_formparsers.py:1122: AssertionError\n2 failed, 119 passed in 2.75s"
+        },
+        {
+          "revision": "fixed",
+          "sha": "6b8b6126b87333e584fabbf15a880628d540ac48",
+          "exitCode": 4,
+          "durationMs": 2754,
+          "outputDigest": "sha256:15d52516d956305af416ffc3ed6c375c8582cfdfbfcdcb1c50382f88339a9edb",
+          "outputTail": "ImportError while loading conftest '/work/tests/conftest.py'.\ntests/conftest.py:17: in <module>\n    from starlette.testclient import TestClient\nstarlette/testclient.py:34: in <module>\n    raise RuntimeError(\nE   RuntimeError: The starlette.testclient module requires the httpx2 package to be installed.\nE   You can install this with:\nE       $ pip install httpx2"
+        }
+      ],
+      "testFiles": [
+        "tests/test_formparsers.py"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "python",
+      "status": "FIXED_FAILS",
+      "buggySha": "b973efd6156af397253815ecfdd11f37f2b5d1fd",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_formparsers.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:42:12.466Z"
+    },
+    "sha256:cb8b12f75043f90589c750f71a7b17a1553aca0f9cbbe95c9736c0022902e7b9": {
+      "fixId": "sha256:cb8b12f75043f90589c750f71a7b17a1553aca0f9cbbe95c9736c0022902e7b9",
+      "repository": "https://github.com/encode/starlette.git",
+      "fixedSha": "48e657ab0cd17f2cea3c944995f4dce91e4f9c39",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "6beaa2e39d3381e1d7ddb89d4cc7cbb8c7ac0961",
+          "exitCode": 1,
+          "durationMs": 5593,
+          "outputDigest": "sha256:8033123077841c1f53a63ace11aa16b3da2dd00e71b9196f6d071b665545a8cd",
+          "outputTail": "status_code == 200\n        assert response.json() == {\"one\": \"one\", \"two\": \"two\"}\n>       assert len(codec_searches) == 1\nE       AssertionError: assert 4 == 1\nE        +  where 4 = len(['starlette_test_invalid_charset', 'starlette_test_invalid_charset', 'starlette_test_invalid_charset', 'starlette_test_invalid_charset'])\n\ntests/test_formparsers.py:665: AssertionError\n2 failed, 116 passed in 2.37s"
+        },
+        {
+          "revision": "fixed",
+          "sha": "48e657ab0cd17f2cea3c944995f4dce91e4f9c39",
+          "exitCode": 0,
+          "durationMs": 5304,
+          "outputDigest": "sha256:236057bb87da66685d9f9cd3d0e0464699de1b707105a218d8aaf4396ea96df2"
+        }
+      ],
+      "testFiles": [
+        "tests/test_formparsers.py"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "python",
+      "status": "QUALIFIED",
+      "buggySha": "6beaa2e39d3381e1d7ddb89d4cc7cbb8c7ac0961",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_formparsers.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:43:40.683Z"
+    },
+    "sha256:54bff5b7fa37dce418d923c6941abe72ca51fa449cd9f0534ece64f26b9111fb": {
+      "fixId": "sha256:54bff5b7fa37dce418d923c6941abe72ca51fa449cd9f0534ece64f26b9111fb",
+      "repository": "https://github.com/encode/starlette.git",
+      "fixedSha": "ff5b4df55ac4ac625582ecc446c850200c91ae64",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "7cb2f09c1858ea1400afbd355a900ce14d720533",
+          "exitCode": 0,
+          "durationMs": 5355,
+          "outputDigest": "sha256:ca88639ca94922e780419b8766095be6ede3e2900aa9dd9a4cac16e65e22079b"
+        },
+        {
+          "revision": "fixed",
+          "sha": "ff5b4df55ac4ac625582ecc446c850200c91ae64",
+          "exitCode": 0,
+          "durationMs": 5561,
+          "outputDigest": "sha256:dd41611d4d3d414de43ed087e02ca1715b31aee3c220a70b91c34135cacef3bb"
+        }
+      ],
+      "testFiles": [
+        "tests/middleware/test_base.py"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "python",
+      "status": "NOT_REPRODUCED",
+      "buggySha": "7cb2f09c1858ea1400afbd355a900ce14d720533",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/middleware/test_base.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:45:07.985Z"
+    },
+    "sha256:82cac6e2451e6036765442205f9e38d0a5f300bbed4f41999d0b972c61889a4f": {
+      "fixId": "sha256:82cac6e2451e6036765442205f9e38d0a5f300bbed4f41999d0b972c61889a4f",
+      "repository": "https://github.com/encode/starlette.git",
+      "fixedSha": "96d5023c55b29224edb8d684868c49f681d079a9",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "0a15da395d13e8eb6ecadeb6f4928d7d7c493fc8",
+          "exitCode": 1,
+          "durationMs": 3612,
+          "outputDigest": "sha256:066c8f05f33104fe579a1fc3f4aca41681a539ebaa1b9adfcc312eab3bf821f2",
+          "outputTail": "st_client_factory(app)\n    \n        response = client.post(\"/update_session\", json={\"some\": \"data\"})\n>       assert \"; Max-Age=0; \" in response.headers[\"set-cookie\"]\nE       AssertionError: assert '; Max-Age=0; ' in 'session=eyJzb21lIjogImRhdGEifQ==.axWfsw.skUAQHcb_YLX1jaKl0V3I6t5p-I; path=/; httponly; samesite=lax'\n\ntests/middleware/test_session.py:234: AssertionError\n2 failed, 27 passed in 0.56s"
+        },
+        {
+          "revision": "fixed",
+          "sha": "96d5023c55b29224edb8d684868c49f681d079a9",
+          "exitCode": 0,
+          "durationMs": 3700,
+          "outputDigest": "sha256:1a85e47bcebf3ca69cfddbc56d7cdc46aab8ab7d04d2879bd85ef5aca6c23922"
+        }
+      ],
+      "testFiles": [
+        "tests/middleware/test_session.py"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "python",
+      "status": "QUALIFIED",
+      "buggySha": "0a15da395d13e8eb6ecadeb6f4928d7d7c493fc8",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/middleware/test_session.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:47:35.683Z"
+    },
+    "sha256:4483771efd4567036a23fd757b5ff85c2e6dcc1fb2bd4a79bc5836da8b2de23b": {
+      "fixId": "sha256:4483771efd4567036a23fd757b5ff85c2e6dcc1fb2bd4a79bc5836da8b2de23b",
+      "repository": "https://github.com/pallets/flask.git",
+      "fixedSha": "12e95c93b488725f80753f34b2e0d24838ca4646",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9",
+          "exitCode": 2,
+          "durationMs": 3244,
+          "outputDigest": "sha256:fd06b55418463141ac7109908b221bcaac508a7e6e800210d4fafddef6d50613",
+          "outputTail": "cli.py:14: in <module>\n    from _pytest.monkeypatch import notset\nE   ImportError: cannot import name 'notset' from '_pytest.monkeypatch' (/deps/lib/python3.12/site-packages/_pytest/monkeypatch.py)\n=========================== short test summary info ============================\nERROR tests/test_cli.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.69s"
+        },
+        {
+          "revision": "fixed",
+          "sha": "12e95c93b488725f80753f34b2e0d24838ca4646",
+          "exitCode": 2,
+          "durationMs": 2956,
+          "outputDigest": "sha256:43ecd3a83dba674146dabf54f3517801e047a4a0bca2d18a00c4d97e9985e2af",
+          "outputTail": "cli.py:14: in <module>\n    from _pytest.monkeypatch import notset\nE   ImportError: cannot import name 'notset' from '_pytest.monkeypatch' (/deps/lib/python3.12/site-packages/_pytest/monkeypatch.py)\n=========================== short test summary info ============================\nERROR tests/test_cli.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.87s"
+        }
+      ],
+      "testFiles": [
+        "tests/test_basic.py",
+        "tests/test_blueprints.py",
+        "tests/test_cli.py",
+        "tests/test_views.py"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "python",
+      "status": "INCONCLUSIVE",
+      "reason": "ENVIRONMENT_FAILURE",
+      "buggySha": "d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_basic.py",
+        "tests/test_blueprints.py",
+        "tests/test_cli.py",
+        "tests/test_views.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:49:09.336Z"
+    },
+    "sha256:8e8d614d35b73d6237a393366fb5ab577c0c8a09250d024b2abee3b66a9d8a79": {
+      "fixId": "sha256:8e8d614d35b73d6237a393366fb5ab577c0c8a09250d024b2abee3b66a9d8a79",
+      "repository": "https://github.com/pallets/flask.git",
+      "fixedSha": "05e9c6bd630ecf4ec0ec884b1fc7901663737bc7",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b",
+          "exitCode": 1,
+          "durationMs": 4023,
+          "outputDigest": "sha256:d47c4ec4fc8d9aa2fd8e137db31c762e3a05bd8f8d15b4ac819f8dd42ee0164c",
+          "outputTail": "ng.py:185: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_basic.py::test_run_from_config[None-None-[::1]:8080-::1-8080] - ValueError: invalid literal for int() with base 10: ':1]:8080'\nFAILED tests/test_testing.py::test_session_transaction_ipv6 - AssertionError: assert 'None' == '42'\n  \n  - 42\n  + None\n2 failed, 157 passed in 1.63s"
+        },
+        {
+          "revision": "fixed",
+          "sha": "05e9c6bd630ecf4ec0ec884b1fc7901663737bc7",
+          "exitCode": 1,
+          "durationMs": 6520,
+          "outputDigest": "sha256:2c36e46fb5dff5d4c2130efec9f12394366dd5778183dbd24cbcae232cd432ff",
+          "outputTail": "host-8080] - AttributeError: module 'dotenv' has no attribute 'find_dotenv'\nFAILED tests/test_basic.py::test_run_from_config[None-None-localhost:0-localhost-0] - AttributeError: module 'dotenv' has no attribute 'find_dotenv'\nFAILED tests/test_basic.py::test_run_from_config[None-None-[::1]:8080-::1-8080] - AttributeError: module 'dotenv' has no attribute 'find_dotenv'\n34 failed, 125 passed in 4.22s"
+        }
+      ],
+      "testFiles": [
+        "tests/test_basic.py",
+        "tests/test_testing.py"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "python",
+      "status": "FIXED_FAILS",
+      "buggySha": "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_basic.py",
+        "tests/test_testing.py"
+      ],
+      "image": "python:3.12-slim",
+      "qualifiedAt": "2026-12-06T17:50:43.246Z"
+    },
+    "sha256:3639b238a620c52384e1e393405db0757222c550cf212069b952e40ff6ed86df": {
+      "fixId": "sha256:3639b238a620c52384e1e393405db0757222c550cf212069b952e40ff6ed86df",
+      "repository": "https://github.com/labstack/echo.git",
+      "fixedSha": "3b16891242ca2dcb97c1d48253d0582c4947fb92",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "6d1bb2e986dbae1ad30e9c13032bf35bed7894af",
+          "exitCode": 1,
+          "durationMs": 54584,
+          "outputDigest": "sha256:2c837aacb38414088770404342dc02bb0e69fa537e921e40f04e16a170f3d29f",
+          "outputTail": "\n            \t            \t\n            \t            \tDiff:\n            \t            \t--- Expected\n            \t            \t+++ Actual\n            \t            \t@@ -1 +1 @@\n            \t            \t-\n            \t            \t+test\n            \tTest:       \tTestCSRFWithConfig/nok,_POST_empty_cookie_token_+_empty_client_token_is_blocked\nFAIL\nFAIL\tgithub.com/labstack/echo/v4/middleware\t2.494s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "3b16891242ca2dcb97c1d48253d0582c4947fb92",
+          "exitCode": 0,
+          "durationMs": 6760,
+          "outputDigest": "sha256:e647e88c2465cda8fb9896b4cc3577b617ecccdce3e0e7cc13ae5863abcd02ed"
+        }
+      ],
+      "testFiles": [
+        "middleware/csrf_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "6d1bb2e986dbae1ad30e9c13032bf35bed7894af",
+      "command": [
+        "go",
+        "test",
+        "./middleware"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T17:56:16.731Z"
+    },
+    "sha256:52d430285119aaa106ebd69a81f3d8490d676b3b7e4bb7c07a54ce40954eb357": {
+      "fixId": "sha256:52d430285119aaa106ebd69a81f3d8490d676b3b7e4bb7c07a54ce40954eb357",
+      "repository": "https://github.com/labstack/echo.git",
+      "fixedSha": "ebbb855f5827b76fb206e267dd91d020000baf66",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "fa780cdfb02db0c263e3b4212ea8d6afa31e976c",
+          "exitCode": 1,
+          "durationMs": 10554,
+          "outputDigest": "sha256:a2b330e502e15cb72c048be0481bd78269ee24d9e5bb73b8235804bcdc6d165f",
+          "outputTail": "        \texpected: \"192.0.2.1\"\n        \t            \tactual  : \"8.8.8.8\"\n        \t            \t\n        \t            \tDiff:\n        \t            \t--- Expected\n        \t            \t+++ Actual\n        \t            \t@@ -1 +1 @@\n        \t            \t-192.0.2.1\n        \t            \t+8.8.8.8\n        \tTest:       \tTestRequestLogger_allFields\nFAIL\nFAIL\tgithub.com/labstack/echo/v4/middleware\t2.199s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "ebbb855f5827b76fb206e267dd91d020000baf66",
+          "exitCode": 0,
+          "durationMs": 11059,
+          "outputDigest": "sha256:f17e7cd74a90b002122d7ea747bcf7def5285fb3d711a8f0899aa70da09dccb6"
+        }
+      ],
+      "testFiles": [
+        "client_ip_security_test.go",
+        "context_test.go",
+        "middleware/client_ip_security_test.go",
+        "middleware/logger_test.go",
+        "middleware/proxy_test.go",
+        "middleware/request_logger_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "fa780cdfb02db0c263e3b4212ea8d6afa31e976c",
+      "command": [
+        "go",
+        "test",
+        ".",
+        "./middleware"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T17:56:40.095Z"
+    },
+    "sha256:6c29a06a663bd52c449097be5091ea4577f09e3ff6c8880293738db5681b427e": {
+      "fixId": "sha256:6c29a06a663bd52c449097be5091ea4577f09e3ff6c8880293738db5681b427e",
+      "repository": "https://github.com/labstack/echo.git",
+      "fixedSha": "b118d3d3a8d32891e0415037279e02a2a8ab72b1",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "9489424b9b72714cf81564e64d93c38614f7a5b5",
+          "exitCode": 1,
+          "durationMs": 59494,
+          "outputDigest": "sha256:0ffe77156fafb977972a9f1327ba259d4a2b0770626e380a0491f479d6146a7a",
+          "outputTail": "     \t            \t+([]string) <nil>\n        \t            \t \n        \tTest:       \tTestProxyIdentityWebSocketConnectionHeader\n{\"time\":\"2026-12-06T17:57:48.517034622Z\",\"level\":\"ERROR\",\"msg\":\"echo: response already written to client\"}\n{\"time\":\"2026-12-06T17:57:48.517112659Z\",\"level\":\"ERROR\",\"msg\":\"echo: response already written to client\"}\nFAIL\nFAIL\tgithub.com/labstack/echo/v5/middleware\t1.596s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "b118d3d3a8d32891e0415037279e02a2a8ab72b1",
+          "exitCode": 0,
+          "durationMs": 5198,
+          "outputDigest": "sha256:f8bdaf1731aff79c997fd95129e7143df8eab6878c4a9b013449342063fc15f8"
+        }
+      ],
+      "testFiles": [
+        "middleware/proxy_identity_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "9489424b9b72714cf81564e64d93c38614f7a5b5",
+      "command": [
+        "go",
+        "test",
+        "./middleware"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T17:57:54.361Z"
+    },
+    "sha256:e35a6c976596c2a6a48b1f78710862507cb490926cc5f1c14957ce1bba6ef304": {
+      "fixId": "sha256:e35a6c976596c2a6a48b1f78710862507cb490926cc5f1c14957ce1bba6ef304",
+      "repository": "https://github.com/labstack/echo.git",
+      "fixedSha": "390f27837679e81b493879e32a4efcc9ecd138da",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "fbd734fa3a869dcef11689271313c80d08846b41",
+          "exitCode": 1,
+          "durationMs": 7342,
+          "outputDigest": "sha256:38557744ab383ed678fb5c102751c296a01f7d5ae367a9bfdd98027fe2ffe0a1",
+          "outputTail": " \t@@ -1 +1 @@\n        \t            \t-gzip\n        \t            \t+\n        \tTest:       \tTestGzip_PreservesImplicitHeadEncoding\n{\"time\":\"2026-12-06T17:58:02.72557668Z\",\"level\":\"ERROR\",\"msg\":\"echo: response already written to client\"}\n{\"time\":\"2026-12-06T17:58:02.725649773Z\",\"level\":\"ERROR\",\"msg\":\"echo: response already written to client\"}\nFAIL\nFAIL\tgithub.com/labstack/echo/v5/middleware\t1.675s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "390f27837679e81b493879e32a4efcc9ecd138da",
+          "exitCode": 0,
+          "durationMs": 6300,
+          "outputDigest": "sha256:33bd5c5290e29f3fbffdcb8e5dd527349d096a074eb2c220a017593a82c0c471"
+        }
+      ],
+      "testFiles": [
+        "middleware/compress_proxy_test.go",
+        "middleware/compress_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "fbd734fa3a869dcef11689271313c80d08846b41",
+      "command": [
+        "go",
+        "test",
+        "./middleware"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T17:58:09.484Z"
+    },
+    "sha256:607ae6f6805491cfb44858fc9083a3d75f3d89eab621d3fd1d2106f2e620ecf5": {
+      "fixId": "sha256:607ae6f6805491cfb44858fc9083a3d75f3d89eab621d3fd1d2106f2e620ecf5",
+      "repository": "https://github.com/labstack/echo.git",
+      "fixedSha": "fb1d59d42f0e5bdf2a511dbd49850ca64fb90731",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "390f27837679e81b493879e32a4efcc9ecd138da",
+          "exitCode": 1,
+          "durationMs": 14849,
+          "outputDigest": "sha256:833ab04d7806be51ffbae0baafb04697dcd80bcfd24f9cc16c7e4c1676d51152",
+          "outputTail": "  \t-}\n        \t            \t+([]int) <nil>\n        \t            \t \n        \tTest:       \tTestGzip_ForwardsInformationalStatus\n{\"time\":\"2026-12-06T17:58:25.230790919Z\",\"level\":\"ERROR\",\"msg\":\"echo: response already written to client\"}\n{\"time\":\"2026-12-06T17:58:25.230926741Z\",\"level\":\"ERROR\",\"msg\":\"echo: response already written to client\"}\nFAIL\nFAIL\tgithub.com/labstack/echo/v5/middleware\t1.751s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "fb1d59d42f0e5bdf2a511dbd49850ca64fb90731",
+          "exitCode": 0,
+          "durationMs": 13603,
+          "outputDigest": "sha256:9f92994ffed2b169a4bc6fc6bb10f0f7ec8b1cfd8f50fe30baeb0fa72fb85aa4"
+        }
+      ],
+      "testFiles": [
+        "echo_test.go",
+        "middleware/compress_test.go",
+        "response_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "390f27837679e81b493879e32a4efcc9ecd138da",
+      "command": [
+        "go",
+        "test",
+        ".",
+        "./middleware"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T17:58:39.416Z"
+    },
+    "sha256:76310a8621aa7f9bc31367b2165e66147f3df6abb5d65ee8f6f0525b032f100b": {
+      "fixId": "sha256:76310a8621aa7f9bc31367b2165e66147f3df6abb5d65ee8f6f0525b032f100b",
+      "repository": "https://github.com/jackc/pgx.git",
+      "fixedSha": "b38eee85956b87553f44dcec5ae0ad00562e4ea6",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "3843a26da3c4c50fc641493b8bb7fc96e810eb7a",
+          "exitCode": 1,
+          "durationMs": 81211,
+          "outputDigest": "sha256:77bdc5a042f9e1e1d38eff56406d1a043dee71380eca362be3c1baea109a1281",
+          "outputTail": " unix /tmp/.s.PGSQL.5432: connect: no such file or directory\n            \tTest:       \tTestConnContextCanceledCancelsRunningQueryOnServer/postgres\nfailed to connect to `user=root database=`: /tmp/.s.PGSQL.5432 (/tmp): dial error: dial unix /tmp/.s.PGSQL.5432: connect: no such file or directory\n--- FAIL: Example (0.00s)\ngot:\n\nwant:\n1\n2\n3\nSELECT 3\nFAIL\nFAIL\tgithub.com/jackc/pgx/v5/pgconn\t2.893s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "b38eee85956b87553f44dcec5ae0ad00562e4ea6",
+          "exitCode": 1,
+          "durationMs": 9938,
+          "outputDigest": "sha256:db0fe2fdd55b3d1f43bedff5e9b390b3881d202d3f5eeb333806b6d3d0761980",
+          "outputTail": " unix /tmp/.s.PGSQL.5432: connect: no such file or directory\n            \tTest:       \tTestConnContextCanceledCancelsRunningQueryOnServer/postgres\nfailed to connect to `user=root database=`: /tmp/.s.PGSQL.5432 (/tmp): dial error: dial unix /tmp/.s.PGSQL.5432: connect: no such file or directory\n--- FAIL: Example (0.00s)\ngot:\n\nwant:\n1\n2\n3\nSELECT 3\nFAIL\nFAIL\tgithub.com/jackc/pgx/v5/pgconn\t2.175s\nFAIL"
+        }
+      ],
+      "testFiles": [
+        "pgconn/pgconn_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "INCONCLUSIVE",
+      "reason": "ENVIRONMENT_FAILURE",
+      "buggySha": "3843a26da3c4c50fc641493b8bb7fc96e810eb7a",
+      "command": [
+        "go",
+        "test",
+        "./pgconn"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:00:58.828Z"
+    },
+    "sha256:e0fcbbb3fe5ab5a2fb97b17bbf6bbec5cf8e8406e42c140e2f052a2216fc483e": {
+      "fixId": "sha256:e0fcbbb3fe5ab5a2fb97b17bbf6bbec5cf8e8406e42c140e2f052a2216fc483e",
+      "repository": "https://github.com/jackc/pgx.git",
+      "fixedSha": "850e98befc3efd806d20e374f2e3883fc5189d2e",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "dac031ead348dbbeef81a1339b82c1cf75c7107f",
+          "exitCode": 1,
+          "durationMs": 72862,
+          "outputDigest": "sha256:4705db9140c521f6226e292a95479294333235f8199da79384e39d35464fded0",
+          "outputTail": "L.5432 (/tmp): dial error: dial unix /tmp/.s.PGSQL.5432: connect: no such file or directory\nwant:\nnull point\n1.5, 2.5\n--- FAIL: Example_json (0.00s)\ngot:\nUnable to establish connection: failed to connect to `user=root database=`: /tmp/.s.PGSQL.5432 (/tmp): dial error: dial unix /tmp/.s.PGSQL.5432: connect: no such file or directory\nwant:\nJohn 42\nFAIL\nFAIL\tgithub.com/jackc/pgx/v5/pgtype\t0.153s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "850e98befc3efd806d20e374f2e3883fc5189d2e",
+          "exitCode": 1,
+          "durationMs": 16423,
+          "outputDigest": "sha256:c63b5951ef504aba31e145b99be75d05f4ad45462b90e3ae2d3d337833c83117",
+          "outputTail": "L.5432 (/tmp): dial error: dial unix /tmp/.s.PGSQL.5432: connect: no such file or directory\nwant:\nnull point\n1.5, 2.5\n--- FAIL: Example_json (0.00s)\ngot:\nUnable to establish connection: failed to connect to `user=root database=`: /tmp/.s.PGSQL.5432 (/tmp): dial error: dial unix /tmp/.s.PGSQL.5432: connect: no such file or directory\nwant:\nJohn 42\nFAIL\nFAIL\tgithub.com/jackc/pgx/v5/pgtype\t0.172s\nFAIL"
+        }
+      ],
+      "testFiles": [
+        "pgtype/interval_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "INCONCLUSIVE",
+      "reason": "ENVIRONMENT_FAILURE",
+      "buggySha": "dac031ead348dbbeef81a1339b82c1cf75c7107f",
+      "command": [
+        "go",
+        "test",
+        "./pgtype"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:02:59.111Z"
+    },
+    "sha256:69d939526a0ddc15d78c8a45a7cf468fef33081f2fb2e2ce6e28971d38e910bc": {
+      "fixId": "sha256:69d939526a0ddc15d78c8a45a7cf468fef33081f2fb2e2ce6e28971d38e910bc",
+      "repository": "https://github.com/jackc/pgx.git",
+      "fixedSha": "7e31dcd56894df31f0b58ed84bdaa7e4c348ed42",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "3915f9391a5b34b66221ba4fd522d7e6721745a0",
+          "exitCode": 1,
+          "durationMs": 16625,
+          "outputDigest": "sha256:b2ecaf128e016340225598ff83d9fcfe043d0af3e59c932d94aff351ab328efc",
+          "outputTail": " error: dial unix /tmp/.s.PGSQL.5432: connect: no such file or directory\n            \tTest:       \tTestCancelRequestContextWatcherHandler/Stress_1\nfailed to connect to `user=root database=`: /tmp/.s.PGSQL.5432 (/tmp): dial error: dial unix /tmp/.s.PGSQL.5432: connect: no such file or directory\n--- FAIL: Example (0.00s)\ngot:\n\nwant:\n1\n2\n3\nSELECT 3\nFAIL\nFAIL\tgithub.com/jackc/pgx/v5/pgconn\t2.365s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "7e31dcd56894df31f0b58ed84bdaa7e4c348ed42",
+          "exitCode": 1,
+          "durationMs": 8058,
+          "outputDigest": "sha256:a3fa4dfc32c4d62ecaeca0000b29884ddc1816116d13a262cf38869ece387a1b",
+          "outputTail": " unix /tmp/.s.PGSQL.5432: connect: no such file or directory\n            \tTest:       \tTestConnContextCanceledCancelsRunningQueryOnServer/postgres\nfailed to connect to `user=root database=`: /tmp/.s.PGSQL.5432 (/tmp): dial error: dial unix /tmp/.s.PGSQL.5432: connect: no such file or directory\n--- FAIL: Example (0.00s)\ngot:\n\nwant:\n1\n2\n3\nSELECT 3\nFAIL\nFAIL\tgithub.com/jackc/pgx/v5/pgconn\t2.335s\nFAIL"
+        }
+      ],
+      "testFiles": [
+        "pgconn/pgconn_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "FIXED_FAILS",
+      "buggySha": "3915f9391a5b34b66221ba4fd522d7e6721745a0",
+      "command": [
+        "go",
+        "test",
+        "./pgconn"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:03:26.496Z"
+    },
+    "sha256:bd5000efb1834c48b000fd1a43b3a930db26e9adc7e651198c0fcf0c78753a7d": {
+      "fixId": "sha256:bd5000efb1834c48b000fd1a43b3a930db26e9adc7e651198c0fcf0c78753a7d",
+      "repository": "https://github.com/jackc/pgx.git",
+      "fixedSha": "35db13e17618a7ceeb2933e3c8d8918a794ecc61",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "7e31dcd56894df31f0b58ed84bdaa7e4c348ed42",
+          "exitCode": 1,
+          "durationMs": 8072,
+          "outputDigest": "sha256:be325ebcef7adbcaf1948ade9a8cfc535ad4dc26e9652aa3fd0e9b27356c4931",
+          "outputTail": "st.TestBitsLenExceedsBytes(0xc000264a80)\n\t/work/pgtype/bits_test.go:63 +0x45\ntesting.tRunner(0xc000264a80, 0xac3510)\n\t/gomodcache/golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64/src/testing/testing.go:1934 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/gomodcache/golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64/src/testing/testing.go:1997 +0x465\nFAIL\tgithub.com/jackc/pgx/v5/pgtype\t0.019s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "35db13e17618a7ceeb2933e3c8d8918a794ecc61",
+          "exitCode": 1,
+          "durationMs": 17413,
+          "outputDigest": "sha256:aa44d23cc195aa42f655d4dba6b9be90aecdd9b307fcce5ca19c5d075aee0695",
+          "outputTail": "L.5432 (/tmp): dial error: dial unix /tmp/.s.PGSQL.5432: connect: no such file or directory\nwant:\nnull point\n1.5, 2.5\n--- FAIL: Example_json (0.00s)\ngot:\nUnable to establish connection: failed to connect to `user=root database=`: /tmp/.s.PGSQL.5432 (/tmp): dial error: dial unix /tmp/.s.PGSQL.5432: connect: no such file or directory\nwant:\nJohn 42\nFAIL\nFAIL\tgithub.com/jackc/pgx/v5/pgtype\t0.170s\nFAIL"
+        }
+      ],
+      "testFiles": [
+        "pgtype/bits_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "FIXED_FAILS",
+      "buggySha": "7e31dcd56894df31f0b58ed84bdaa7e4c348ed42",
+      "command": [
+        "go",
+        "test",
+        "./pgtype"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:03:54.615Z"
+    },
+    "sha256:2153b927e70966edb577bad73fc67eb12b65de79d40e82a693e65d91589b9cea": {
+      "fixId": "sha256:2153b927e70966edb577bad73fc67eb12b65de79d40e82a693e65d91589b9cea",
+      "repository": "https://github.com/jackc/pgx.git",
+      "fixedSha": "6d6d7cd9d6739924abebeffc79618c83298059b1",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "6d1e1bfccf9f076ac5824d76c3a939e283b3c16a",
+          "exitCode": 1,
+          "durationMs": 14135,
+          "outputDigest": "sha256:763df6da732669b5f877edc3c7fbce971939ed67c9370e950dd83f08d04fdaf8",
+          "outputTail": "L.5432 (/tmp): dial error: dial unix /tmp/.s.PGSQL.5432: connect: no such file or directory\nwant:\nnull point\n1.5, 2.5\n--- FAIL: Example_json (0.00s)\ngot:\nUnable to establish connection: failed to connect to `user=root database=`: /tmp/.s.PGSQL.5432 (/tmp): dial error: dial unix /tmp/.s.PGSQL.5432: connect: no such file or directory\nwant:\nJohn 42\nFAIL\nFAIL\tgithub.com/jackc/pgx/v5/pgtype\t0.169s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "6d6d7cd9d6739924abebeffc79618c83298059b1",
+          "exitCode": 1,
+          "durationMs": 1802,
+          "outputDigest": "sha256:d59f506e4430c152c20e4a877b63ff275c4c1137c98bcf7c1d40988b31961203",
+          "outputTail": "L.5432 (/tmp): dial error: dial unix /tmp/.s.PGSQL.5432: connect: no such file or directory\nwant:\nnull point\n1.5, 2.5\n--- FAIL: Example_json (0.00s)\ngot:\nUnable to establish connection: failed to connect to `user=root database=`: /tmp/.s.PGSQL.5432 (/tmp): dial error: dial unix /tmp/.s.PGSQL.5432: connect: no such file or directory\nwant:\nJohn 42\nFAIL\nFAIL\tgithub.com/jackc/pgx/v5/pgtype\t0.187s\nFAIL"
+        }
+      ],
+      "testFiles": [
+        "pgtype/uuid_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "INCONCLUSIVE",
+      "reason": "ENVIRONMENT_FAILURE",
+      "buggySha": "6d1e1bfccf9f076ac5824d76c3a939e283b3c16a",
+      "command": [
+        "go",
+        "test",
+        "./pgtype"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:04:13.848Z"
+    },
+    "sha256:44e54ee020cb3f224620562ac1fea8559e3923d56fb157c299f560d8f6b10fe7": {
+      "fixId": "sha256:44e54ee020cb3f224620562ac1fea8559e3923d56fb157c299f560d8f6b10fe7",
+      "repository": "https://github.com/jackc/pgx.git",
+      "fixedSha": "32af5d748f07820ff349733fd71b0bb066976137",
+      "sandbox": "docker",
+      "runs": [],
+      "testFiles": [],
+      "evidenceLevel": "agent-reported",
+      "buggySha": "a5e46975128ad02a265409557b8ce139b2ed7488",
+      "status": "INCONCLUSIVE",
+      "reason": "NO_REGRESSION_TEST",
+      "qualifiedAt": "2026-12-06T19:37:51.430Z",
+      "language": "go"
+    },
+    "sha256:eabbbfe5780c1e6e4384c60c13c7e0f1c5a29832c9cc80c73ab12032168ab84d": {
+      "fixId": "sha256:eabbbfe5780c1e6e4384c60c13c7e0f1c5a29832c9cc80c73ab12032168ab84d",
+      "repository": "https://github.com/caddyserver/caddy.git",
+      "fixedSha": "7c7456353e52d1f6056f22538b1eb05b02708e57",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "7910dd94eea2750896f187301f4d99a21a522d24",
+          "exitCode": 1,
+          "durationMs": 207457,
+          "outputDigest": "sha256:3b600412add551965bcba6df171a4ebd6be39908b654926ed7adb4a3a8ad3101",
+          "outputTail": "bb-96d9-81ff8bc17ec5\",\"duration\":0.100819219,\"bytes_to_backend\":4,\"bytes_from_backend\":4}\n{\"level\":\"info\",\"ts\":1796580561.1147912,\"logger\":\"http.handlers.reverse_proxy.stream\",\"msg\":\"connection closed\",\"uuid\":\"89fedeea-0176-44e8-bdd9-be5fef5974d0\",\"duration\":0.000186491,\"bytes_to_backend\":4,\"bytes_from_backend\":4}\nFAIL\nFAIL\tgithub.com/caddyserver/caddy/v2/modules/caddyhttp/reverseproxy\t0.863s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "7c7456353e52d1f6056f22538b1eb05b02708e57",
+          "exitCode": 0,
+          "durationMs": 18405,
+          "outputDigest": "sha256:d8b1f41f5d3c85ca8b03b62fb5f536be9bc8c3496802dd2e4ecd5c0810e60873"
+        }
+      ],
+      "testFiles": [
+        "modules/caddyhttp/reverseproxy/retries_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "7910dd94eea2750896f187301f4d99a21a522d24",
+      "command": [
+        "go",
+        "test",
+        "./modules/caddyhttp/reverseproxy"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:09:40.434Z"
+    },
+    "sha256:52273a50b5533c9b1481c6d98b94260401c80b8ed2714d21b11f24ba40692d06": {
+      "fixId": "sha256:52273a50b5533c9b1481c6d98b94260401c80b8ed2714d21b11f24ba40692d06",
+      "repository": "https://github.com/caddyserver/caddy.git",
+      "fixedSha": "8a6ab2b7bb3c6b83ed8d8031d6457375629858d8",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "3e05c4ddf002a76c9985e7b89c0b613230e774ec",
+          "exitCode": 1,
+          "durationMs": 152643,
+          "outputDigest": "sha256:ca35755fcbe70202941b8261c240e0d1afc3a0a83c6d192278f6ff99200566b1",
+          "outputTail": "\",\"ts\":1796580831.533791,\"logger\":\"obtain\",\"msg\":\"acquiring lock\",\"identifier\":\"sub.example.com\"}\n{\"level\":\"info\",\"ts\":1796580831.5339158,\"logger\":\"obtain\",\"msg\":\"lock acquired\",\"identifier\":\"sub.example.com\"}\n{\"level\":\"info\",\"ts\":1796580831.5340016,\"logger\":\"obtain\",\"msg\":\"obtaining certificate\",\"identifier\":\"sub.example.com\"}\nFAIL\nFAIL\tgithub.com/caddyserver/caddy/v2/modules/caddytls\t0.678s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "8a6ab2b7bb3c6b83ed8d8031d6457375629858d8",
+          "exitCode": 0,
+          "durationMs": 6457,
+          "outputDigest": "sha256:536c058346f40e58163e85d2b4bf4380970a81b6037080a04e3e527ad01d9695"
+        }
+      ],
+      "testFiles": [
+        "modules/caddytls/connpolicy_verifyconnection_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "3e05c4ddf002a76c9985e7b89c0b613230e774ec",
+      "command": [
+        "go",
+        "test",
+        "./modules/caddytls"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:13:58.632Z"
+    },
+    "sha256:7c8c140258f2862424beb0e82bad29b70780cfd9e1692d70a46c8efe3c0de4e4": {
+      "fixId": "sha256:7c8c140258f2862424beb0e82bad29b70780cfd9e1692d70a46c8efe3c0de4e4",
+      "repository": "https://github.com/caddyserver/caddy.git",
+      "fixedSha": "f458aa0081f55445b09fae9799d40ed98ed4b3b7",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "a97bc460cfe5b111fad3d8aa7fc905868e84ae36",
+          "exitCode": 1,
+          "durationMs": 53354,
+          "outputDigest": "sha256:5304fc4e6b49590747e1c67ae306ec19e954746803de2cbf966accb8c7db17d4",
+          "outputTail": "tDesyncHTTP1/fixed_length_above_drain_limit (0.02s)\n        server_test.go:1931: second response status = 405, want 204 or a closed connection\n    --- FAIL: TestServer_ClosedRequestBodyDoesNotDesyncHTTP1/chunked_above_drain_limit (0.04s)\n        server_test.go:1931: second response status = 400, want 204 or a closed connection\nFAIL\nFAIL\tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t6.232s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "f458aa0081f55445b09fae9799d40ed98ed4b3b7",
+          "exitCode": 1,
+          "durationMs": 17040,
+          "outputDigest": "sha256:5ea9101bbe63b53b513dc6a6541a4ab98116582282036dc654a482ff284b7b56",
+          "outputTail": "tDesyncHTTP1/fixed_length_above_drain_limit (0.01s)\n        server_test.go:1931: second response status = 405, want 204 or a closed connection\n    --- FAIL: TestServer_ClosedRequestBodyDoesNotDesyncHTTP1/chunked_above_drain_limit (0.04s)\n        server_test.go:1931: second response status = 400, want 204 or a closed connection\nFAIL\nFAIL\tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t6.209s\nFAIL"
+        }
+      ],
+      "testFiles": [
+        "modules/caddyhttp/idletimeout_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "INCONCLUSIVE",
+      "reason": "ENVIRONMENT_FAILURE",
+      "buggySha": "a97bc460cfe5b111fad3d8aa7fc905868e84ae36",
+      "command": [
+        "go",
+        "test",
+        "./modules/caddyhttp"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:15:12.085Z"
+    },
+    "sha256:dff99cdf111d30fa2a8da59ed19b0d12d268cef96e8606ad7a9d453217fd639f": {
+      "fixId": "sha256:dff99cdf111d30fa2a8da59ed19b0d12d268cef96e8606ad7a9d453217fd639f",
+      "repository": "https://github.com/caddyserver/caddy.git",
+      "fixedSha": "edcdfa0ed88f7dcc1c53720d25218fde9d63eb1e",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "16618f454ca6f78f37dfd85a90573d8ffd43c1c8",
+          "exitCode": 1,
+          "durationMs": 23203,
+          "outputDigest": "sha256:23e46985fe88a5da081de7d8f3339322858aad74f0e0a70b4027f39294d47781",
+          "outputTail": "tDesyncHTTP1/fixed_length_above_drain_limit (0.02s)\n        server_test.go:1972: second response status = 405, want 204 or a closed connection\n    --- FAIL: TestServer_ClosedRequestBodyDoesNotDesyncHTTP1/chunked_above_drain_limit (0.04s)\n        server_test.go:1972: second response status = 400, want 204 or a closed connection\nFAIL\nFAIL\tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t6.387s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "edcdfa0ed88f7dcc1c53720d25218fde9d63eb1e",
+          "exitCode": 1,
+          "durationMs": 17234,
+          "outputDigest": "sha256:0bf57d16a55cec960bd45803eed01143990463264ab37e9babb42effc9fdac1d",
+          "outputTail": "tDesyncHTTP1/fixed_length_above_drain_limit (0.02s)\n        server_test.go:1972: second response status = 405, want 204 or a closed connection\n    --- FAIL: TestServer_ClosedRequestBodyDoesNotDesyncHTTP1/chunked_above_drain_limit (0.04s)\n        server_test.go:1972: second response status = 400, want 204 or a closed connection\nFAIL\nFAIL\tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t6.607s\nFAIL"
+        }
+      ],
+      "testFiles": [
+        "modules/caddyhttp/idletimeout_test.go",
+        "modules/caddyhttp/server_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "INCONCLUSIVE",
+      "reason": "ENVIRONMENT_FAILURE",
+      "buggySha": "16618f454ca6f78f37dfd85a90573d8ffd43c1c8",
+      "command": [
+        "go",
+        "test",
+        "./modules/caddyhttp"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:15:56.668Z"
+    },
+    "sha256:0b55f91736127fb976dc2cda7c504928ca04a2914e690ea07e7fb2903d6c40ef": {
+      "fixId": "sha256:0b55f91736127fb976dc2cda7c504928ca04a2914e690ea07e7fb2903d6c40ef",
+      "repository": "https://github.com/docker/compose.git",
+      "fixedSha": "65c301a069388469a6c129498d116d8af9459aea",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "bb303e4fb9233055a74defe877a297193f56cf43",
+          "exitCode": 1,
+          "durationMs": 148746,
+          "outputDigest": "sha256:a6f0f99eea361260b596d779bc416cc090dcef43cd99d7eb5b40df70d508fce1",
+          "outputTail": "Names\ncmd/compose/project_resolution_test.go:351:21: undefined: validateServiceNames\ncmd/compose/project_resolution_test.go:352:21: undefined: validateServiceNames\ncmd/compose/project_resolution_test.go:353:21: undefined: validateServiceNames\ncmd/compose/project_resolution_test.go:354:18: undefined: validateServiceNames\ncmd/compose/project_resolution_test.go:358:18: undefined: validateServiceNames"
+        },
+        {
+          "revision": "fixed",
+          "sha": "65c301a069388469a6c129498d116d8af9459aea",
+          "exitCode": 0,
+          "durationMs": 11070,
+          "outputDigest": "sha256:be0dfd6448008d2d7d308470d4efeddba80f8ab20acbba0ac63d98e3d8ee271e"
+        }
+      ],
+      "testFiles": [
+        "cmd/compose/project_resolution_test.go",
+        "internal/e2e/jobs_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "bb303e4fb9233055a74defe877a297193f56cf43",
+      "command": [
+        "go",
+        "test",
+        "./cmd/compose",
+        "./internal/e2e"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:19:44.852Z"
+    },
+    "sha256:a9c8d55cc0aab09f210a43fa5f767cacc9d0b59d67278b616bd51220ab2f27d9": {
+      "fixId": "sha256:a9c8d55cc0aab09f210a43fa5f767cacc9d0b59d67278b616bd51220ab2f27d9",
+      "repository": "https://github.com/docker/compose.git",
+      "fixedSha": "229102337a26f0dfcc344d03a2aea0c71da62197",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "60046ef6022f64924562cb01806aaee0353ea5a1",
+          "exitCode": 1,
+          "durationMs": 6609,
+          "outputDigest": "sha256:14d674d5ad6b92a7c8c8020acb576120b60c636973bbe47c0ac9d580b4559467",
+          "outputTail": "FAIL\tgithub.com/docker/compose/v5/pkg/compose [build failed]\nFAIL\n\n# github.com/docker/compose/v5/pkg/compose [github.com/docker/compose/v5/pkg/compose.test]\npkg/compose/pull_test.go:45:14: undefined: newPullSchedule"
+        },
+        {
+          "revision": "fixed",
+          "sha": "229102337a26f0dfcc344d03a2aea0c71da62197",
+          "exitCode": 0,
+          "durationMs": 27675,
+          "outputDigest": "sha256:f68b305cb50d77cb67b1df4bf94b8664788a0fccb9e4561da60a3075deed80cb"
+        }
+      ],
+      "testFiles": [
+        "pkg/compose/pull_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "60046ef6022f64924562cb01806aaee0353ea5a1",
+      "command": [
+        "go",
+        "test",
+        "./pkg/compose"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:20:22.299Z"
+    },
+    "sha256:871213a4c4dd8998ed0b172e32d0a8506fda4deea2a18425df9a3e8f759e4ed5": {
+      "fixId": "sha256:871213a4c4dd8998ed0b172e32d0a8506fda4deea2a18425df9a3e8f759e4ed5",
+      "repository": "https://github.com/docker/compose.git",
+      "fixedSha": "5af48449fc0b39bc2a04f0f82e3602879e9c9887",
+      "sandbox": "docker",
+      "runs": [],
+      "testFiles": [],
+      "evidenceLevel": "agent-reported",
+      "buggySha": "738d5c8fa50e9e17c6c057336563c1cdaaa1a227",
+      "status": "INCONCLUSIVE",
+      "reason": "NO_REGRESSION_TEST",
+      "qualifiedAt": "2026-12-06T19:37:52.749Z",
+      "language": "go"
+    },
+    "sha256:8c63bd4fcf8f01fe293cf3fe6faa090a31f93d0dad7b88612ffc56002fa415bf": {
+      "fixId": "sha256:8c63bd4fcf8f01fe293cf3fe6faa090a31f93d0dad7b88612ffc56002fa415bf",
+      "repository": "https://github.com/docker/compose.git",
+      "fixedSha": "60046ef6022f64924562cb01806aaee0353ea5a1",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "c1b1739f1c8a994df6e8eedfa2df7d7b9cd368ee",
+          "exitCode": 1,
+          "durationMs": 26553,
+          "outputDigest": "sha256:d2431a645da647277c4e2374202aa30185cf5e78e84942eda05842252e2a8767",
+          "outputTail": "\"2026-12-06T18:20:53Z\" level=warning msg=\"no navigation menu implementation configured (see WithNavigationMenu), disabling the option\"\ntime=\"2026-12-06T18:20:53Z\" level=warning msg=\"could not start menu, an error occurred while starting: no tty\"\ncontainer \"c-exited\" exited with status code 7\ncontainer \"c-run\" exited with status code 0\nFAIL\nFAIL\tgithub.com/docker/compose/v5/pkg/compose\t14.369s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "60046ef6022f64924562cb01806aaee0353ea5a1",
+          "exitCode": 0,
+          "durationMs": 26692,
+          "outputDigest": "sha256:65e7b70b227e15c70f586fc7bc63686208f35c9879ea984af903b6b141f1e0c5"
+        }
+      ],
+      "testFiles": [
+        "pkg/compose/reconcile_pre_stop_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "c1b1739f1c8a994df6e8eedfa2df7d7b9cd368ee",
+      "command": [
+        "go",
+        "test",
+        "./pkg/compose"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:21:19.934Z"
+    },
+    "sha256:74cd228e5498c421429bbabd4b3d90c4f4237cc0564b19104262d9f41430afcb": {
+      "fixId": "sha256:74cd228e5498c421429bbabd4b3d90c4f4237cc0564b19104262d9f41430afcb",
+      "repository": "https://github.com/docker/compose.git",
+      "fixedSha": "3d3c8a39cfbb236f0f657daa9a87bb9783165736",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "b3c39f17a667653dce0cf02768f928c3c8a01577",
+          "exitCode": 1,
+          "durationMs": 1758,
+          "outputDigest": "sha256:54808099321be52ad8592a472989102ab5eaa39fbf12750615eb248af240fb4e",
+          "outputTail": ".com/docker/compose/v5/pkg/compose [build failed]\nFAIL\n\n# github.com/docker/compose/v5/pkg/compose [github.com/docker/compose/v5/pkg/compose.test]\npkg/compose/jobs_test.go:827:24: undefined: jobsHTTP2Unsupported\npkg/compose/jobs_test.go:886:19: undefined: isHTTP2Unsupported\npkg/compose/jobs_test.go:912:20: undefined: isHTTP2Unsupported\npkg/compose/jobs_test.go:916:21: undefined: isHTTP2Unsupported"
+        },
+        {
+          "revision": "fixed",
+          "sha": "3d3c8a39cfbb236f0f657daa9a87bb9783165736",
+          "exitCode": 0,
+          "durationMs": 27177,
+          "outputDigest": "sha256:28fe8c84ed1a0260bc6f5c0c93100ebce576479da35f5a223f830763b396512f"
+        }
+      ],
+      "testFiles": [
+        "pkg/compose/jobs_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "b3c39f17a667653dce0cf02768f928c3c8a01577",
+      "command": [
+        "go",
+        "test",
+        "./pkg/compose"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:21:53.024Z"
+    },
+    "sha256:dd05ae517b763b33997fe705b0684570d13816320f8d0bd756f4828814c3b135": {
+      "fixId": "sha256:dd05ae517b763b33997fe705b0684570d13816320f8d0bd756f4828814c3b135",
+      "repository": "https://github.com/docker/compose.git",
+      "fixedSha": "759e16690677a04768bfe8e9d6b5231c4e362e6a",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "6191ce7163ee4202fa5f3c6cf869a211e4b07980",
+          "exitCode": 1,
+          "durationMs": 14840,
+          "outputDigest": "sha256:6915fe2120346cddc034e919ee63e3c8ac0507bcb55966b5caf77943b69af8a5",
+          "outputTail": " (bool, error)) as Prompt value in argument to reconcile\npkg/compose/reconcile_pre_stop_test.go:257:84: too many errors\n# github.com/docker/compose/v5/cmd/compose [github.com/docker/compose/v5/cmd/compose.test]\ncmd/compose/options_test.go:436:60: too many arguments in call to confirmRemoteIncludes\n\thave (\"context\".Context, *mocks.MockCli, buildOptions, bool)\n\twant (command.Cli, buildOptions, bool)"
+        },
+        {
+          "revision": "fixed",
+          "sha": "759e16690677a04768bfe8e9d6b5231c4e362e6a",
+          "exitCode": 0,
+          "durationMs": 41148,
+          "outputDigest": "sha256:8d65cdf76451706b5bbf2ea02ca87978964fd6014bb8fe8f7ae34a5674cd86c9"
+        }
+      ],
+      "testFiles": [
+        "cmd/compose/options_test.go",
+        "cmd/prompt/prompt_test.go",
+        "internal/e2e/prompt_cancel_test.go",
+        "internal/publish/publish_test.go",
+        "pkg/bridge/convert_test.go",
+        "pkg/compose/publish_test.go",
+        "pkg/compose/reconcile_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "6191ce7163ee4202fa5f3c6cf869a211e4b07980",
+      "command": [
+        "go",
+        "test",
+        "./cmd/compose",
+        "./cmd/prompt",
+        "./internal/e2e",
+        "./internal/publish",
+        "./pkg/bridge",
+        "./pkg/compose"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:22:52.582Z"
+    },
+    "sha256:ffe474ab8b04341a281bc5bef168401e466da5c502f6eb006e730ba9449c2996": {
+      "fixId": "sha256:ffe474ab8b04341a281bc5bef168401e466da5c502f6eb006e730ba9449c2996",
+      "repository": "https://github.com/etcd-io/etcd.git",
+      "fixedSha": "ec7668a544daf2ed7a9283cc633d02e5c34660a3",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "f22475263b89fbc231e1589839427c354bcf237c",
+          "exitCode": 1,
+          "durationMs": 403,
+          "outputDigest": "sha256:e20149b9c2c6d2770c9e07930b49ee3bcad572abad7f15e46be5d7ba2bb44ed7",
+          "outputTail": "go: -mod may only be set to readonly or vendor when in workspace mode, but it is set to \"mod\"\n\tRemove the -mod flag to use the default readonly value, \n\tor set GOWORK=off to disable workspace mode."
+        },
+        {
+          "revision": "fixed",
+          "sha": "ec7668a544daf2ed7a9283cc633d02e5c34660a3",
+          "exitCode": 1,
+          "durationMs": 413,
+          "outputDigest": "sha256:e20149b9c2c6d2770c9e07930b49ee3bcad572abad7f15e46be5d7ba2bb44ed7",
+          "outputTail": "go: -mod may only be set to readonly or vendor when in workspace mode, but it is set to \"mod\"\n\tRemove the -mod flag to use the default readonly value, \n\tor set GOWORK=off to disable workspace mode."
+        }
+      ],
+      "testFiles": [
+        "tests/integration/v3_grpc_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "INCONCLUSIVE",
+      "reason": "ENVIRONMENT_FAILURE",
+      "buggySha": "f22475263b89fbc231e1589839427c354bcf237c",
+      "command": [
+        "go",
+        "test",
+        "./tests/integration"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:26:08.989Z"
+    },
+    "sha256:41818bb04d66f78e224cc4b16f7a4609589354aa883597e8e55754610fd2bc04": {
+      "fixId": "sha256:41818bb04d66f78e224cc4b16f7a4609589354aa883597e8e55754610fd2bc04",
+      "repository": "https://github.com/etcd-io/etcd.git",
+      "fixedSha": "7ff040cb84c9944d0c38a9f0dc9f12ed9c58223b",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "6782f5229b8a6dbc5f6d421107fd70d66de98694",
+          "exitCode": 1,
+          "durationMs": 522,
+          "outputDigest": "sha256:e20149b9c2c6d2770c9e07930b49ee3bcad572abad7f15e46be5d7ba2bb44ed7",
+          "outputTail": "go: -mod may only be set to readonly or vendor when in workspace mode, but it is set to \"mod\"\n\tRemove the -mod flag to use the default readonly value, \n\tor set GOWORK=off to disable workspace mode."
+        },
+        {
+          "revision": "fixed",
+          "sha": "7ff040cb84c9944d0c38a9f0dc9f12ed9c58223b",
+          "exitCode": 1,
+          "durationMs": 415,
+          "outputDigest": "sha256:e20149b9c2c6d2770c9e07930b49ee3bcad572abad7f15e46be5d7ba2bb44ed7",
+          "outputTail": "go: -mod may only be set to readonly or vendor when in workspace mode, but it is set to \"mod\"\n\tRemove the -mod flag to use the default readonly value, \n\tor set GOWORK=off to disable workspace mode."
+        }
+      ],
+      "testFiles": [
+        "server/storage/mvcc/kvstore_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "INCONCLUSIVE",
+      "reason": "ENVIRONMENT_FAILURE",
+      "buggySha": "6782f5229b8a6dbc5f6d421107fd70d66de98694",
+      "command": [
+        "go",
+        "test",
+        "./server/storage/mvcc"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:26:14.397Z"
+    },
+    "sha256:75d5dfcac58257ee1d206ba8dd659463e582aa38ca21d5e179284b3d047d686d": {
+      "fixId": "sha256:75d5dfcac58257ee1d206ba8dd659463e582aa38ca21d5e179284b3d047d686d",
+      "repository": "https://github.com/etcd-io/etcd.git",
+      "fixedSha": "a2e3642bcd2cca3a802503cdb09f64a3dc15cdf5",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "1573d59416efa220421c451f5266b24a5d8374ef",
+          "exitCode": 1,
+          "durationMs": 407,
+          "outputDigest": "sha256:e20149b9c2c6d2770c9e07930b49ee3bcad572abad7f15e46be5d7ba2bb44ed7",
+          "outputTail": "go: -mod may only be set to readonly or vendor when in workspace mode, but it is set to \"mod\"\n\tRemove the -mod flag to use the default readonly value, \n\tor set GOWORK=off to disable workspace mode."
+        },
+        {
+          "revision": "fixed",
+          "sha": "a2e3642bcd2cca3a802503cdb09f64a3dc15cdf5",
+          "exitCode": 1,
+          "durationMs": 420,
+          "outputDigest": "sha256:e20149b9c2c6d2770c9e07930b49ee3bcad572abad7f15e46be5d7ba2bb44ed7",
+          "outputTail": "go: -mod may only be set to readonly or vendor when in workspace mode, but it is set to \"mod\"\n\tRemove the -mod flag to use the default readonly value, \n\tor set GOWORK=off to disable workspace mode."
+        }
+      ],
+      "testFiles": [
+        "server/etcdserver/bootstrap_test.go",
+        "tests/e2e/force_new_cluster_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "INCONCLUSIVE",
+      "reason": "ENVIRONMENT_FAILURE",
+      "buggySha": "1573d59416efa220421c451f5266b24a5d8374ef",
+      "command": [
+        "go",
+        "test",
+        "./server/etcdserver",
+        "./tests/e2e"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:28:57.476Z"
+    },
+    "sha256:c9a39fa858c53772553bb8d800613ad09fc94bafd37768081bf3e01278d259a2": {
+      "fixId": "sha256:c9a39fa858c53772553bb8d800613ad09fc94bafd37768081bf3e01278d259a2",
+      "repository": "https://github.com/gin-gonic/gin.git",
+      "fixedSha": "472d086af2acd924cb4b9d7be0525f7d790f69bc",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "fb2583442c4d9bccb75e6d26f1aa6e7c01950db6",
+          "exitCode": 1,
+          "durationMs": 137270,
+          "outputDigest": "sha256:7a09c9d4f1d943528f7e8f0d72c155400edcff057d842738e6ec9a45dd9a10a6",
+          "outputTail": "PathWithMultipleChildrenAndWildcard(0xc000ba6fc0)\n\t/work/tree_test.go:1047 +0x1b8\ntesting.tRunner(0xc000ba6fc0, 0x1245320)\n\t/gomodcache/golang.org/toolchain@v0.0.1-go1.24.7.linux-amd64/src/testing/testing.go:1792 +0xf4\ncreated by testing.(*T).Run in goroutine 1\n\t/gomodcache/golang.org/toolchain@v0.0.1-go1.24.7.linux-amd64/src/testing/testing.go:1851 +0x413\nFAIL\tgithub.com/gin-gonic/gin\t0.413s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "472d086af2acd924cb4b9d7be0525f7d790f69bc",
+          "exitCode": 0,
+          "durationMs": 6303,
+          "outputDigest": "sha256:2927a3ce31834aec0e68dd410dedb5fa23c37208b717e41da87d899c93416d72"
+        }
+      ],
+      "testFiles": [
+        "tree_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "fb2583442c4d9bccb75e6d26f1aa6e7c01950db6",
+      "command": [
+        "go",
+        "test",
+        "."
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:31:57.566Z"
+    },
+    "sha256:7d6b1a371649b3b0fdd03ef5f3fb41bf5bfdc8db680a9bcd880cf41f10e348af": {
+      "fixId": "sha256:7d6b1a371649b3b0fdd03ef5f3fb41bf5bfdc8db680a9bcd880cf41f10e348af",
+      "repository": "https://github.com/gin-gonic/gin.git",
+      "fixedSha": "d8f2d588d7573b3438cfc95b7a47f9ec8966273c",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "8ad9f9cbeab45887327608f393bb614187e06099",
+          "exitCode": 1,
+          "durationMs": 99720,
+          "outputDigest": "sha256:31f754798e2c8133648dc6099935048734ba8410ef333871ccee4f338c4277a2",
+          "outputTail": " undefined (type *Engine has no field or method getReadHeaderTimeout)\n./gin_test.go:1043:9: engine.ReadHeaderTimeout undefined (type *Engine has no field or method ReadHeaderTimeout)\n./gin_test.go:1044:18: undefined: defaultReadHeaderTimeout\n./gin_test.go:1044:51: engine.getReadHeaderTimeout undefined (type *Engine has no field or method getReadHeaderTimeout)\n./gin_test.go:1044:51: too many errors"
+        },
+        {
+          "revision": "fixed",
+          "sha": "d8f2d588d7573b3438cfc95b7a47f9ec8966273c",
+          "exitCode": 0,
+          "durationMs": 5549,
+          "outputDigest": "sha256:87c8f060e3ebe68a8f4b4f3a4fb201c8a750d97b466ede4215dc0f7959dd9a7a"
+        }
+      ],
+      "testFiles": [
+        "gin_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "8ad9f9cbeab45887327608f393bb614187e06099",
+      "command": [
+        "go",
+        "test",
+        "."
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:34:22.376Z"
+    },
+    "sha256:cd6a535253d8b5981e09c3bd611dd133d94f97f49a40044a0cd08d664ff4b9c2": {
+      "fixId": "sha256:cd6a535253d8b5981e09c3bd611dd133d94f97f49a40044a0cd08d664ff4b9c2",
+      "repository": "https://github.com/gin-gonic/gin.git",
+      "fixedSha": "5c6a15f8f9566612076bd209e623861bf92a6283",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "bc141b4dbf90d5bb5028fc68afe48782402bb2d4",
+          "exitCode": 1,
+          "durationMs": 3584,
+          "outputDigest": "sha256:a4c6d2556ca681e6a386e028d768be17e38a337d1894176f6ef4061cb43bf9af",
+          "outputTail": "rHTMLWithoutTemplate(0xe9e74d96d88)\n\t/work/render/render_test.go:636 +0x98\ntesting.tRunner(0xe9e74d96d88, 0xf47b28)\n\t/gomodcache/golang.org/toolchain@v0.0.1-go1.26.0.linux-amd64/src/testing/testing.go:2036 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/gomodcache/golang.org/toolchain@v0.0.1-go1.26.0.linux-amd64/src/testing/testing.go:2101 +0x4c5\nFAIL\tgithub.com/gin-gonic/gin/render\t0.025s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "5c6a15f8f9566612076bd209e623861bf92a6283",
+          "exitCode": 0,
+          "durationMs": 2895,
+          "outputDigest": "sha256:5069600671c9bc0db1514ccae9739f4ba9c0c8991faf1beefd26628c4f14740a"
+        }
+      ],
+      "testFiles": [
+        "context_test.go",
+        "render/render_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "bc141b4dbf90d5bb5028fc68afe48782402bb2d4",
+      "command": [
+        "go",
+        "test",
+        ".",
+        "./render"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:34:30.358Z"
+    },
+    "sha256:6bec63a1297754a98007b89bf76d7fff881cf15033db2490ddd347026cd67bd7": {
+      "fixId": "sha256:6bec63a1297754a98007b89bf76d7fff881cf15033db2490ddd347026cd67bd7",
+      "repository": "https://github.com/gin-gonic/gin.git",
+      "fixedSha": "3b08cd7235bd5ad2f055aa9e38135f111f6c5926",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "d8f2d588d7573b3438cfc95b7a47f9ec8966273c",
+          "exitCode": 1,
+          "durationMs": 6144,
+          "outputDigest": "sha256:6e8b17975ef989318c47919a12bfd031c59b241e66d841b71e48021c5dea42d1",
+          "outputTail": "818_skippedNodesOverflow_Panic(0x1f217508cb48)\n\t/work/routes_test.go:874 +0x42e\ntesting.tRunner(0x1f217508cb48, 0x1246660)\n\t/gomodcache/golang.org/toolchain@v0.0.1-go1.26.0.linux-amd64/src/testing/testing.go:2036 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/gomodcache/golang.org/toolchain@v0.0.1-go1.26.0.linux-amd64/src/testing/testing.go:2101 +0x4c5\nFAIL\tgithub.com/gin-gonic/gin\t0.359s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "3b08cd7235bd5ad2f055aa9e38135f111f6c5926",
+          "exitCode": 0,
+          "durationMs": 6737,
+          "outputDigest": "sha256:95e8a8b1c2760178d0f8d56263f06f34f942a183b6b93df88fd1ce0c81f10cb7"
+        }
+      ],
+      "testFiles": [
+        "routes_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "d8f2d588d7573b3438cfc95b7a47f9ec8966273c",
+      "command": [
+        "go",
+        "test",
+        "."
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:34:45.352Z"
+    },
+    "sha256:8acec33e3bedf8ed38050eaaaf5b6d1bddf67d3d8a88ee9afd9fee297f3011c9": {
+      "fixId": "sha256:8acec33e3bedf8ed38050eaaaf5b6d1bddf67d3d8a88ee9afd9fee297f3011c9",
+      "repository": "https://github.com/gin-gonic/gin.git",
+      "fixedSha": "ea9fab99e01d55a5e4f8daacc0d11ccffaee0a15",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "e8f24969d59611428b03d02424b8f4bb55a1ef91",
+          "exitCode": 1,
+          "durationMs": 6460,
+          "outputDigest": "sha256:febfa57790ede657e86e78805ebc73cd168483787500b2552bc736617c707dc5",
+          "outputTail": "eRouteRegistrationSkippedNodes(0x17c4ce2a7208)\n\t/work/routes_test.go:868 +0x2ce\ntesting.tRunner(0x17c4ce2a7208, 0x1246938)\n\t/gomodcache/golang.org/toolchain@v0.0.1-go1.26.0.linux-amd64/src/testing/testing.go:2036 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/gomodcache/golang.org/toolchain@v0.0.1-go1.26.0.linux-amd64/src/testing/testing.go:2101 +0x4c5\nFAIL\tgithub.com/gin-gonic/gin\t0.442s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "ea9fab99e01d55a5e4f8daacc0d11ccffaee0a15",
+          "exitCode": 0,
+          "durationMs": 6495,
+          "outputDigest": "sha256:709199ba7e06b936006728d7b453679ea52cfb5d3fafddef41973dea5c39c8fb"
+        }
+      ],
+      "testFiles": [
+        "routes_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "e8f24969d59611428b03d02424b8f4bb55a1ef91",
+      "command": [
+        "go",
+        "test",
+        "."
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:35:01.345Z"
+    },
+    "sha256:b56a1a8d4972328597060fb2291981eabe406fc2bad2f36c0085e5d27da40906": {
+      "fixId": "sha256:b56a1a8d4972328597060fb2291981eabe406fc2bad2f36c0085e5d27da40906",
+      "repository": "https://github.com/gin-gonic/gin.git",
+      "fixedSha": "1bd0ecf2d3e08da37efa270bb7be20c1eddb0d68",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "3b08cd7235bd5ad2f055aa9e38135f111f6c5926",
+          "exitCode": 0,
+          "durationMs": 6692,
+          "outputDigest": "sha256:0b913a15a74d98bc040819bdc0d5851d62a23ee14e49e4f7efe00c3fb2ea8ed5"
+        },
+        {
+          "revision": "fixed",
+          "sha": "1bd0ecf2d3e08da37efa270bb7be20c1eddb0d68",
+          "exitCode": 0,
+          "durationMs": 6244,
+          "outputDigest": "sha256:70309984dcb34b8e048ce2c066e7494328e9223755912db4ca2d04a5a9a89e4b"
+        }
+      ],
+      "testFiles": [
+        "context_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "NOT_REPRODUCED",
+      "buggySha": "3b08cd7235bd5ad2f055aa9e38135f111f6c5926",
+      "command": [
+        "go",
+        "test",
+        "."
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:35:16.485Z"
+    },
+    "sha256:27a9334d5f45e4f68fdcbb74703937fba4ebbe73a646e79e624c5a1c369ce555": {
+      "fixId": "sha256:27a9334d5f45e4f68fdcbb74703937fba4ebbe73a646e79e624c5a1c369ce555",
+      "repository": "https://github.com/grpc/grpc-go.git",
+      "fixedSha": "761e655b13e86936042aacf4148ad73bec746002",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "18a8d3db88339ca7433cc6fae703a96f83a23921",
+          "exitCode": 1,
+          "durationMs": 72620,
+          "outputDigest": "sha256:4fef74579be104c122ef4153321e79c87eb2da749ec3cfea037c237b43d986f7",
+          "outputTail": "    google.golang.org/grpc.decompress\n            \t/work/rpc_util.go:1002\n            google.golang.org/grpc.s.TestDecompress.func1\n            \t/work/rpc_util_test.go:549\n            testing.tRunner\n            \t/gomodcache/golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64/src/testing/testing.go:1934\n        grpctest.go:40: 0.75% of buffers never freed\nFAIL\nFAIL\tgoogle.golang.org/grpc\t11.802s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "761e655b13e86936042aacf4148ad73bec746002",
+          "exitCode": 0,
+          "durationMs": 17318,
+          "outputDigest": "sha256:67aa057e242ed390ce6eabbde6b424468cf97a57905d4805f6ab7c3f50f79f8c"
+        }
+      ],
+      "testFiles": [
+        "rpc_util_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "18a8d3db88339ca7433cc6fae703a96f83a23921",
+      "command": [
+        "go",
+        "test",
+        "."
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:37:26.384Z"
+    },
+    "sha256:90dc667e7cfaec0e625eb37cdef5da919ec44edc823223a4ab88abefd39ea7b2": {
+      "fixId": "sha256:90dc667e7cfaec0e625eb37cdef5da919ec44edc823223a4ab88abefd39ea7b2",
+      "repository": "https://github.com/grpc/grpc-go.git",
+      "fixedSha": "93e31b48545e2a8aaeb6e06b47fb249f94e6297f",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "9d1988d75f2167ef8dce5bd4defbc5968af568e3",
+          "exitCode": 1,
+          "durationMs": 174961,
+          "outputDigest": "sha256:5c72c2c0bbb8a2f07b2ebe72e68daa0155f548428ea0ee9155c90e7b7eaba615",
+          "outputTail": "] [Server #2483] Server created  (t=+200.204µs)\n        tlogger.go:133: INFO server.go:948 [core] [Server #2483 ListenSocket #2484] ListenSocket created  (t=+373.172µs)\n        end2end_test.go:6867: Got HTTP status 200, want 400\n        tlogger.go:133: INFO server.go:884 [core] [Server #2483 ListenSocket #2484] ListenSocket deleted  (t=+878.985µs)\nFAIL\nFAIL\tgoogle.golang.org/grpc/test\t46.812s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "93e31b48545e2a8aaeb6e06b47fb249f94e6297f",
+          "exitCode": 0,
+          "durationMs": 73749,
+          "outputDigest": "sha256:4c5b338fa8bfdc93659ec46aa38b2bf8f2cc39a97d453115c632005a6cfcad87"
+        }
+      ],
+      "testFiles": [
+        "internal/transport/transport_test.go",
+        "internal/xds/server/routing_test.go",
+        "test/end2end_test.go",
+        "test/servertester.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "9d1988d75f2167ef8dce5bd4defbc5968af568e3",
+      "command": [
+        "go",
+        "test",
+        "./internal/transport",
+        "./internal/xds/server",
+        "./test"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:42:21.552Z"
+    },
+    "sha256:b077d334343b394466a0e5e6d0a67ef259e8584fa1bdd11748621eeed6bf8ff9": {
+      "fixId": "sha256:b077d334343b394466a0e5e6d0a67ef259e8584fa1bdd11748621eeed6bf8ff9",
+      "repository": "https://github.com/grpc/grpc-go.git",
+      "fixedSha": "00dd8b419bbd7a4b531a757bfd1b9a020a3b6169",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "b78156ea35afe68ada1ef1600e8cd813ac23a45d",
+          "exitCode": 1,
+          "durationMs": 57524,
+          "outputDigest": "sha256:2ebd7719636a2edfd4619b34b757c2ff3ad95ad7c774b0bf1da6b2fe2e5143c2",
+          "outputTail": "erver_test.go:452:43: undefined: handlerStreamWindowRefill\ninternal/transport/handler_server_test.go:490:35: undefined: handlerStreamWindowSize\ninternal/transport/handler_server_test.go:491:89: undefined: handlerStreamWindowSize\ninternal/transport/handler_server_test.go:527:17: undefined: handlerStreamWindowSize\ninternal/transport/handler_server_test.go:527:43: undefined: handlerStreamWindowRefill"
+        },
+        {
+          "revision": "fixed",
+          "sha": "00dd8b419bbd7a4b531a757bfd1b9a020a3b6169",
+          "exitCode": 0,
+          "durationMs": 20145,
+          "outputDigest": "sha256:97991f02ff729cc627f190bf01204eaa56795c4d69edc41082c2c13e6c2e5037"
+        }
+      ],
+      "testFiles": [
+        "internal/transport/handler_server_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "b78156ea35afe68ada1ef1600e8cd813ac23a45d",
+      "command": [
+        "go",
+        "test",
+        "./internal/transport"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:44:17.411Z"
+    },
+    "sha256:9901a7dba5c3008edf55d16d9c8120ff5439554f4c57f4dd9b6a9d079993db44": {
+      "fixId": "sha256:9901a7dba5c3008edf55d16d9c8120ff5439554f4c57f4dd9b6a9d079993db44",
+      "repository": "https://github.com/grpc/grpc-go.git",
+      "fixedSha": "7c42533bea77c9ca6065e3486963cfc6e3794b06",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "f26b1a79c3380c0f5d429626d419e4d80f0a0467",
+          "exitCode": 1,
+          "durationMs": 16771,
+          "outputDigest": "sha256:accf77dc4ce68a28ccacc14c6f1892df8d257c153dbad2a84e356e4266afbe0e",
+          "outputTail": "er.go:125: ERROR connectivity.go:46 [core] unknown connectivity state: -1  (t=+10.007939257s)\n        initial_connect_test.go:579: WaitForConnectivityState(Ready) failed: timeout when waiting for state to be READY; last state: INVALID_STATE\n        balancer.go:95: SubConn sc1: Shutdown\n        balancer.go:95: SubConn sc0: Shutdown\nFAIL\nFAIL\tgoogle.golang.org/grpc/balancer/autosharding\t10.334s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "7c42533bea77c9ca6065e3486963cfc6e3794b06",
+          "exitCode": 0,
+          "durationMs": 2668,
+          "outputDigest": "sha256:e8c1c02236211003f4456b4fd1015f4ba8fd48cef0c489615c21c2b57e8a4c01"
+        }
+      ],
+      "testFiles": [
+        "balancer/autosharding/initial_connect_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "f26b1a79c3380c0f5d429626d419e4d80f0a0467",
+      "command": [
+        "go",
+        "test",
+        "./balancer/autosharding"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:44:40.320Z"
+    },
+    "sha256:9ea4dfd107e7c58cf7dadd89e423ff9251ec7a2effb867c3de2250b0d40d453d": {
+      "fixId": "sha256:9ea4dfd107e7c58cf7dadd89e423ff9251ec7a2effb867c3de2250b0d40d453d",
+      "repository": "https://github.com/prometheus/prometheus.git",
+      "fixedSha": "a84ec3bab53c3c9206720d0f3a1fa83b3c7f7675",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "f990363d628efecd9b4c945a2a996295da78298e",
+          "exitCode": 1,
+          "durationMs": 392,
+          "outputDigest": "sha256:e20149b9c2c6d2770c9e07930b49ee3bcad572abad7f15e46be5d7ba2bb44ed7",
+          "outputTail": "go: -mod may only be set to readonly or vendor when in workspace mode, but it is set to \"mod\"\n\tRemove the -mod flag to use the default readonly value, \n\tor set GOWORK=off to disable workspace mode."
+        },
+        {
+          "revision": "fixed",
+          "sha": "a84ec3bab53c3c9206720d0f3a1fa83b3c7f7675",
+          "exitCode": 1,
+          "durationMs": 407,
+          "outputDigest": "sha256:e20149b9c2c6d2770c9e07930b49ee3bcad572abad7f15e46be5d7ba2bb44ed7",
+          "outputTail": "go: -mod may only be set to readonly or vendor when in workspace mode, but it is set to \"mod\"\n\tRemove the -mod flag to use the default readonly value, \n\tor set GOWORK=off to disable workspace mode."
+        }
+      ],
+      "testFiles": [
+        "tsdb/tombstones/tombstones_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "INCONCLUSIVE",
+      "reason": "ENVIRONMENT_FAILURE",
+      "buggySha": "f990363d628efecd9b4c945a2a996295da78298e",
+      "command": [
+        "go",
+        "test",
+        "./tsdb/tombstones"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:47:45.349Z"
+    },
+    "sha256:96a85853aac963cb8cd7477a67e8aed21de6e1bcab7d49b5dc30e8b3a9080a64": {
+      "fixId": "sha256:96a85853aac963cb8cd7477a67e8aed21de6e1bcab7d49b5dc30e8b3a9080a64",
+      "repository": "https://github.com/prometheus/prometheus.git",
+      "fixedSha": "57766f031745fb00b97139ea2c361d9848b4ce6b",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "76ba9ae712d3515b4ff56bdb0a67703c1ff60b54",
+          "exitCode": 1,
+          "durationMs": 623,
+          "outputDigest": "sha256:e20149b9c2c6d2770c9e07930b49ee3bcad572abad7f15e46be5d7ba2bb44ed7",
+          "outputTail": "go: -mod may only be set to readonly or vendor when in workspace mode, but it is set to \"mod\"\n\tRemove the -mod flag to use the default readonly value, \n\tor set GOWORK=off to disable workspace mode."
+        },
+        {
+          "revision": "fixed",
+          "sha": "57766f031745fb00b97139ea2c361d9848b4ce6b",
+          "exitCode": 1,
+          "durationMs": 399,
+          "outputDigest": "sha256:e20149b9c2c6d2770c9e07930b49ee3bcad572abad7f15e46be5d7ba2bb44ed7",
+          "outputTail": "go: -mod may only be set to readonly or vendor when in workspace mode, but it is set to \"mod\"\n\tRemove the -mod flag to use the default readonly value, \n\tor set GOWORK=off to disable workspace mode."
+        }
+      ],
+      "testFiles": [
+        "config/config_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "INCONCLUSIVE",
+      "reason": "ENVIRONMENT_FAILURE",
+      "buggySha": "76ba9ae712d3515b4ff56bdb0a67703c1ff60b54",
+      "command": [
+        "go",
+        "test",
+        "./config"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:47:49.999Z"
+    },
+    "sha256:09ac2a3c781682361aa764f1527a587b6bb3e6db6df00f33bc7bf696fed30a4f": {
+      "fixId": "sha256:09ac2a3c781682361aa764f1527a587b6bb3e6db6df00f33bc7bf696fed30a4f",
+      "repository": "https://github.com/prometheus/prometheus.git",
+      "fixedSha": "cc2d58e3c525926b59be4712dc6389da04a4ab86",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "9db34b35ea32119a9092d095304d0f137d4cc5a9",
+          "exitCode": 1,
+          "durationMs": 468,
+          "outputDigest": "sha256:e20149b9c2c6d2770c9e07930b49ee3bcad572abad7f15e46be5d7ba2bb44ed7",
+          "outputTail": "go: -mod may only be set to readonly or vendor when in workspace mode, but it is set to \"mod\"\n\tRemove the -mod flag to use the default readonly value, \n\tor set GOWORK=off to disable workspace mode."
+        },
+        {
+          "revision": "fixed",
+          "sha": "cc2d58e3c525926b59be4712dc6389da04a4ab86",
+          "exitCode": 1,
+          "durationMs": 522,
+          "outputDigest": "sha256:e20149b9c2c6d2770c9e07930b49ee3bcad572abad7f15e46be5d7ba2bb44ed7",
+          "outputTail": "go: -mod may only be set to readonly or vendor when in workspace mode, but it is set to \"mod\"\n\tRemove the -mod flag to use the default readonly value, \n\tor set GOWORK=off to disable workspace mode."
+        }
+      ],
+      "testFiles": [
+        "tsdb/compact_test.go",
+        "tsdb/index/index_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "INCONCLUSIVE",
+      "reason": "ENVIRONMENT_FAILURE",
+      "buggySha": "9db34b35ea32119a9092d095304d0f137d4cc5a9",
+      "command": [
+        "go",
+        "test",
+        "./tsdb",
+        "./tsdb/index"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T18:47:54.843Z"
+    },
+    "sha256:27ace3598ae088feef53a1e3ab55bf9a17176246205cd48758d1eefcb586f719": {
+      "fixId": "sha256:27ace3598ae088feef53a1e3ab55bf9a17176246205cd48758d1eefcb586f719",
+      "repository": "https://github.com/traefik/traefik.git",
+      "fixedSha": "7d22f5cfe12bfae2a644f3a972db423919482fa1",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "48b8143fee10da21898293b62847d9c293986857",
+          "exitCode": 1,
+          "durationMs": 228906,
+          "outputDigest": "sha256:db91376d1d7227f1743521fe305b03cfab5ec8df619fe8fe970a442537b6f817",
+          "outputTail": "FAIL\tgithub.com/traefik/traefik/v2/pkg/server [build failed]\nFAIL\n\ngithub.com/aws/aws-sdk-go-v2/service/ec2: /gomodcache/golang.org/toolchain@v0.0.1-go1.27.0.linux-amd64/pkg/tool/linux_amd64/compile: signal: killed"
+        },
+        {
+          "revision": "fixed",
+          "sha": "7d22f5cfe12bfae2a644f3a972db423919482fa1",
+          "exitCode": 1,
+          "durationMs": 34328,
+          "outputDigest": "sha256:db91376d1d7227f1743521fe305b03cfab5ec8df619fe8fe970a442537b6f817",
+          "outputTail": "FAIL\tgithub.com/traefik/traefik/v2/pkg/server [build failed]\nFAIL\n\ngithub.com/aws/aws-sdk-go-v2/service/ec2: /gomodcache/golang.org/toolchain@v0.0.1-go1.27.0.linux-amd64/pkg/tool/linux_amd64/compile: signal: killed"
+        }
+      ],
+      "testFiles": [
+        "pkg/server/aggregator_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "INCONCLUSIVE",
+      "reason": "ENVIRONMENT_FAILURE",
+      "buggySha": "48b8143fee10da21898293b62847d9c293986857",
+      "command": [
+        "go",
+        "test",
+        "./pkg/server"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T19:03:30.293Z"
+    },
+    "sha256:f288813b3ca8f7e4978cbf69fe92302e5c0d788da1e4b8f51616182e0cacca5f": {
+      "fixId": "sha256:f288813b3ca8f7e4978cbf69fe92302e5c0d788da1e4b8f51616182e0cacca5f",
+      "repository": "https://github.com/traefik/traefik.git",
+      "fixedSha": "b339c1a8d71fd0ec1e30e9dad7d334598ce23672",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "ece978d30599cc9d332b6decb08b7c78f2bdf95f",
+          "exitCode": null,
+          "durationMs": 315009,
+          "outputDigest": "sha256:05f49bc018179363e1a5c6cc855876061f6c9f7fc6d8ecc7fe953f2e7fa59da7",
+          "outputTail": "github.com/go-acme/esa-20240910/v3/client: /gomodcache/golang.org/toolchain@v0.0.1-go1.27.0.linux-amd64/pkg/tool/linux_amd64/compile: signal: killed"
+        },
+        {
+          "revision": "fixed",
+          "sha": "b339c1a8d71fd0ec1e30e9dad7d334598ce23672",
+          "exitCode": null,
+          "durationMs": 315007,
+          "outputDigest": "sha256:9b7ac34d215c98b3fc47fcb1f1400d707792c2f214e850a1663e279311b1b321",
+          "outputTail": "gomodcache/golang.org/toolchain@v0.0.1-go1.27.0.linux-amd64/pkg/tool/linux_amd64/compile: signal: killed\ngithub.com/aws/aws-sdk-go-v2/service/ssm: /gomodcache/golang.org/toolchain@v0.0.1-go1.27.0.linux-amd64/pkg/tool/linux_amd64/compile: signal: killed\ngithub.com/aws/aws-sdk-go-v2/service/ec2: /gomodcache/golang.org/toolchain@v0.0.1-go1.27.0.linux-amd64/pkg/tool/linux_amd64/compile: signal: killed"
+        }
+      ],
+      "testFiles": [
+        "pkg/middlewares/compress/compress_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "INCONCLUSIVE",
+      "reason": "TEST_TIMEOUT",
+      "buggySha": "ece978d30599cc9d332b6decb08b7c78f2bdf95f",
+      "command": [
+        "go",
+        "test",
+        "./pkg/middlewares/compress"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T19:16:48.075Z"
+    },
+    "sha256:40578bd05b6b9c9d9618bb22e2444ac39d6f25fc12c473653033a5f7efa054c9": {
+      "fixId": "sha256:40578bd05b6b9c9d9618bb22e2444ac39d6f25fc12c473653033a5f7efa054c9",
+      "repository": "https://github.com/traefik/traefik.git",
+      "fixedSha": "e1c7efe58a88481a5f956e12f6a87cb1ccf523ac",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "4574294035ed471fc4b1056117354f5a3995d6a3",
+          "exitCode": null,
+          "durationMs": 315008,
+          "outputDigest": "sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "outputTail": ""
+        },
+        {
+          "revision": "fixed",
+          "sha": "e1c7efe58a88481a5f956e12f6a87cb1ccf523ac",
+          "exitCode": null,
+          "durationMs": 315007,
+          "outputDigest": "sha256:09498db7f337379561d374a56d9b4e2610935af6ed373366d66ff277e37dfbe3",
+          "outputTail": "FAIL\tgithub.com/traefik/traefik/v2/pkg/cli [build failed]\n\ngithub.com/aws/aws-sdk-go-v2/service/ec2: /gomodcache/golang.org/toolchain@v0.0.1-go1.27.0.linux-amd64/pkg/tool/linux_amd64/compile: signal: killed"
+        }
+      ],
+      "testFiles": [
+        "pkg/cli/loader_test.go",
+        "pkg/provider/kubernetes/crd/kubernetes_test.go",
+        "pkg/provider/kubernetes/gateway/kubernetes_test.go",
+        "pkg/provider/kubernetes/ingress/kubernetes_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "INCONCLUSIVE",
+      "reason": "TEST_TIMEOUT",
+      "buggySha": "4574294035ed471fc4b1056117354f5a3995d6a3",
+      "command": [
+        "go",
+        "test",
+        "./pkg/cli",
+        "./pkg/provider/kubernetes/crd",
+        "./pkg/provider/kubernetes/gateway",
+        "./pkg/provider/kubernetes/ingress"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T19:29:36.770Z"
+    },
+    "sha256:c5e40280be5c5b6331e55ff75791d79b917035ea9f311c59535cf86bff35d622": {
+      "fixId": "sha256:c5e40280be5c5b6331e55ff75791d79b917035ea9f311c59535cf86bff35d622",
+      "repository": "https://github.com/traefik/traefik.git",
+      "fixedSha": "890e94e81c1846705f4ad1bb9bd4676f3f6407cb",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "e6ee1537e88f5bb47c9fc3d0ec618855578b4e08",
+          "exitCode": 1,
+          "durationMs": 192953,
+          "outputDigest": "sha256:557fd349694209e50dd7d789fbda9bb77950f313e5ada473a847d2ca29e28c73",
+          "outputTail": ",\"time\":\"2026-12-06T19:35:21Z\",\"message\":\"Adding certificate for domain(s) 127.0.0.1,::1,example.com\"}\n{\"level\":\"debug\",\"time\":\"2026-12-06T19:35:21Z\",\"message\":\"Adding certificate for domain(s) 127.0.0.1,::1,example.com\"}\n{\"level\":\"debug\",\"time\":\"2026-12-06T19:35:21Z\",\"message\":\"Adding certificate for domain(s) 127.0.0.1,::1,example.com\"}\nFAIL\nFAIL\tgithub.com/traefik/traefik/v3/pkg/tls\t2.253s\nFAIL"
+        },
+        {
+          "revision": "fixed",
+          "sha": "890e94e81c1846705f4ad1bb9bd4676f3f6407cb",
+          "exitCode": 0,
+          "durationMs": 6332,
+          "outputDigest": "sha256:18391cc7503bfcfc5a1891ca4ef295596baac3b08c74950c9ef952f5e03ebc75"
+        }
+      ],
+      "testFiles": [
+        "pkg/tls/tlsmanager_test.go"
+      ],
+      "evidenceLevel": "reproduced",
+      "language": "go",
+      "status": "QUALIFIED",
+      "buggySha": "e6ee1537e88f5bb47c9fc3d0ec618855578b4e08",
+      "command": [
+        "go",
+        "test",
+        "./pkg/tls"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T19:35:29.062Z"
+    },
+    "sha256:4322dee0193336843453ad0b24e440023a09c86ef26f244001261e1ff819c793": {
+      "fixId": "sha256:4322dee0193336843453ad0b24e440023a09c86ef26f244001261e1ff819c793",
+      "repository": "https://github.com/traefik/traefik.git",
+      "fixedSha": "2a68f5a670bc87e648a302d848852bf243049fdf",
+      "sandbox": "docker",
+      "runs": [
+        {
+          "revision": "buggy",
+          "sha": "e1c7efe58a88481a5f956e12f6a87cb1ccf523ac",
+          "exitCode": 1,
+          "durationMs": 39405,
+          "outputDigest": "sha256:db91376d1d7227f1743521fe305b03cfab5ec8df619fe8fe970a442537b6f817",
+          "outputTail": "FAIL\tgithub.com/traefik/traefik/v2/pkg/server [build failed]\nFAIL\n\ngithub.com/aws/aws-sdk-go-v2/service/ec2: /gomodcache/golang.org/toolchain@v0.0.1-go1.27.0.linux-amd64/pkg/tool/linux_amd64/compile: signal: killed"
+        },
+        {
+          "revision": "fixed",
+          "sha": "2a68f5a670bc87e648a302d848852bf243049fdf",
+          "exitCode": 1,
+          "durationMs": 31571,
+          "outputDigest": "sha256:db91376d1d7227f1743521fe305b03cfab5ec8df619fe8fe970a442537b6f817",
+          "outputTail": "FAIL\tgithub.com/traefik/traefik/v2/pkg/server [build failed]\nFAIL\n\ngithub.com/aws/aws-sdk-go-v2/service/ec2: /gomodcache/golang.org/toolchain@v0.0.1-go1.27.0.linux-amd64/pkg/tool/linux_amd64/compile: signal: killed"
+        }
+      ],
+      "testFiles": [
+        "pkg/server/aggregator_test.go"
+      ],
+      "evidenceLevel": "agent-reported",
+      "language": "go",
+      "status": "INCONCLUSIVE",
+      "reason": "ENVIRONMENT_FAILURE",
+      "buggySha": "e1c7efe58a88481a5f956e12f6a87cb1ccf523ac",
+      "command": [
+        "go",
+        "test",
+        "./pkg/server"
+      ],
+      "image": "golang:1.23-bookworm",
+      "qualifiedAt": "2026-12-06T19:36:43.150Z"
+    }
+  }
+}
