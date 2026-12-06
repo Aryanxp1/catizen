@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Usage: scripts/with-cluster-lock <command...>
+#
+# Runs <command> while holding an exclusive flock on /tmp/catizen_ops-cluster.lock, or the slot's
+# /tmp/catizen_ops-cluster-<cluster>.lock (override with CATIZEN_OPS_CLUSTER_LOCK). Waits up to 30 minutes
+# (CATIZEN_OPS_LOCK_TIMEOUT_S), printing which command holds the lock meanwhile.
+# Refuses with exit 2 unless the kube context is kind-catizen (or the slot's), checked before
+# waiting and again once the lock is held.
+# Exit codes: the wrapped command's own code; 2 wrong context; 64 usage; 75 lock timeout.
+#
+# The locking is done by catizen_common.cluster (fcntl.flock), the same lock the
+# Python cluster_lock() context manager takes. macOS has no flock(1), so this
+# keeps one implementation that works everywhere.
+set -uo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+if [[ $# -eq 0 ]]; then
+  echo "usage: scripts/with-cluster-lock <command...>" >&2
+  exit 64
+fi
+
+"$repo_root/scripts/cluster-context-check" || exit 2
+
+python="python3"
+if [[ -x "$repo_root/.venv/bin/python" ]]; then
+  python="$repo_root/.venv/bin/python"
+fi
+
+PYTHONPATH="$repo_root${PYTHONPATH:+:$PYTHONPATH}" \
+  exec "$python" -m catizen_common.cluster run -- "$@"
