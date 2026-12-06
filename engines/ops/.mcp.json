@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "catizen-read": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--quiet", "python", "-m", "mcp_read"],
+      "env": {}
+    },
+    "catizen_ops-write": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--quiet", "python", "-m", "agent.gate.mcp_write"],
+      "env": {
+        "CATIZEN_OPS_INCIDENT": "${CATIZEN_OPS_INCIDENT}",
+        "CATIZEN_OPS_RUN_DIR": "${CATIZEN_OPS_RUN_DIR}"
+      }
+    }
+  }
+}

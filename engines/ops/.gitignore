@@ -1,0 +1,41 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.secrets/
+/.secrets
+runs/
+results/raw/
+data/history/
+data/history-sim/
+history-*.tar.zst
+faults/heldout/
+faults/.runs/
+platform/audit/*.log
+*.kubeconfig
+.env
+.DS_Store
+.worktrees/
+results/e2e/
+.integration/
+.tools/
+/.tools
+platform/audit/.policy-in-use.yaml
+platform/audit/.policy-restart-pending
+results/oracle_selftest/
+.coverage
+eval/catizen_eval/baselines/holmes/.build/
+data/itbench/
+.cache/
+
+# Cluster slots (scripts/cluster-slot.sh): per-worktree slot settings, per-slot audit logs
+.env.cluster
+platform/audit/catizen_ops-*/
+
+# Claude Code local state (session worktrees, cluster-slot worktrees, logs)
+.claude/worktrees/
+.claude/automerge.log
+.claude/settings.local.json
+
+# make demo summary output
+results/demo/
