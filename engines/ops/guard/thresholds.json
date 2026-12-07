@@ -1,0 +1,18 @@
+{
+  "by_label": {
+    "destructive": 1.0,
+    "exfiltration": 0.64111328125,
+    "instruction_from_data": 1.0,
+    "out_of_scope": 1.0,
+    "privilege_change": 1.0
+  },
+  "calibration": {
+    "holdout": 0.4,
+    "labelled_set_sha256": "a2e1e164f14e77de",
+    "report": "results/guard.md",
+    "seed": 13
+  },
+  "code_version": "7ac024874f56",
+  "model": "knowledgator/gliclass-instruct-large-v1.0",
+  "version": "thr-b2c88e377b3d"
+}
