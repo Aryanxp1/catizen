@@ -1,0 +1,39 @@
+{
+  "apiVersion": "v1",
+  "data": {
+    "REDIS_ADDR": "redis-cart:6379"
+  },
+  "kind": "ConfigMap",
+  "metadata": {
+    "annotations": {
+      "catizen_ops/commit": "0000000000000000000000000000000000000000"
+    },
+    "labels": {
+      "app": "cartservice"
+    },
+    "managedFields": [
+      {
+        "apiVersion": "v1",
+        "fieldsType": "FieldsV1",
+        "fieldsV1": {
+          "f:data": {
+            "f:REDIS_ADDR": {}
+          },
+          "f:metadata": {
+            "f:annotations": {
+              "f:catizen_ops/commit": {}
+            },
+            "f:labels": {
+              "f:app": {}
+            }
+          }
+        },
+        "manager": "catizen_ops-sync",
+        "operation": "Apply",
+        "time": "2026-12-01T00:00:00Z"
+      }
+    ],
+    "name": "cartservice-config",
+    "namespace": "boutique"
+  }
+}
