@@ -1,0 +1,17 @@
+# SIE Serverless list prices in USD per 1M input tokens (console catalogue, 2026-12-01).
+# Fallback only: when a response carries request.usage.credits_charged (SIE Serverless does),
+# evidence/sie.py bills credits x $0.00001 instead (https://superlinked.com/docs/cloud/faq).
+# These are used for responses without credits (e.g. Decide via system_one drops them).
+# The console's Usage page is the authority. Unknown entries fall back to `default`.
+version: 1
+usd_per_million_tokens:
+  bge-m3: 0.018
+  splade-pp: 0.009
+  qwen3-reranker-0.6b: 0.055
+  gliner2-large: 0.186
+  gliner-relex-large: 0.220
+  gliclass-instruct-large: 0.189
+  gliner2.5-decide: 0.280
+  gliguard-300m: 0.093
+  qwen3guard-4b: 0.750   # upper end of the console's $0.05-0.75 range, to stay conservative
+  default: 0.300
