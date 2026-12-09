@@ -1,0 +1,22 @@
+{
+  "name": "catizen",
+  "version": "1.0.0",
+  "description": "CATIZEN — Unified Agentic Engineering Engine by Aryan Vishwakarma.",
+  "author": "Aryan Vishwakarma",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "catizen": "python -m catizen",
+    "serve": "python -m catizen serve",
+    "doctor": "python -m catizen doctor",
+    "memory": "node engines/memory/packages/cli/src/cli.ts",
+    "memory:install": "npm --prefix engines/memory install",
+    "memory:build": "npm --prefix engines/memory run build",
+    "memory:test": "npm --prefix engines/memory test",
+    "test": "python -m unittest discover -s tests -p \"test_*.py\" -v"
+  }
+}
