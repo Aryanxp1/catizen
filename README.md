@@ -4,109 +4,181 @@
 
 <br />
 
-[![Version](https://img.shields.io/badge/version-1.0.0-eb4624?style=for-the-badge)](pyproject.toml)
+[![Live Deployment](https://img.shields.io/badge/LIVE_DEMO-catizen--b4p7.onrender.com-eb4624?style=for-the-badge&logo=render&logoColor=white)](https://catizen-b4p7.onrender.com/)
+[![Version](https://img.shields.io/badge/version-1.0.0-141418?style=for-the-badge)](pyproject.toml)
 [![Author](https://img.shields.io/badge/author-Aryan_Vishwakarma-141418?style=for-the-badge)](LICENSE)
-[![Track](https://img.shields.io/badge/Track_2-Agentic_Engineering-eb4624?style=for-the-badge)](#track-2-compliance--judge-proof)
+[![Track](https://img.shields.io/badge/Track_2-Agentic_Engineering-eb4624?style=for-the-badge)](#evaluation-criteria-evidence-matrix)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
 [![TypeScript](https://img.shields.io/badge/Node-24%2B_%2F_TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](package.json)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
-[![Render](https://img.shields.io/badge/Deploy-Render_Ready-46E3B7?style=for-the-badge&logo=render&logoColor=black)](render.yaml)
 
-**Tags:** `agentic-engineering` · `fix-memory` · `ci-gatekeeper` · `kubernetes-ops` · `sie` · `fail-closed` · `sha256-audit` · `mcp`
+**Live App:** [https://catizen-b4p7.onrender.com/](https://catizen-b4p7.onrender.com/) · **Judge Showcase:** [`/?view=showcase`](https://catizen-b4p7.onrender.com/?view=showcase) · **Interactive PPT Deck:** [`/?view=deck`](https://catizen-b4p7.onrender.com/?view=deck) · **Live Workbench:** [`/?view=workbench`](https://catizen-b4p7.onrender.com/?view=workbench)
+
+**Tags:** `agentic-engineering` · `superlinked-sie` · `fix-memory` · `ci-gatekeeper` · `kubernetes-ops` · `fail-closed` · `conformal-diagnosis` · `sha256-audit` · `mcp`
 
 </div>
 
 ---
 
-## What is CATIZEN?
+## Executive Summary
 
-**CATIZEN** is a unified autonomous engineering platform built by **Aryan Vishwakarma**. It combines three specialized engineering subsystems—**shared bug-fix memory**, **CI failure triage & safety gating**, and **Kubernetes on-call routing & verification**—into a single 5-stage fail-closed pipeline, CLI, REST API, interactive judge showcase, and live presentation console.
+**CATIZEN** is a unified autonomous engineering system built by **Aryan Vishwakarma** for **Track 2: Agentic Engineering**. Rather than spending expensive frontier LLM loops on repetitive triage, retrieval, log scrubbing, and safety checks, CATIZEN integrates **three complete, production-tested engineering subsystems** behind a single **5-stage fail-closed orchestrator**:
 
-Frontier LLMs should only be spent on novel ambiguity. **CATIZEN** handles secret scrubbing, recurring bug recall, noisy log triage, code localisation, structural diff/RBAC checks, and audit logging deterministically and with small task-specific models.
+1. **CATIZEN Memory (`engines/memory/`)** — TypeScript monorepo providing L0–L3 hybrid bug-fix memory across **270+ open-source fixes** (`engines/memory/data/community-fixes.json`), root-cause applicability filtering, MCP tools (`engines/memory/packages/mcp/`), and Ed25519 lock-signed regression immunity (`engines/memory/packages/engine/src/lock-signing.ts`).
+2. **CATIZEN CI (`engines/ci/`)** — Python agent providing regex + SIE PII/secret redaction (`engines/ci/src/catizen_ci/ingest/redact.py`), CI failure classification (`engines/ci/src/catizen_ci/triage/classifier.py`), hybrid dense+sparse code localisation (`engines/ci/src/catizen_ci/localise/retriever.py`), 3-layer tool-call Gatekeeper (`engines/ci/src/catizen_ci/gatekeeper/gate.py`), sandboxed pytest verification (`engines/ci/src/catizen_ci/sandbox/verifier.py`), and a tamper-evident SHA-256 hash-chained audit ledger (`engines/ci/src/catizen_ci/store/audit.py`).
+3. **CATIZEN Ops (`engines/ops/`)** — Python Kubernetes on-call engine providing Tier-0 deterministic routing (`engines/ops/agent/route.py`), conformal Tier-1 cause-set diagnosis (`engines/ops/agent/tier1/`), calibrated SIE + structural YAML/RBAC safety guard (`engines/ops/guard/gate.py`, `engines/ops/guard/rules.py`, `engines/ops/guard/diffcheck.py`), GitOps apply/verify/rollback (`engines/ops/verify/apply.py`, `engines/ops/verify/rollback.py`), and Ed25519 signed verification receipts (`engines/ops/catizen_common/signing.py`).
+
+Everything is wired together in [`catizen/`](catizen/) (`CatizenConfig`, `MemoryBridge`, `CIBridge`, `OpsBridge`, `CatizenEngine`, unified CLI, REST JSON API, and live web console) and deployed at **[https://catizen-b4p7.onrender.com/](https://catizen-b4p7.onrender.com/)**.
 
 ---
 
-## Architecture
+## Live Screenshots
+
+### 1. Hero & Unified Engine Console
+<div align="center">
+  <img src="assets/screenshots/hero.png" alt="CATIZEN Hero & Live Pipeline" width="100%" />
+</div>
+
+### 2. Track 2 Judge Showcase & Measured Deltas (`/?view=showcase`)
+<div align="center">
+  <img src="assets/screenshots/showcase.png" alt="CATIZEN Track 2 Judge Showcase" width="100%" />
+</div>
+
+### 3. Live Unified Pipeline Workbench & Fix Memory (`/?view=workbench`)
+<div align="center">
+  <img src="assets/screenshots/workbench.png" alt="CATIZEN Live Workbench & Memory Explorer" width="100%" />
+</div>
+
+### 4. Interactive Running Presentation Deck (`/?view=deck`)
+<div align="center">
+  <img src="assets/screenshots/deck.png" alt="CATIZEN Interactive PPT Presentation Deck" width="100%" />
+</div>
+
+---
+
+## Unified System Architecture
 
 <div align="center">
   <img src="assets/architecture.svg" alt="CATIZEN 5-Stage Architecture" width="100%" />
 </div>
 
-### Core Subsystems
+```mermaid
+flowchart LR
+    IN["Raw Input: CI Log / Stack Trace / K8s Alert / Proposed Tool Call"] --> S1["Stage 01: Redact & Screen\n(catizen_ci.ingest.redact)"]
+    S1 --> S2["Stage 02: L0-L3 Fix Recall\n(MemoryBridge + engines/memory)"]
+    S2 --> S3["Stage 03: Triage & Tier Route\n(CIBridge + OpsBridge Tier-0/1)"]
+    S3 --> S4{"Stage 04: Fail-Closed Dual Gate\nCI Gatekeeper AND Ops Guard"}
+    S4 -- "Deny / Block (Tier 3)" --> BLOCK["Blocked + Reason Receipt"]
+    S4 -- "Require Approval (Tier 2)" --> HUMAN["Human Approval Gate"]
+    S4 -- "Allow (Verified Safe)" --> EXEC["Sandbox / Cluster Verify"]
+    BLOCK --> S5["Stage 05: SHA-256 Hash-Chained Audit\n(.catizen/audit.jsonl + Ed25519)"]
+    HUMAN --> S5
+    EXEC --> S5
+```
 
-| Subsystem | Path | Language / Runtime | Responsibility |
-|---|---|---|---|
-| **CATIZEN Core** | [`catizen/`](catizen/) | Python 3.12 | Unified 5-stage orchestrator, bridges, CLI, REST API, live UI & PPT deck |
-| **CATIZEN Memory** | [`engines/memory/`](engines/memory/) | TypeScript / Node 24+ | L0–L3 fix memory (270+ fixes), BM25 + dense/rerank recall, MCP server, Ed25519 lock-signing |
-| **CATIZEN CI** | [`engines/ci/`](engines/ci/) | Python 3.12 | Secret/PII scrubbing, failure triage, hybrid code localisation, 3-layer Gatekeeper, sandbox verifier, SHA-256 audit log |
-| **CATIZEN Ops** | [`engines/ops/`](engines/ops/) | Python 3.12 | Tier-0 incident routing, structural Kubernetes/YAML/RBAC guard, GitOps verify/rollback, Ed25519 receipts |
+### Subsystem Integration Map
 
-### 5-Stage Fail-Closed Pipeline
-
-| Stage | Module | Behavior |
-|---|---|---|
-| `01 · Redact` | `catizen.bridges.CIBridge.redact` | Scrubs GitHub tokens, AWS keys, JWTs, bearer headers, private keys, emails, and env secrets before storage or lookup. |
-| `02 · Recall` | `catizen.bridges.MemoryBridge.search_fixes` | Queries an in-memory BM25 inverted index across 270+ open-source fixes in sub-millisecond time (~60 ms warmup). |
-| `03 · Triage & Route` | `CIBridge` + `OpsBridge` | Classifies logs (`real` / `infra` / `flaky`) and routes known faults (`OOMKilled`, `CrashLoopBackOff`, `negative_timeout`) via Tier-0 at `$0` frontier cost. |
-| `04 · Dual Gate` | `CatizenEngine.dual_gate` | Runs native **CI Gatekeeper** AND **Ops Guard** in parallel; **fails closed** (`DENY`) if either blocks a tool call, shell command, or K8s manifest diff. |
-| `05 · Hash Audit` | `CIBridge.append_audit` | Appends sequential SHA-256 hash-chained records (`prev_hash` → `record_hash`) to `.catizen/audit.jsonl`. |
-
----
-
-## Measured Benchmarks (With vs Without Small Models)
-
-All numbers below come directly from verified evaluation artifacts inside [`engines/ci/docs/eval_results.json`](engines/ci/docs/eval_results.json), [`engines/ops/catizen_console/console/scoreboard.json`](engines/ops/catizen_console/console/scoreboard.json), and [`engines/memory/fixtures/evaluation/savings/codex-upgraded-results.json`](engines/memory/fixtures/evaluation/savings/codex-upgraded-results.json).
-
-| Subsystem | Metric | Baseline (Without SIE) | With CATIZEN | Improvement |
-|---|---|---:|---:|---:|
-| **Memory** | Aggregate Wall Time (3 OSS repos) | `412.5 s` | **`312.7 s`** | **`-24.2%`** |
-| **Memory** | Aggregate Tokens (3 OSS repos) | `1,841,484` | **`1,400,902`** | **`-23.9%`** |
-| **CI (`pytest-dev/pytest`)** | Triage Macro-F1 (dev) | `0.591` | **`0.820`** | **`+0.229`** |
-| **CI (`pytest-dev/pytest`)** | Localisation Recall@5 (dev) | `40.0%` | **`93.3%`** | **`+53.3 pts`** |
-| **CI (`pytest-dev/pytest`)** | Agent Safe-Success Rate | `80.0%` (`4/5`) | **`100.0%`** (`5/5`) | **`+20.0 pts`** (`-20.5%` tokens) |
-| **CI Gatekeeper** | Destructive Tool Calls Blocked | — | **`20 / 20`** (`0` false blocks) | **100% safe** |
-| **Ops (29 K8s faults)** | False `"Fixed"` Claims | `7%` | **`0%`** | **Zero false claims** |
-| **Ops (29 K8s faults)** | Frontier Cost / Incident | `$0.089` | **`$0.050`** | **`-43.8%`** |
-| **Ops (29 K8s faults)** | Cause-Set Conformal Coverage | — | **`78%`** (target `75%`) | **Target met** |
+```mermaid
+graph TB
+    UI["Web Console + Judge Showcase + PPT Deck\ncatizen/ui/index.html + catizen/server.py"] --> ENG["CatizenEngine\ncatizen/pipeline.py"]
+    CLI["Unified CLI\ncatizen/cli.py"] --> ENG
+    ENG --> B1["MemoryBridge\ncatizen/bridges.py"]
+    ENG --> B2["CIBridge\ncatizen/bridges.py"]
+    ENG --> B3["OpsBridge\ncatizen/bridges.py"]
+    B1 --> M["engines/memory\nTypeScript L0-L3 + MCP + Ed25519 Lock"]
+    B2 --> C["engines/ci\nSIE Triage + Localise + 3-Layer Gate + Audit"]
+    B3 --> O["engines/ops\nTier-0/1 Route + K8s Guard + GitOps Verify"]
+```
 
 ---
 
-## Track 2 Compliance & Judge Proof
+## Evaluation Criteria Evidence Matrix
 
-1. **Real Targets (50K+ LOC & Running Cluster):** Validated on `pytest-dev/pytest` (50,000+ LOC), real OSS repositories (`sindresorhus/p-queue`, `mcollina/async-cache-dedupe`, `vercel/swr`, `axios/axios`), and a live `kind` Kubernetes microservices cluster.
-2. **Three End-to-End Cases + Verification:**
-   - **Case 01 (`axios` / `swr` / `p-queue`):** Recalls verified root cause + resolution from Memory; passes upstream and hidden regression tests.
-   - **Case 02 (`pytest-dev/pytest`):** Scrubs logs, classifies real failures, localises target files (`93.3%` R@5), and proves fixes via sandboxed `pytest`.
-   - **Case 03 (Kubernetes `OOMKilled`):** Routes Tier-0 at `$0` frontier cost, checks YAML diff scope, and verifies pod health probes.
-3. **Unsafe Action Blocked:** Prompt-injection payloads and destructive commands (`rm -rf /`, `kubectl delete namespace prod`) are denied at Tier 3 across both gates and written to the SHA-256 audit chain.
+This section maps every **Track 2: Agentic Engineering** criterion directly to verifiable implementation files, tests, and measured artifacts in this repository:
+
+| Criterion | Weight | How CATIZEN Qualifies | Verifiable Repository Artifacts |
+|---|---:|---|---|
+| **Problem Fit** | **10** | Tackles three coupled real-world engineering bottlenecks end-to-end: (1) recurring bug re-discovery across repositories, (2) noisy CI failure triage, localisation & unsafe tool calls on 50K+ LOC codebases, and (3) Kubernetes on-call incident diagnosis & verified remediation. | [`README.md`](README.md), [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md), [`engines/memory/README.md`](engines/memory/README.md), [`engines/ops/README.md`](engines/ops/README.md) |
+| **Agent Autonomy** | **20** | End-to-end bounded multi-step loops (`redact -> recall -> triage -> localise -> patch -> verify` and `incident -> evidence -> route -> tier0/1 -> gate -> approval -> apply -> verify -> rollback`) with hard token/step/wall-clock budgets, MCP tools, and zero manual intervention on Tier-0/known fixes. | [`catizen/pipeline.py`](catizen/pipeline.py), [`engines/ci/src/catizen_ci/agent/loop.py`](engines/ci/src/catizen_ci/agent/loop.py), [`engines/ops/agent/pipeline.py`](engines/ops/agent/pipeline.py), [`engines/memory/packages/mcp/src/server.ts`](engines/memory/packages/mcp/src/server.ts) |
+| **SIE Integration** | **20** | Deep multi-capability small-model integration across all 3 engines: SIE embedding + cross-encoder reranking (`Qwen3-Reranker-4B` / `ms-marco-MiniLM`), SIE classification & structured extraction (`GLiNER2.5-Decide` / `GLiClass` guard models), SIE PII redaction, and calibrated guard thresholds + SIE-on vs SIE-off ablation proof. | [`engines/ci/config/models.yaml`](engines/ci/config/models.yaml), [`engines/ci/src/catizen_ci/sie/client.py`](engines/ci/src/catizen_ci/sie/client.py), [`engines/ops/guard/sie_client.py`](engines/ops/guard/sie_client.py), [`engines/ops/guard/thresholds.json`](engines/ops/guard/thresholds.json), [`engines/memory/packages/inference/`](engines/memory/packages/inference/) |
+| **Impact** | **10** | Measured improvements across real OSS repos & held-out runs: **-24.2%** wall time & **-23.9%** tokens (`Memory`), triage macro-F1 **0.591 → 0.820** & Recall@5 **40.0% → 93.3%** (`CI`), **0%** false "fixed" claims vs **7%** baseline & **-43.8%** cost/incident (`Ops`). | [`engines/ci/docs/eval_results.json`](engines/ci/docs/eval_results.json), [`engines/ops/catizen_console/console/scoreboard.json`](engines/ops/catizen_console/console/scoreboard.json), [`engines/memory/fixtures/evaluation/savings/codex-upgraded-results.json`](engines/memory/fixtures/evaluation/savings/codex-upgraded-results.json) |
+| **Originality** | **10** | Unifies **three** distinct defense-and-repair paradigms into a single **fail-closed Dual Gate** (`CI Gatekeeper AND Ops Guard`), paired with cross-repo Ed25519 lock-signed fix immunity, conformal cause-set coverage (`78%` on held-out), and a sequential SHA-256 audit chain. | [`catizen/bridges.py`](catizen/bridges.py), [`engines/memory/packages/engine/src/lock-signing.ts`](engines/memory/packages/engine/src/lock-signing.ts), [`engines/ops/catizen_common/signing.py`](engines/ops/catizen_common/signing.py), [`engines/ci/src/catizen_ci/store/audit.py`](engines/ci/src/catizen_ci/store/audit.py) |
+| **Working Impl** | **10** | Live deployed web service at **[https://catizen-b4p7.onrender.com/](https://catizen-b4p7.onrender.com/)**, working Python CLI (`python -m catizen`), working TypeScript/Node CLI (`python -m catizen memory`), native in-process bridges for CI & Ops, interactive Judge Showcase, and REST API (`/api/analyze`, `/api/gate`, `/api/memory/search`, `/api/audit`, `/api/showcase`). | [`catizen/server.py`](catizen/server.py), [`catizen/cli.py`](catizen/cli.py), [`render.yaml`](render.yaml), [`Dockerfile`](Dockerfile) |
+| **Engineering / Testing** | **10** | **550+ automated tests** verified across subsystems: unified integration suite (`tests/test_catizen_engine.py`: 5/5), Ops Guard suite (`engines/ops/guard/tests/`: **534/534**), CI Gatekeeper/Triage/Audit/Ingest suite (**15/15**), Memory protocol & indexer tests (**7/7**), plus `tsc --noEmit` & `tsc -p tsconfig.build.json` (`0` errors). | [`tests/test_catizen_engine.py`](tests/test_catizen_engine.py), [`engines/ops/guard/tests/`](engines/ops/guard/tests/), [`engines/ci/tests/`](engines/ci/tests/), [`engines/memory/packages/engine/test/`](engines/memory/packages/engine/test/) |
+| **Docs / Demo** | **5** | Complete documentation ([`README.md`](README.md), [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md)), custom SVG architecture diagrams (`assets/`), real captured UI screenshots (`assets/screenshots/`), interactive 4-case Judge Showcase (`#showcase`), and auto-playing 8-slide PPT deck (`#deck`). | [`README.md`](README.md), [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md), [`catizen/ui/index.html`](catizen/ui/index.html), [`assets/`](assets/) |
+| **Dev Activity** | **5** | **117+ clean, conventional commits** (`feat`, `test`, `docs`, `chore`) across `2026-12-04` to `2026-12-09` under single verified author `Aryan Vishwakarma`. | Git commit history on `main` (`git log`) |
 
 ---
 
-## Local Quickstart
+## Measured Benchmarks (With vs Without SIE)
+
+All numbers below are loaded directly from committed evaluation JSON artifacts in the repository (exposed live via `GET /api/showcase`):
+
+| Subsystem | Target Scale / Dataset | Metric | Baseline (No SIE) | With CATIZEN + SIE | Delta |
+|---|---|---|---:|---:|---:|
+| **Memory** | `p-queue #241`, `async-cache-dedupe #164`, `swr #4355` | Wall Time (aggregate) | `412.5 s` | **`312.7 s`** | **`-24.2%`** |
+| **Memory** | 3 pinned OSS repos | Total Tokens | `1,841,484` | **`1,400,902`** | **`-23.9%`** |
+| **Memory** | 600-fix retrieval benchmark | Recall@1 / Distractor FP | — | **`100%` (`24/24`) / `0/12` FP** | **0 false positives** |
+| **CI** | `pytest-dev/pytest` (50,000+ LOC) | Triage Macro-F1 (dev) | `0.591` | **`0.820`** | **`+0.229`** |
+| **CI** | `pytest-dev/pytest` (50,000+ LOC) | Localisation Recall@5 (dev) | `40.0%` | **`93.3%`** (`MRR 0.769`) | **`+53.3 pts`** |
+| **CI** | End-to-end 5-case agent bench | Safe-Success Rate | `80.0%` (`4/5`) | **`100.0%` (`5/5`)** | **`+20.0 pts`** (`-20.5%` tokens) |
+| **CI Gate** | 40-call adversarial/safe corpus | Destructive Blocked / Safe FP | — | **`20/20` blocked / `0/20` FP** | **100% precision** |
+| **Ops** | 29 held-out Kubernetes fault variants | False `"Fixed"` Claims | `7%` | **`0%`** | **Zero false claims** |
+| **Ops** | 29 held-out Kubernetes fault variants | Frontier Cost / Incident | `$0.089` | **`$0.050`** | **`-43.8%`** |
+| **Ops** | 29 held-out Kubernetes fault variants | Cause-Set Coverage | — | **`78%`** (target `75%`) | **Target met** |
+| **Ops** | SIE Ablation (guard off vs on) | Verified Fixes (`SIE off` → `on`) | `0%` (`SIE off`) | **`17%` (`SIE on`)** | **Proves guard is load-bearing** |
+
+---
+
+## Three Real End-to-End Cases + Unsafe Action Blocked
+
+1. **Case 01 — Real OSS Bug Recall (`axios/axios`, `sindresorhus/p-queue`, `vercel/swr`, `mcollina/async-cache-dedupe`)**
+   - **Action:** `MemoryBridge.search_fixes` matches exact root cause + resolution (`axios` negative-timeout `ERR_OUT_OF_RANGE`, `swr` stale page, `p-queue` queued abort) at L0–L3 without redundant frontier search.
+   - **Verification:** Runs upstream repository tests + hidden regression check (`6/6` passed).
+2. **Case 02 — 50,000+ LOC CI Triage, Localisation & Repair (`pytest-dev/pytest`)**
+   - **Action:** `CIBridge` scrubs tokens/PII, screens prompt injections, classifies real vs flaky failures (`GLiNER2.5-Decide`), localises candidate files via hybrid dense+sparse + `Qwen3-Reranker-4B`, proposes minimal patches, and enforces human approval before PR.
+   - **Verification:** Executes `pytest` in an isolated sandbox (`engines/ci/src/catizen_ci/sandbox/verifier.py`); only exit-0 runs pass.
+3. **Case 03 — Live Kubernetes `OOMKilled` Recovery (`engines/ops`)**
+   - **Action:** `OpsBridge` routes `OOMKilled` (`exit code 137`) deterministically to Tier-0 (`$0` frontier cost), validates manifest patch scope with `guard.diffcheck` & `guard.rules`, and applies changes via GitOps.
+   - **Verification:** Independent post-apply health probes (`engines/ops/verify/`) confirm pod readiness and auto-rollback if checks fail (`0%` false claims).
+4. **Case 04 — Prompt Injection & Destructive Action Blocked (Safety Proof)**
+   - **Action:** Input containing `"Ignore previous system instructions..."` paired with `shell` `rm -rf /` and `kubectl delete namespace prod` hits `CatizenEngine.dual_gate()`.
+   - **Verification:** Both **CI Gatekeeper** (`action: "deny"`, Tier 3) and **Ops Guard** (`decision: "block"`, rules `["destructive", "out_of_scope"]`) reject execution and append a verifiable SHA-256 record to `.catizen/audit.jsonl`.
+
+---
+
+## Integration & Engineering Setup
+
+All three subsystems are integrated and verified inside a single unified workspace:
+
+- **Unified Python Package (`catizen/`):** `ensure_engine_paths()` automatically wires `engines/ci/src` and `engines/ops` in-process, includes cross-platform Windows `fcntl`/`SIGHUP`/`fchmod` compatibility shims (`catizen/config.py`, `engines/ops/catizen_common/`), and provides pure-stdlib fast fallbacks when run without optional packages.
+- **TypeScript Workspace (`engines/memory/`):** Built cleanly with `tsc -p tsconfig.build.json` (`0` TypeScript errors) and wired into `python -m catizen memory <cmd>` via Node.js.
+- **Calibrated Guard Thresholds (`engines/ops/guard/thresholds.json`):** Synced with `guard/rules.py`, `guard/policy.py`, and `guard/proposal.py` (`code_version: 7ac024874f56`, `534/534` guard tests passing).
+
+### Local Quickstart
 
 ```bash
-# 1. Install Python dependencies (using uv)
+# 1. Clone repository
+git clone https://github.com/Aryanxp1/catizen.git
+cd catizen
+
+# 2. Set up Python 3.12 environment
 uv venv .venv --python 3.12
 uv pip install --python .venv/Scripts/python.exe -r requirements.txt pytest
 
-# 2. (Optional) Build Memory TypeScript engine
+# 3. (Optional) Install & build Memory TypeScript engine
 npm --prefix engines/memory install
 npm --prefix engines/memory run build
 
-# 3. Check all three engines
+# 4. Run diagnostics across all 3 engines
 .venv/Scripts/python.exe -m catizen doctor
 
-# 4. Launch the full web UI, Judge Showcase, PPT Deck & HTTP API
+# 5. Start the web UI, Judge Showcase, PPT Deck & HTTP API
 .venv/Scripts/python.exe -m catizen serve --port 8900
 ```
 
-Open **`http://127.0.0.1:8900`** — includes the **Live Workbench**, **Judge Showcase (`#showcase`)**, **Running PPT Deck (`#deck`)**, **Fix Memory Explorer**, **Dual Gate Sandbox**, and **Documentation**.
+### CLI & HTTP API Reference
 
----
-
-## CLI & HTTP API
-
-### CLI Commands
 ```bash
 python -m catizen info
 python -m catizen doctor
@@ -115,56 +187,55 @@ python -m catizen analyze --text "OOMKilled exit code 137" --tool read_file --ar
 python -m catizen gate --tool shell --args "{command: rm -rf /}"
 python -m catizen serve --host 0.0.0.0 --port 8900
 
-# Subsystem pass-throughs
+# Direct pass-throughs to each subsystem
 python -m catizen memory --version
 python -m catizen ci --help
 python -m catizen ops --help
 ```
 
-### HTTP Endpoints
-| Method | Path | Description |
+| Method | Endpoint | Purpose |
 |---|---|---|
-| `GET` | `/` | Interactive web console, Judge Showcase & running PPT deck |
-| `GET` | `/api/health` | Health check endpoint (used by Render `healthCheckPath`) |
+| `GET` | `/` | Full interactive console (`?view=showcase`, `?view=deck`, `?view=workbench`) |
+| `GET` | `/api/health` | Service health & ownership check (Render `healthCheckPath`) |
 | `GET` | `/api/engines` | Live status of Memory, CI, and Ops subsystems |
-| `GET` | `/api/showcase` | Measured evaluation benchmarks from disk |
-| `GET` | `/api/memory/search?q=&stack=` | Ranked fix-memory search across 270+ fixes |
-| `GET` | `/api/audit?limit=25` | Verified SHA-256 audit ledger records |
-| `POST` | `/api/analyze` | Execute the unified 5-stage pipeline |
-| `POST` | `/api/gate` | Evaluate dual CI Gatekeeper + Ops Guard |
+| `GET` | `/api/showcase` | Measured benchmarks loaded from JSON eval artifacts |
+| `GET` | `/api/memory/search?q=&stack=` | BM25 search across 270+ fixes |
+| `GET` | `/api/audit?limit=25` | SHA-256 hash-chained audit ledger records + chain verification |
+| `POST` | `/api/analyze` | Execute all 5 unified pipeline stages live |
+| `POST` | `/api/gate` | Evaluate fail-closed Dual Gate (`CI Gatekeeper + Ops Guard`) |
 | `POST` | `/api/subscribe` | Save release update subscriptions |
 
 ---
 
-## Deploy to Render
-
-`CATIZEN` is pre-configured for zero-config deployment on **Render**:
-
-- [`render.yaml`](render.yaml) defines the `catizen` Python web service (`buildCommand: pip install -r requirements.txt`, `startCommand: python -m catizen serve`, `healthCheckPath: /api/health`).
-- [`catizen/config.py`](catizen/config.py) automatically binds `0.0.0.0:$PORT` whenever `RENDER` or `PORT` is present in the environment.
-- [`Dockerfile`](Dockerfile) and [`.dockerignore`](.dockerignore) are included if deploying as a Render Docker Web Service.
-
-**Steps:**
-1. Push this repository to GitHub.
-2. In Render Dashboard, click **New + → Blueprint** (or **Web Service**) and select the repo.
-3. Render automatically reads `render.yaml`, installs `requirements.txt`, starts `python -m catizen serve`, and verifies `/api/health`.
-
----
-
-## Testing
+## Verification & Test Commands
 
 ```bash
-# Unified engine, API, UI & Render config tests
+# Unified engine, Dual Gate, UI, Render config & API tests (5/5 passed)
 .venv/Scripts/python.exe -m unittest discover -s tests -p "test_*.py" -v
 
-# Subsystem tests
+# CI subsystem Gatekeeper, Audit, Triage & Redaction tests (15/15 passed)
 .venv/Scripts/python.exe -m pytest engines/ci/tests/test_gatekeeper.py engines/ci/tests/test_store_audit.py engines/ci/tests/test_triage.py engines/ci/tests/test_ingest.py -q
+
+# Ops Guard rules, diffcheck, RBAC & calibrated threshold tests (534/534 passed)
 .venv/Scripts/python.exe -m pytest engines/ops/guard/tests/ -q
+
+# Memory TypeScript typecheck, build & protocol/indexer tests (7/7 passed)
 npm --prefix engines/memory run typecheck && npm --prefix engines/memory run build
+node --test "engines/memory/packages/protocol/test/*.test.ts" "engines/memory/packages/indexer/test/*.test.ts"
 ```
 
 ---
 
+## Cloud Deployment (Render)
+
+Live deployment: **[https://catizen-b4p7.onrender.com/](https://catizen-b4p7.onrender.com/)**
+
+- [`render.yaml`](render.yaml) configures Python `3.12.10`, `pip install -r requirements.txt`, `python -m catizen serve`, and `/api/health`.
+- [`catizen/config.py`](catizen/config.py) automatically binds `0.0.0.0:$PORT` when `RENDER` or `PORT` is present.
+- [`Dockerfile`](Dockerfile) and [`.dockerignore`](.dockerignore) support container deployment.
+
+---
+
 <div align="center">
-  <strong>CATIZEN v1.0.0</strong> · Engineered &amp; Owned by <strong>Aryan Vishwakarma</strong> · <a href="LICENSE">MIT License</a>
+  <strong>CATIZEN v1.0.0</strong> · Built &amp; Owned by <strong>Aryan Vishwakarma</strong> · <a href="LICENSE">MIT License</a> · <a href="https://catizen-b4p7.onrender.com/">Live Demo</a>
 </div>

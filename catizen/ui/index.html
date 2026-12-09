@@ -67,7 +67,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      overflow-x: hidden;
+      overflow-x: clip;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
     .mono { font-family: var(--mono); }
@@ -2597,6 +2597,48 @@ npm --prefix engines/memory run typecheck && npm --prefix engines/memory run bui
     renderDeck();
     searchMemory();
     loadAudit();
+
+    window.addEventListener('load', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('reveal') === 'all') {
+        document.querySelectorAll('.reveal').forEach(el => {
+          el.style.transition = 'none';
+          el.classList.add('is-visible');
+        });
+        document.getElementById('bar-loc-base').style.width = '40%';
+        document.getElementById('bar-loc-sie').style.width = '93.3%';
+        document.getElementById('bar-safe-base').style.width = '80%';
+        document.getElementById('bar-safe-sie').style.width = '100%';
+        document.getElementById('bar-cost-base').style.width = '100%';
+        document.getElementById('bar-cost-sie').style.width = '56%';
+        playShowcaseTrace();
+        runWorkbench();
+      }
+      const viewParam = params.get('view');
+      if (viewParam) {
+        const target = document.getElementById(viewParam);
+        if (target) {
+          document.documentElement.style.scrollBehavior = 'auto';
+          document.querySelectorAll('.reveal').forEach(el => {
+            el.style.transition = 'none';
+            el.classList.add('is-visible');
+          });
+          const y = target.getBoundingClientRect().top + window.scrollY - 64;
+          window.scrollTo(0, Math.max(0, y));
+          if (viewParam === 'showcase') {
+            document.getElementById('bar-loc-base').style.width = '40%';
+            document.getElementById('bar-loc-sie').style.width = '93.3%';
+            document.getElementById('bar-safe-base').style.width = '80%';
+            document.getElementById('bar-safe-sie').style.width = '100%';
+            document.getElementById('bar-cost-base').style.width = '100%';
+            document.getElementById('bar-cost-sie').style.width = '56%';
+            playShowcaseTrace();
+          } else if (viewParam === 'workbench') {
+            runWorkbench();
+          }
+        }
+      }
+    });
   </script>
 </body>
 </html>
