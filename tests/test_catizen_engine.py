@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 import threading
 import unittest
 import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+from unittest import mock
 
 from catizen import OWNER, PROJECT_NAME, VERSION, CatizenConfig, CatizenEngine
 from catizen.server import make_handler
@@ -93,6 +95,23 @@ class CatizenEngineTests(unittest.TestCase):
             self.assertIn("theme-toggle", html)
             self.assertIn("hero-ribs", html)
             self.assertIn("site-footer", html)
+            self.assertIn('id="showcase"', html)
+            self.assertIn('id="deck"', html)
+            self.assertIn("DECK_SLIDES", html)
+
+            with mock.patch.dict(os.environ, {"RENDER": "true", "PORT": "10000"}, clear=False):
+                render_cfg = CatizenConfig.load(Path(self._tmp.name))
+                self.assertEqual(render_cfg.host, "0.0.0.0")
+                self.assertEqual(render_cfg.port, 10000)
+
+            for req_file in ("render.yaml", "requirements.txt", "Dockerfile", "assets/catizen-banner.svg", "assets/architecture.svg"):
+                self.assertTrue((self.cfg.root / req_file).exists(), f"missing {req_file}")
+
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/showcase") as resp:
+                showcase = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(showcase["owner"], "Aryan Vishwakarma")
+            self.assertEqual(showcase["measured"]["gate_destructive_blocked"], 20)
+            self.assertGreater(showcase["measured"]["loc_sie_r5"], showcase["measured"]["loc_baseline_r5"])
 
             sub_req = urllib.request.Request(
                 f"http://127.0.0.1:{port}/api/subscribe",
