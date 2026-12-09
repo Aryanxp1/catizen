@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: catizen
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m catizen serve
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: CATIZEN_OWNER
+        value: "Aryan Vishwakarma"

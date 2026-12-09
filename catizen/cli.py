@@ -112,8 +112,8 @@ def build_parser() -> argparse.ArgumentParser:
     s_gate.add_argument("--change", default="")
 
     s_serve = sub.add_parser("serve", help="Start the CATIZEN Unified Dashboard & HTTP API")
-    s_serve.add_argument("--host", default="127.0.0.1")
-    s_serve.add_argument("--port", type=int, default=8900)
+    s_serve.add_argument("--host", default=None, help="Bind host (defaults to HOST env, 0.0.0.0 on Render, or 127.0.0.1)")
+    s_serve.add_argument("--port", type=int, default=None, help="Bind port (defaults to PORT env or 8900)")
 
     s_mem = sub.add_parser("memory", help="Forward subcommand directly to CATIZEN Memory CLI")
     s_mem.add_argument("engine_args", nargs=argparse.REMAINDER)

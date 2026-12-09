@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -83,16 +84,22 @@ class CatizenConfig:
     community_fixes_path: Path = MEMORY_ROOT / "data" / "community-fixes.json"
     ci_policy_path: Path = CI_ROOT / "policy.yaml"
     ops_config_path: Path = OPS_ROOT / "agent" / "config.yaml"
-    host: str = "127.0.0.1"
-    port: int = 8900
+    host: str = "0.0.0.0" if (os.environ.get("RENDER") or os.environ.get("PORT")) else "127.0.0.1"
+    port: int = int(os.environ.get("PORT", "8900"))
 
     @classmethod
     def load(cls, workspace: Path | None = None) -> CatizenConfig:
         base = workspace.resolve() if workspace is not None else CATIZEN_ROOT
         data_dir = base / ".catizen"
+        default_host = os.environ.get("HOST") or (
+            "0.0.0.0" if (os.environ.get("RENDER") or os.environ.get("PORT")) else "127.0.0.1"
+        )
+        default_port = int(os.environ.get("PORT", "8900"))
         return cls(
             root=CATIZEN_ROOT,
             data_dir=data_dir,
             audit_log_path=data_dir / "audit.jsonl",
             runlog_path=data_dir / "runlog.jsonl",
+            host=default_host,
+            port=default_port,
         )
