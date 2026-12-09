@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="CATIZEN Unified Autonomous Engineering Engine">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140706"/>
+      <stop offset="55%" stop-color="#1f0a07"/>
+      <stop offset="100%" stop-color="#111116"/>
+    </linearGradient>
+    <linearGradient id="emberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#eb4624"/>
+      <stop offset="100%" stop-color="#ff7a59"/>
+    </linearGradient>
+    <pattern id="ribs" width="28" height="320" patternUnits="userSpaceOnUse">
+      <rect width="24" height="320" fill="#eb4624" fill-opacity="0.11"/>
+      <rect x="24" width="4" height="320" fill="#000000" fill-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="8" fill="url(#bgGrad)"/>
+  <rect x="540" width="660" height="320" fill="url(#ribs)"/>
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="8" fill="none" stroke="#ffffff" stroke-opacity="0.14"/>
+
+  <!-- Emblem -->
+  <g transform="translate(68, 72)">
+    <path d="M36 0L70 19.5V58.5L36 78L2 58.5V19.5L36 0Z" fill="none" stroke="#eb4624" stroke-width="3.2"/>
+    <path d="M36 16L54 26.5V47.5L36 58L18 47.5V26.5L36 16Z" fill="none" stroke="#ff7a59" stroke-width="2.2"/>
+    <circle cx="36" cy="37" r="5" fill="#eb4624"/>
+  </g>
+
+  <text x="166" y="114" fill="#ffffff" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="52" font-weight="800" letter-spacing="3">CATIZEN</text>
+  <text x="168" y="148" fill="#ff8a6b" font-family="JetBrains Mono, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="2">UNIFIED AUTONOMOUS ENGINEERING ENGINE · BY ARYAN VISHWAKARMA</text>
+
+  <text x="68" y="205" fill="#d4d4dc" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="20">
+    Sub-millisecond fix memory, deterministic CI gatekeeping, and fail-closed ops verification.
+  </text>
+
+  <!-- Stat chips -->
+  <g transform="translate(68, 236)" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="700">
+    <rect width="195" height="38" rx="4" fill="#eb4624"/>
+    <text x="18" y="24" fill="#ffffff">270+ FIXES INDEXED</text>
+
+    <rect x="210" width="185" height="38" rx="4" fill="#1b1c22" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="228" y="24" fill="#ffffff">93.3% RECALL@5</text>
+
+    <rect x="410" width="215" height="38" rx="4" fill="#1b1c22" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="428" y="24" fill="#ffffff">0% FALSE FIX CLAIMS</text>
+
+    <rect x="640" width="215" height="38" rx="4" fill="#1b1c22" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="658" y="24" fill="#4ade80">SHA-256 AUDIT CHAIN</text>
+  </g>
+</svg>

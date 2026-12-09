@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 440" width="1160" height="440" role="img" aria-label="CATIZEN Three-Engine Unified Architecture Diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#eb4624"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="440" rx="8" fill="#121318" stroke="#ffffff" stroke-opacity="0.14"/>
+
+  <text x="36" y="42" fill="#ffffff" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="700">CATIZEN 5-Stage Unified Execution Architecture</text>
+  <text x="36" y="64" fill="#9c9ca6" font-family="JetBrains Mono, Consolas, monospace" font-size="12">INPUT SIGNAL (CI LOG / STACK TRACE / K8S ALERT / PROPOSED TOOL CALL) -&gt; FAIL-CLOSED VERIFIED OUTCOME</text>
+
+  <!-- 5 Pipeline Stages -->
+  <g transform="translate(36, 92)" font-family="Inter, Segoe UI, sans-serif">
+    <rect width="194" height="106" rx="4" fill="#1b1c22" stroke="#eb4624" stroke-opacity="0.6"/>
+    <text x="14" y="26" fill="#eb4624" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">01 · REDACT</text>
+    <text x="14" y="50" fill="#ffffff" font-size="15" font-weight="700">Secret &amp; PII Scrub</text>
+    <text x="14" y="72" fill="#9c9ca6" font-size="12">Regex + env secret masking</text>
+    <text x="14" y="90" fill="#9c9ca6" font-size="12">before storage or lookup</text>
+
+    <line x1="196" y1="53" x2="224" y2="53" stroke="#eb4624" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <g transform="translate(228, 0)">
+      <rect width="194" height="106" rx="4" fill="#1b1c22" stroke="#ffffff" stroke-opacity="0.2"/>
+      <text x="14" y="26" fill="#eb4624" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">02 · RECALL</text>
+      <text x="14" y="50" fill="#ffffff" font-size="15" font-weight="700">L0-L3 Fix Memory</text>
+      <text x="14" y="72" fill="#9c9ca6" font-size="12">BM25 + dense vector search</text>
+      <text x="14" y="90" fill="#9c9ca6" font-size="12">across 270+ verified fixes</text>
+    </g>
+
+    <line x1="424" y1="53" x2="452" y2="53" stroke="#eb4624" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <g transform="translate(456, 0)">
+      <rect width="194" height="106" rx="4" fill="#1b1c22" stroke="#ffffff" stroke-opacity="0.2"/>
+      <text x="14" y="26" fill="#eb4624" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">03 · ROUTE</text>
+      <text x="14" y="50" fill="#ffffff" font-size="15" font-weight="700">Triage &amp; Tier-0</text>
+      <text x="14" y="72" fill="#9c9ca6" font-size="12">Real/flaky/infra classifier +</text>
+      <text x="14" y="90" fill="#9c9ca6" font-size="12">zero-token Tier-0 playbooks</text>
+    </g>
+
+    <line x1="652" y1="53" x2="680" y2="53" stroke="#eb4624" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <g transform="translate(684, 0)">
+      <rect width="194" height="106" rx="4" fill="#1b1c22" stroke="#eb4624"/>
+      <text x="14" y="26" fill="#eb4624" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">04 · DUAL GATE</text>
+      <text x="14" y="50" fill="#ffffff" font-size="15" font-weight="700">Fail-Closed Guard</text>
+      <text x="14" y="72" fill="#9c9ca6" font-size="12">CI Gatekeeper + Ops Guard</text>
+      <text x="14" y="90" fill="#9c9ca6" font-size="12">must both approve writes</text>
+    </g>
+
+    <line x1="880" y1="53" x2="908" y2="53" stroke="#eb4624" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <g transform="translate(912, 0)">
+      <rect width="176" height="106" rx="4" fill="#1b1c22" stroke="#22c55e" stroke-opacity="0.7"/>
+      <text x="14" y="26" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">05 · AUDIT</text>
+      <text x="14" y="50" fill="#ffffff" font-size="15" font-weight="700">SHA-256 Chain</text>
+      <text x="14" y="72" fill="#9c9ca6" font-size="12">Tamper-evident hash</text>
+      <text x="14" y="90" fill="#9c9ca6" font-size="12">ledger + Ed25519 receipt</text>
+    </g>
+  </g>
+
+  <!-- Three Core Subsystems -->
+  <g transform="translate(36, 234)" font-family="Inter, Segoe UI, sans-serif">
+    <rect width="346" height="168" rx="4" fill="#17181e" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="18" y="30" fill="#eb4624" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">SUBSYSTEM 01 · engines/memory</text>
+    <text x="18" y="56" fill="#ffffff" font-size="18" font-weight="700">CATIZEN Memory</text>
+    <text x="18" y="82" fill="#a1a1aa" font-size="13">• TypeScript monorepo + MCP server</text>
+    <text x="18" y="104" fill="#a1a1aa" font-size="13">• 270+ indexed fixes + applicability filter</text>
+    <text x="18" y="126" fill="#a1a1aa" font-size="13">• Ed25519 lock-signed regression guard</text>
+    <text x="18" y="148" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="11.5">-24.2% wall time · -23.9% tokens</text>
+
+    <g transform="translate(371, 0)">
+      <rect width="346" height="168" rx="4" fill="#17181e" stroke="#ffffff" stroke-opacity="0.16"/>
+      <text x="18" y="30" fill="#eb4624" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">SUBSYSTEM 02 · engines/ci</text>
+      <text x="18" y="56" fill="#ffffff" font-size="18" font-weight="700">CATIZEN CI</text>
+      <text x="18" y="82" fill="#a1a1aa" font-size="13">• Triage classifier (real / infra / flaky)</text>
+      <text x="18" y="104" fill="#a1a1aa" font-size="13">• Hybrid dense+sparse code localisation</text>
+      <text x="18" y="126" fill="#a1a1aa" font-size="13">• 3-layer tool Gatekeeper &amp; sandbox pytest</text>
+      <text x="18" y="148" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="11.5">93.3% Recall@5 · 20/20 blocked</text>
+    </g>
+
+    <g transform="translate(742, 0)">
+      <rect width="346" height="168" rx="4" fill="#17181e" stroke="#ffffff" stroke-opacity="0.16"/>
+      <text x="18" y="30" fill="#eb4624" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">SUBSYSTEM 03 · engines/ops</text>
+      <text x="18" y="56" fill="#ffffff" font-size="18" font-weight="700">CATIZEN Ops</text>
+      <text x="18" y="82" fill="#a1a1aa" font-size="13">• Tier-0 playbooks + conformal diagnosis</text>
+      <text x="18" y="104" fill="#a1a1aa" font-size="13">• K8s YAML diff, RBAC &amp; scope guard</text>
+      <text x="18" y="126" fill="#a1a1aa" font-size="13">• Independent health verify &amp; rollback</text>
+      <text x="18" y="148" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="11.5">0% false claims · $0.050/incident</text>
+    </g>
+  </g>
+</svg>
