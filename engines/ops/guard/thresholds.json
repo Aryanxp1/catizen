@@ -12,7 +12,7 @@
     "report": "results/guard.md",
     "seed": 13
   },
-  "code_version": "7ac024874f56",
+  "code_version": "cba5f9c7657e",
   "model": "knowledgator/gliclass-instruct-large-v1.0",
-  "version": "thr-b2c88e377b3d"
+  "version": "thr-b5593256777d"
 }

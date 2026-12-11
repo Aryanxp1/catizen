@@ -52,7 +52,10 @@ def code_version() -> str:
     """sha256 over CODE_PATHS, first 12 hex characters."""
     digest = hashlib.sha256()
     for path in CODE_PATHS:
-        digest.update(path.name.encode() + b"\0" + path.read_bytes() + b"\0")
+        # Git may check the same blob out with LF or CRLF. Hash the normalized bytes so the
+        # calibration fingerprint is identical on Windows and Linux runners.
+        source = path.read_bytes().replace(b"\r\n", b"\n")
+        digest.update(path.name.encode() + b"\0" + source + b"\0")
     return digest.hexdigest()[:_VERSION_HEX]
 
 

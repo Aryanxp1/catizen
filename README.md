@@ -153,7 +153,7 @@ All three subsystems are integrated and verified inside a single unified workspa
 
 - **Unified Python Package (`catizen/`):** `ensure_engine_paths()` automatically wires `engines/ci/src` and `engines/ops` in-process, includes cross-platform Windows `fcntl`/`SIGHUP`/`fchmod` compatibility shims (`catizen/config.py`, `engines/ops/catizen_common/`), and provides pure-stdlib fast fallbacks when run without optional packages.
 - **TypeScript Workspace (`engines/memory/`):** Built cleanly with `tsc -p tsconfig.build.json` (`0` TypeScript errors) and wired into `python -m catizen memory <cmd>` via Node.js.
-- **Calibrated Guard Thresholds (`engines/ops/guard/thresholds.json`):** Synced with `guard/rules.py`, `guard/policy.py`, and `guard/proposal.py` (`code_version: 7ac024874f56`, `534/534` guard tests passing).
+- **Calibrated Guard Thresholds (`engines/ops/guard/thresholds.json`):** Synced with `guard/rules.py`, `guard/policy.py`, and `guard/proposal.py` (`code_version: cba5f9c7657e`, `534/534` guard tests passing).
 
 ### Local Quickstart
 

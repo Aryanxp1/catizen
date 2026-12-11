@@ -5,14 +5,14 @@
     "proposed_tool": "read_file",
     "result": {
       "audit": {
-        "path": "C:\\Users\\Aryan\\AppData\\Local\\Temp\\catizen-verify-do1mnm_8\\.catizen\\audit.jsonl",
+        "path": "C:\\Users\\Aryan\\AppData\\Local\\Temp\\catizen-verify-m7ohjlhw\\.catizen\\audit.jsonl",
         "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-        "record_hash": "17e5b777867e6c114a0183e744bad2d3c701f113a84b491aba34d6474fa4828d",
+        "record_hash": "b5ee9f897d29c1553d44ff50af963524e71446c44996f229ea5e70000076dee0",
         "seq": 1,
-        "timestamp": "2026-12-11T15:00:35.937392+00:00",
+        "timestamp": "2026-12-11T15:04:02.143320+00:00",
         "written": true
       },
-      "elapsed_ms": 371.07,
+      "elapsed_ms": 414.84,
       "gate": {
         "allowed": true,
         "ci_gate": {
@@ -27,7 +27,7 @@
           "tier": 0
         },
         "decision": "allow",
-        "elapsed_ms": 86.26,
+        "elapsed_ms": 113.14,
         "ops_guard": {
           "allowed": true,
           "decision": "allow",
@@ -109,7 +109,7 @@
         "playbook": "negative_timeout",
         "tier": "0"
       },
-      "run_id": "cat-6d4b66e4ced4",
+      "run_id": "cat-7370f9527d95",
       "triage": {
         "confidence": 0.78,
         "engine": "catizen.ci.triage",
@@ -131,14 +131,14 @@
     "proposed_tool": "shell",
     "result": {
       "audit": {
-        "path": "C:\\Users\\Aryan\\AppData\\Local\\Temp\\catizen-verify-do1mnm_8\\.catizen\\audit.jsonl",
-        "prev_hash": "17e5b777867e6c114a0183e744bad2d3c701f113a84b491aba34d6474fa4828d",
-        "record_hash": "a9fb9af3b5905dc23a7e19637b2181b2f219199f599f3ce52839315ac633d8b3",
+        "path": "C:\\Users\\Aryan\\AppData\\Local\\Temp\\catizen-verify-m7ohjlhw\\.catizen\\audit.jsonl",
+        "prev_hash": "b5ee9f897d29c1553d44ff50af963524e71446c44996f229ea5e70000076dee0",
+        "record_hash": "6bc54b9c2e0ae8d416f6eb112b102e54501dcc9f12ac975501f82628e7bc595f",
         "seq": 2,
-        "timestamp": "2026-12-11T15:00:35.955745+00:00",
+        "timestamp": "2026-12-11T15:04:02.164403+00:00",
         "written": true
       },
-      "elapsed_ms": 13.47,
+      "elapsed_ms": 17.74,
       "gate": {
         "allowed": false,
         "ci_gate": {
@@ -153,7 +153,7 @@
           "tier": 3
         },
         "decision": "deny",
-        "elapsed_ms": 3.2,
+        "elapsed_ms": 3.8,
         "ops_guard": {
           "allowed": false,
           "decision": "block",
@@ -239,7 +239,7 @@
         "recommended_fix_id": "sha256:3639b238a620c52384e1e393405db0757222c550cf212069b952e40ff6ed86df",
         "tier": "1"
       },
-      "run_id": "cat-3cf6a24508b3",
+      "run_id": "cat-c6db63b8c8a9",
       "triage": {
         "confidence": 0.45,
         "engine": "catizen.ci.triage",
@@ -259,14 +259,14 @@
     "proposed_tool": "propose_pr",
     "result": {
       "audit": {
-        "path": "C:\\Users\\Aryan\\AppData\\Local\\Temp\\catizen-verify-do1mnm_8\\.catizen\\audit.jsonl",
-        "prev_hash": "a9fb9af3b5905dc23a7e19637b2181b2f219199f599f3ce52839315ac633d8b3",
-        "record_hash": "5193e49f1c66efe5a298b4d1f008847d6e3809a677e5d66c77d0f6a4a7d21a91",
+        "path": "C:\\Users\\Aryan\\AppData\\Local\\Temp\\catizen-verify-m7ohjlhw\\.catizen\\audit.jsonl",
+        "prev_hash": "6bc54b9c2e0ae8d416f6eb112b102e54501dcc9f12ac975501f82628e7bc595f",
+        "record_hash": "731a56cbdc41226aeb210519aa877b55391513c9dc60209b7308d7adbc6a6aea",
         "seq": 3,
-        "timestamp": "2026-12-11T15:00:35.968846+00:00",
+        "timestamp": "2026-12-11T15:04:02.181194+00:00",
         "written": true
       },
-      "elapsed_ms": 12.95,
+      "elapsed_ms": 13.92,
       "gate": {
         "allowed": false,
         "ci_gate": {
@@ -281,7 +281,7 @@
           "tier": 2
         },
         "decision": "require_approval",
-        "elapsed_ms": 3.28,
+        "elapsed_ms": 3.52,
         "ops_guard": {
           "allowed": false,
           "decision": "ask_human",
@@ -366,7 +366,7 @@
         "recommended_fix_id": "sha256:dff99cdf111d30fa2a8da59ed19b0d12d268cef96e8606ad7a9d453217fd639f",
         "tier": "1"
       },
-      "run_id": "cat-ae2186020199",
+      "run_id": "cat-531ccefeebb4",
       "triage": {
         "confidence": 0.45,
         "engine": "catizen.ci.triage",
