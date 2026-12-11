@@ -4,6 +4,8 @@
 
 <br />
 
+[![CI](https://github.com/Aryanxp1/catizen/actions/workflows/ci.yml/badge.svg)](https://github.com/Aryanxp1/catizen/actions/workflows/ci.yml)
+[![Verification](https://img.shields.io/badge/verification-9%2F9%20passing-22c55e?style=for-the-badge)](evidence/latest/summary.json)
 [![Live Deployment](https://img.shields.io/badge/LIVE_DEMO-catizen--b4p7.onrender.com-eb4624?style=for-the-badge&logo=render&logoColor=white)](https://catizen-b4p7.onrender.com/)
 [![Version](https://img.shields.io/badge/version-1.0.0-141418?style=for-the-badge)](pyproject.toml)
 [![Author](https://img.shields.io/badge/author-Aryan_Vishwakarma-141418?style=for-the-badge)](LICENSE)
