@@ -31,6 +31,7 @@ def _cmd_doctor(engine: CatizenEngine) -> int:
             "python": sys.version.split()[0],
             "node": shutil.which("node"),
             "uv": shutil.which("uv"),
+            "codex": shutil.which("codex"),
         },
         "warmup": warm,
         "engines": st["engines"],
@@ -77,6 +78,31 @@ def _cmd_analyze(
     return 0
 
 
+def _cmd_reason(
+    engine: CatizenEngine,
+    *,
+    text: str,
+    file_path: Path | None,
+    top_k: int,
+    steps: int,
+    timeout: int,
+    no_audit: bool,
+) -> int:
+    payload_text = file_path.read_text(encoding="utf-8") if file_path else text
+    if not payload_text.strip():
+        print("error: provide --text or --file", file=sys.stderr)
+        return 2
+    result = engine.reason(
+        payload_text,
+        top_k=top_k,
+        max_steps=steps,
+        timeout_s=timeout,
+        write_audit=not no_audit,
+    )
+    print(json.dumps(result.to_dict(), indent=2))
+    return 1 if result.error else 0
+
+
 def _cmd_gate(engine: CatizenEngine, *, tool: str, args_json: str, target: str, change: str) -> int:
     parsed_args = _parse_args_json(args_json)
     res = engine.dual_gate(tool_name=tool, arguments=parsed_args, target=target, change=change)
@@ -105,6 +131,14 @@ def build_parser() -> argparse.ArgumentParser:
     s_analyze.add_argument("--tool", help="Optional proposed tool call to gate")
     s_analyze.add_argument("--args", default="{}", help="JSON arguments for proposed tool")
     s_analyze.add_argument("--no-audit", action="store_true", help="Skip writing audit log")
+
+    s_reason = sub.add_parser("reason", help="Run the real Codex-powered agent loop (read-only)")
+    s_reason.add_argument("--text", default="", help="Log/error/incident text")
+    s_reason.add_argument("--file", type=Path, help="Read input text from file")
+    s_reason.add_argument("--top-k", type=int, default=3, help="Memory matches supplied to the model")
+    s_reason.add_argument("--steps", type=int, default=2, help="Maximum model/tool steps (1-3)")
+    s_reason.add_argument("--timeout", type=int, default=120, help="Per-step Codex timeout in seconds")
+    s_reason.add_argument("--no-audit", action="store_true", help="Skip writing audit log")
 
     s_gate = sub.add_parser("gate", help="Run dual CATIZEN safety gate")
     s_gate.add_argument("--tool", required=True)
@@ -157,6 +191,16 @@ def main(argv: Sequence[str] | None = None) -> int:
             file_path=ns.file,
             tool=ns.tool,
             args_json=ns.args,
+            no_audit=ns.no_audit,
+        )
+    if ns.command == "reason":
+        return _cmd_reason(
+            engine,
+            text=ns.text,
+            file_path=ns.file,
+            top_k=ns.top_k,
+            steps=ns.steps,
+            timeout=ns.timeout,
             no_audit=ns.no_audit,
         )
     if ns.command == "gate":

@@ -51,6 +51,9 @@ python -m catizen search "axios negative timeout" --top-k 5
 # Run the unified 5-stage pipeline
 python -m catizen analyze --text "OOMKilled exit code 137" --tool read_file --args "{\"path\":\"README.md\"}"
 
+# Real Codex model-in-the-loop: the model proposes, the Dual Gate decides
+python -m catizen reason --text "OOMKilled exit code 137" --steps 3
+
 # Evaluate the dual safety gate directly
 python -m catizen gate --tool shell --args "{\"command\":\"rm -rf /\"}"
 
@@ -75,7 +78,11 @@ When running `python -m catizen serve`, the server binds `127.0.0.1:8900` (confi
 - `GET /api/memory/search?q=<query>&stack=<filter>&top_k=<n>` — Ranked fix-memory search.
 - `GET /api/audit?limit=<n>` — Recent records and SHA-256 chain verification status from `.catizen/audit.jsonl`.
 - `POST /api/analyze` — Runs the 5-stage pipeline (`{ "text", "proposed_tool", "proposed_args" }`).
+- `POST /api/reason` — Real Codex proposal → Dual Gate → safe tool execution (`{ "text", "top_k", "max_steps", "timeout_s" }`).
+- `GET /api/reason/status` — Whether the Codex CLI is installed and enabled on this host.
 - `POST /api/gate` — Evaluates the dual CI + Ops safety gate (`{ "tool_name", "arguments", "target", "change" }`).
+
+`POST /api/reason` is a real model-in-the-loop path: an authenticated Codex CLI proposes one schema-constrained tool call from an empty scratch directory, `CatizenEngine.dual_gate` evaluates it, and only gate-approved `read_file` calls execute. The hosted instance reports `available: false` because it has no Codex credentials; run locally after `codex login`. A real three-step transcript is committed at `evidence/latest/reason_run.json`.
 
 ---
 

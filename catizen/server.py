@@ -15,6 +15,7 @@ from urllib.parse import parse_qs, urlparse
 
 from catizen.config import OWNER, PROJECT_NAME, VERSION, CatizenConfig
 from catizen.pipeline import CatizenEngine
+from catizen.reasoner import codex_available
 
 _UI_FILE = Path(__file__).resolve().parent / "ui" / "index.html"
 _MAX_BODY_BYTES = 1_048_576
@@ -259,6 +260,16 @@ def make_handler(engine: CatizenEngine) -> type[BaseHTTPRequestHandler]:
             if parsed.path == "/api/showcase":
                 self._send_json(HTTPStatus.OK, _load_showcase_data(engine.cfg))
                 return
+            if parsed.path == "/api/reason/status":
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "available": codex_available(),
+                        "enabled": os.environ.get("CATIZEN_ENABLE_REASON", "1") != "0",
+                        "model": "authenticated Codex CLI",
+                    },
+                )
+                return
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "not found"})
 
         def _handle_post(self) -> None:
@@ -284,6 +295,32 @@ def make_handler(engine: CatizenEngine) -> type[BaseHTTPRequestHandler]:
                     write_audit=bool(body.get("write_audit", True)),
                 )
                 self._send_json(HTTPStatus.OK, res.to_dict())
+                return
+
+            if parsed.path == "/api/reason":
+                if os.environ.get("CATIZEN_ENABLE_REASON", "1") == "0":
+                    self._send_json(HTTPStatus.FORBIDDEN, {"error": "Codex reasoning is disabled"})
+                    return
+                if not codex_available():
+                    self._send_json(
+                        HTTPStatus.SERVICE_UNAVAILABLE,
+                        {"error": "Codex CLI is not installed or not signed in on this host."},
+                    )
+                    return
+                text = str(body.get("text", "")).strip()
+                if not text:
+                    raise BadRequestError("text is required")
+                result = engine.reason(
+                    text,
+                    top_k=_body_int(body, "top_k", 3, minimum=1, maximum=10),
+                    max_steps=_body_int(body, "max_steps", 2, minimum=1, maximum=3),
+                    timeout_s=_body_int(body, "timeout_s", 120, minimum=10, maximum=300),
+                    write_audit=bool(body.get("write_audit", True)),
+                )
+                self._send_json(
+                    HTTPStatus.OK if not result.error else HTTPStatus.BAD_GATEWAY,
+                    result.to_dict(),
+                )
                 return
 
             if parsed.path == "/api/gate":

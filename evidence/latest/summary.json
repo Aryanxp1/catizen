@@ -12,12 +12,13 @@
     "fix_memory_loaded": true,
     "human_approval_required": true,
     "memory_search_returns_match": true,
+    "reasoner_contract_safe": true,
     "safe_read_allowed": true,
     "secrets_and_pii_redacted": true
   },
   "failed": 0,
-  "generated_at": "2026-12-11T15:42:15.918361+00:00",
-  "git_commit": "b7afa0f",
+  "generated_at": "2026-12-11T16:37:29.214303+00:00",
+  "git_commit": "d4bb075",
   "memory_matches": [
     {
       "id": "sha256:cb8f638d3d740b54318200cea5e70f5dd957a8546aca6871b23b0ca21a3ae5d0",
@@ -57,12 +58,12 @@
     }
   ],
   "owner": "Aryan Vishwakarma",
-  "passed": 9,
+  "passed": 10,
   "project": "CATIZEN",
-  "total": 9,
+  "total": 10,
   "version": "1.0.0",
   "warmup": {
     "fixes_indexed": 270,
-    "warmup_ms": 68.47
+    "warmup_ms": 77.11
   }
 }
