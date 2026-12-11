@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -37,7 +37,8 @@ test("concurrent loads share one in-flight fetch", async () => {
 function makeRepo() {
   const repo = mkdtempSync(join(tmpdir(), "catizen-repair-repo-"));
   execFileSync("git", ["init", "-q", "-b", "feature/dedupe"], { cwd: repo });
-  execFileSync("mkdir", ["-p", "src", "test"], { cwd: repo });
+  mkdirSync(join(repo, "src"), { recursive: true });
+  mkdirSync(join(repo, "test"), { recursive: true });
   writeFileSync(join(repo, "src/cache.mjs"), buggy);
   writeFileSync(join(repo, "test/cache.test.mjs"), regression);
   writeFileSync(join(repo, "package-lock.json"), "{}\n");
@@ -181,7 +182,7 @@ test("prepare → verify → protect → guard → rollback loop over MCP stdio"
 test("guard reports invalid locks as configuration errors and missing tests as inconclusive", async () => {
   const repo = makeRepo();
   try {
-    execFileSync("mkdir", ["-p", ".catizen"], { cwd: repo });
+    mkdirSync(join(repo, ".catizen"), { recursive: true });
     writeFileSync(join(repo, ".catizen/immunity.lock.json"), "{");
     assert.equal((await runGuard({ repo })).exitCode, 3);
     writeFileSync(join(repo, ".catizen/immunity.lock.json"), JSON.stringify({
@@ -201,7 +202,8 @@ test("guard re-verifies protections when a transitive dependency of a watched fi
   const repo = mkdtempSync(join(tmpdir(), "catizen-deep-hash-"));
   try {
     execFileSync("git", ["init", "-q"], { cwd: repo });
-    execFileSync("mkdir", ["-p", "src", "test"], { cwd: repo });
+    mkdirSync(join(repo, "src"), { recursive: true });
+    mkdirSync(join(repo, "test"), { recursive: true });
     writeFileSync(join(repo, "src/helper.mjs"), "export const factor = 2;\n");
     writeFileSync(join(repo, "src/api.mjs"), "import { factor } from './helper.mjs';\nexport const double = (n) => n * factor;\n");
     writeFileSync(join(repo, "test/api.test.mjs"), "import assert from 'node:assert/strict';\nimport test from 'node:test';\nimport { double } from '../src/api.mjs';\ntest('double', () => assert.equal(double(2), 4));\n");
@@ -247,7 +249,7 @@ test("the warm index reader returns exactly what the indexer rebuilds, and rejec
   const repo = mkdtempSync(join(tmpdir(), "catizen-index-parity-"));
   try {
     execFileSync("git", ["init", "-q"], { cwd: repo });
-    execFileSync("mkdir", ["-p", "src"], { cwd: repo });
+    mkdirSync(join(repo, "src"), { recursive: true });
     writeFileSync(join(repo, "src/helper.mjs"), "export const factor = 2;\n");
     writeFileSync(join(repo, "src/api.mjs"), "import { factor } from './helper.mjs';\nexport const double = (n) => n * factor;\n");
     writeFileSync(join(repo, "src/api.test.mjs"), "import './api.mjs';\n");

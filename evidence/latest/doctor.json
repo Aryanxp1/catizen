@@ -1,0 +1,39 @@
+{
+  "engines": {
+    "ci": {
+      "engine": "catizen.ci",
+      "exists": true,
+      "native_yaml_loaded": true,
+      "policy_file_present": true,
+      "root": "C:\\Users\\Aryan\\Development\\hack\\inferno\\CATIZEN\\engines\\ci"
+    },
+    "memory": {
+      "community_fixes_indexed": 270,
+      "engine": "catizen.memory",
+      "exists": true,
+      "node_available": true,
+      "node_modules_installed": true,
+      "root": "C:\\Users\\Aryan\\Development\\hack\\inferno\\CATIZEN\\engines\\memory"
+    },
+    "ops": {
+      "console_present": true,
+      "contracts_present": true,
+      "engine": "catizen.ops",
+      "exists": true,
+      "native_yaml_loaded": true,
+      "root": "C:\\Users\\Aryan\\Development\\hack\\inferno\\CATIZEN\\engines\\ops"
+    }
+  },
+  "git_branch": "main",
+  "git_commit": "39cd031",
+  "node": "C:\\Program Files\\nodejs\\node.EXE",
+  "owner": "Aryan Vishwakarma",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "project": "CATIZEN",
+  "python": "3.12.10",
+  "version": "1.0.0",
+  "warmup": {
+    "fixes_indexed": 270,
+    "warmup_ms": 52.27
+  }
+}

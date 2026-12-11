@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import sys
+from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -38,10 +39,8 @@ def _ensure_windows_fcntl_shim() -> None:
         def flock(fd: Any, operation: int) -> None:
             fileno = fd.fileno() if hasattr(fd, "fileno") else int(fd)
             if operation & 8:  # LOCK_UN
-                try:
+                with suppress(OSError):
                     msvcrt.locking(fileno, msvcrt.LK_UNLCK, 1)
-                except OSError:
-                    pass
                 return
             mode = msvcrt.LK_NBLCK if (operation & 4) else msvcrt.LK_LOCK
             try:

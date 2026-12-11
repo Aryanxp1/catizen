@@ -471,8 +471,8 @@ class OpsBridge:
     def status(self) -> dict[str, Any]:
         native_guard = False
         try:
-            import yaml  # noqa: F401
             import ruamel.yaml  # noqa: F401
+            import yaml  # noqa: F401
             native_guard = True
         except ImportError:
             native_guard = False

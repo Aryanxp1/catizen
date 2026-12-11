@@ -42,3 +42,13 @@ include = ["catizen*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["catizen", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+# The repository keeps some long explanatory strings in source and fixtures.
+ignore = ["E501"]

@@ -1,0 +1,30 @@
+# Gitleaks configuration for the CATIZEN repository.
+# The default rules stay enabled; this file only excludes vendored dependencies,
+# generated output, and test fixtures that intentionally contain fake credentials.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Vendored, generated, and test-fixture paths; placeholder credentials."
+paths = [
+  '''(?i)(^|/)\.venv(-dev)?/''',
+  '''(?i)(^|/)targets/''',
+  '''(?i)(^|/)node_modules/''',
+  '''(?i)(^|/)dist/''',
+  '''(?i)(^|/)__pycache__/''',
+  '''(?i)(^|/)\.git/''',
+  '''(?i)(^|/)tests?/''',
+  '''(?i)(^|/)fixtures?/''',
+  '''(?i)(^|/)docs?/''',
+  '''(?i)engines/memory/apps/api/README\.md$''',
+  '''(?i)engines/memory/apps/marketplace/src/pages/publish\.ts$''',
+  '''(?i)engines/ops/platform/manifests/monitoring/rendered\.yaml$''',
+]
+regexes = [
+  '''sha256:YOUR_DIGEST''',
+  '''YOUR_[A-Z0-9_]+''',
+  '''<[^>]*(?:token|secret|api[_-]?key|password)[^>]*>''',
+  '''Bearer\s+\$\{?[A-Z_]+\}?''',
+  '''ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ123456''',
+]

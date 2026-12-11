@@ -133,14 +133,18 @@ function makeTemplate(rule: Rule): RepairTemplate {
     preconditions: { matchPattern: match, absentPattern },
     applyDeterministic(source, _filePath) {
       const failure = (reason: string): TemplateApplication => ({ applied: false, reason, templateId: template.id, templateVersion: template.version });
-      if (absentPattern.test(source)) return failure("Template already appears to be applied.");
-      const found = match.exec(source);
+      // Match and patch a normalized copy so templates behave identically on LF and CRLF checkouts.
+      const eol = source.includes("\r\n") ? "\r\n" : "\n";
+      const normalized = source.replace(/\r\n/g, "\n");
+      if (absentPattern.test(normalized)) return failure("Template already appears to be applied.");
+      const found = match.exec(normalized);
       if (!found) return failure("Source did not match the template precondition.");
-      const patchedSource = replace(source, found);
-      if (!patchedSource || patchedSource === source) return failure("Template could not produce a safe patch.");
+      const patchedSource = replace(normalized, found);
+      if (!patchedSource || patchedSource === normalized) return failure("Template could not produce a safe patch.");
       const marked = `${patchedSource}\n/* catizen-template:${template.id}:${template.version} */\n`;
       // The preview compares the real code change only; the idempotence marker is appended to patchedSource alone.
-      return { applied: true, patchedSource: marked, diffPreview: buildUnifiedDiff(source, patchedSource), templateId: template.id, templateVersion: template.version };
+      const restored = eol === "\n" ? marked : marked.replace(/\n/g, eol);
+      return { applied: true, patchedSource: restored, diffPreview: buildUnifiedDiff(normalized, patchedSource), templateId: template.id, templateVersion: template.version };
     },
   };
 }

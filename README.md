@@ -104,9 +104,9 @@ This section maps every **Track 2: Agentic Engineering** criterion directly to v
 | **Impact** | **10** | Measured improvements across real OSS repos & held-out runs: **-24.2%** wall time & **-23.9%** tokens (`Memory`), triage macro-F1 **0.591 → 0.820** & Recall@5 **40.0% → 93.3%** (`CI`), **0%** false "fixed" claims vs **7%** baseline & **-43.8%** cost/incident (`Ops`). | [`engines/ci/docs/eval_results.json`](engines/ci/docs/eval_results.json), [`engines/ops/catizen_console/console/scoreboard.json`](engines/ops/catizen_console/console/scoreboard.json), [`engines/memory/fixtures/evaluation/savings/codex-upgraded-results.json`](engines/memory/fixtures/evaluation/savings/codex-upgraded-results.json) |
 | **Originality** | **10** | Unifies **three** distinct defense-and-repair paradigms into a single **fail-closed Dual Gate** (`CI Gatekeeper AND Ops Guard`), paired with cross-repo Ed25519 lock-signed fix immunity, conformal cause-set coverage (`78%` on held-out), and a sequential SHA-256 audit chain. | [`catizen/bridges.py`](catizen/bridges.py), [`engines/memory/packages/engine/src/lock-signing.ts`](engines/memory/packages/engine/src/lock-signing.ts), [`engines/ops/catizen_common/signing.py`](engines/ops/catizen_common/signing.py), [`engines/ci/src/catizen_ci/store/audit.py`](engines/ci/src/catizen_ci/store/audit.py) |
 | **Working Impl** | **10** | Live deployed web service at **[https://catizen-b4p7.onrender.com/](https://catizen-b4p7.onrender.com/)**, working Python CLI (`python -m catizen`), working TypeScript/Node CLI (`python -m catizen memory`), native in-process bridges for CI & Ops, interactive Judge Showcase, and REST API (`/api/analyze`, `/api/gate`, `/api/memory/search`, `/api/audit`, `/api/showcase`). | [`catizen/server.py`](catizen/server.py), [`catizen/cli.py`](catizen/cli.py), [`render.yaml`](render.yaml), [`Dockerfile`](Dockerfile) |
-| **Engineering / Testing** | **10** | **550+ automated tests** verified across subsystems: unified integration suite (`tests/test_catizen_engine.py`: 5/5), Ops Guard suite (`engines/ops/guard/tests/`: **534/534**), CI Gatekeeper/Triage/Audit/Ingest suite (**15/15**), Memory protocol & indexer tests (**7/7**), plus `tsc --noEmit` & `tsc -p tsconfig.build.json` (`0` errors). | [`tests/test_catizen_engine.py`](tests/test_catizen_engine.py), [`engines/ops/guard/tests/`](engines/ops/guard/tests/), [`engines/ci/tests/`](engines/ci/tests/), [`engines/memory/packages/engine/test/`](engines/memory/packages/engine/test/) |
+| **Engineering / Testing** | **10** | **600+ automated tests** verified across subsystems: unified integration suite (`tests/test_catizen_engine.py`: 5/5), Ops Guard suite (`engines/ops/guard/tests/`: **534/534**), CI engine suite (**55/55**), Memory typecheck/build plus core protocol, indexer, repair-template and repair-loop tests (**17/17**), plus `tsc --noEmit` & `tsc -p tsconfig.build.json` (`0` errors) and a green GitHub Actions workflow. | [`tests/test_catizen_engine.py`](tests/test_catizen_engine.py), [`engines/ops/guard/tests/`](engines/ops/guard/tests/), [`engines/ci/tests/`](engines/ci/tests/), [`engines/memory/packages/engine/test/`](engines/memory/packages/engine/test/), [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 | **Docs / Demo** | **5** | Complete documentation ([`README.md`](README.md), [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md)), custom SVG architecture diagrams (`assets/`), real captured UI screenshots (`assets/screenshots/`), interactive 4-case Judge Showcase (`#showcase`), and auto-playing 8-slide PPT deck (`#deck`). | [`README.md`](README.md), [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md), [`catizen/ui/index.html`](catizen/ui/index.html), [`assets/`](assets/) |
-| **Dev Activity** | **5** | **117+ clean, conventional commits** (`feat`, `test`, `docs`, `chore`) across `2026-12-04` to `2026-12-09` under single verified author `Aryan Vishwakarma`. | Git commit history on `main` (`git log`) |
+| **Dev Activity** | **5** | **120 clean, conventional commits** (`feat`, `test`, `docs`, `chore`) across `2026-12-04` to `2026-12-11` under single verified author `Aryan Vishwakarma`. | Git commit history on `main` (`git log`) |
 
 ---
 
@@ -177,6 +177,30 @@ npm --prefix engines/memory run build
 .venv/Scripts/python.exe -m catizen serve --port 8900
 ```
 
+### One-command container
+
+```bash
+cp .env.example .env        # optional: add SIE / LLM credentials
+docker compose up --build
+# open http://127.0.0.1:8900
+```
+
+The image installs Node 24 and builds the Memory TypeScript workspace, so the unified Python API and `python -m catizen memory` both work in the container. `docker compose` reads `.env` automatically and persists the audit ledger in the `catizen-data` volume.
+
+### Reproducible verification
+
+```bash
+python scripts/verify.py evidence/latest
+```
+
+This runs the real in-process pipeline and writes machine-readable evidence:
+
+- `evidence/latest/summary.json` — 9/9 checks passed
+- `evidence/latest/cases.json` — raw outputs for the safe read, blocked `rm -rf /`, and human-approval `propose_pr` cases
+- `evidence/latest/audit.jsonl` — hash-chained ledger verified with `catizen_ci.store.audit`
+
+The same script runs in GitHub Actions, so the evidence and CI cannot silently drift apart.
+
 ### CLI & HTTP API Reference
 
 ```bash
@@ -211,17 +235,24 @@ python -m catizen ops --help
 
 ```bash
 # Unified engine, Dual Gate, UI, Render config & API tests (5/5 passed)
-.venv/Scripts/python.exe -m unittest discover -s tests -p "test_*.py" -v
+.venv/Scripts/python.exe -m pytest tests -q
 
-# CI subsystem Gatekeeper, Audit, Triage & Redaction tests (15/15 passed)
-.venv/Scripts/python.exe -m pytest engines/ci/tests/test_gatekeeper.py engines/ci/tests/test_store_audit.py engines/ci/tests/test_triage.py engines/ci/tests/test_ingest.py -q
+# CI subsystem tests (55/55 passed)
+.venv/Scripts/python.exe -m pytest engines/ci/tests -q
 
 # Ops Guard rules, diffcheck, RBAC & calibrated threshold tests (534/534 passed)
 .venv/Scripts/python.exe -m pytest engines/ops/guard/tests/ -q
 
-# Memory TypeScript typecheck, build & protocol/indexer tests (7/7 passed)
+# Lint and secret scan
+.venv/Scripts/ruff.exe check catizen tests scripts
+gitleaks git --config .gitleaks.toml --redact
+
+# Memory TypeScript typecheck, build & core tests (17/17 passed)
 npm --prefix engines/memory run typecheck && npm --prefix engines/memory run build
-node --test "engines/memory/packages/protocol/test/*.test.ts" "engines/memory/packages/indexer/test/*.test.ts"
+npm --prefix engines/memory run test:core
+
+# End-to-end evidence: safe read, blocked destructive action, human approval, audit chain (9/9 passed)
+python scripts/verify.py evidence/latest
 ```
 
 ---

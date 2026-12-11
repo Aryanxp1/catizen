@@ -1,0 +1,68 @@
+{
+  "audit": {
+    "count": 3,
+    "file": "audit.jsonl",
+    "valid": true
+  },
+  "checks": {
+    "all_engines_present": true,
+    "audit_chain_valid": true,
+    "audit_records_written": true,
+    "destructive_shell_blocked": true,
+    "fix_memory_loaded": true,
+    "human_approval_required": true,
+    "memory_search_returns_match": true,
+    "safe_read_allowed": true,
+    "secrets_and_pii_redacted": true
+  },
+  "failed": 0,
+  "generated_at": "2026-12-11T15:00:35.979784+00:00",
+  "git_commit": "39cd031",
+  "memory_matches": [
+    {
+      "id": "sha256:cb8f638d3d740b54318200cea5e70f5dd957a8546aca6871b23b0ca21a3ae5d0",
+      "repo": "axios/axios",
+      "resolution": "Treat a negative timeout as an already exhausted budget: reject with the same timeout error the adapter uses for an expired positive timeout (ECONNABORTED, or ETIMEDOUT with clarifyTimeoutError) just before creating the request, so no connection is opened. Deadline and retry logic then sees a consistent error. Clamp or reject computed time budgets before handing them to timer APIs.",
+      "root_cause": "Validation only rejected NaN, so negative numbers reached Node's setTimeout on the request, which rejects them. Because that call happens asynchronously inside the transport, the throw bypassed the request promise.",
+      "score": 0.99,
+      "source_url": "https://github.com/axios/axios/pull/11246",
+      "stack": "TypeScript / Node",
+      "symptom": "Passing a negative timeout, easy to produce with deadline - Date.now() after the deadline passed, threw ERR_OUT_OF_RANGE from req.setTimeout. With the default redirect-following transport it was thrown from a socket callback as an uncaught exception and the request promise never settled.",
+      "title": "A negative timeout crashed the Node process with an uncaught RangeError",
+      "verification_check": "tests/unit/adapters/http.test.js covers negative timeouts rejecting with a timeout error for the Node adapter."
+    },
+    {
+      "id": "sha256:7d6b1a371649b3b0fdd03ef5f3fb41bf5bfdc8db680a9bcd880cf41f10e348af",
+      "repo": "gin-gonic/gin",
+      "resolution": "Set ReadHeaderTimeout on the server, with a new Engine.ReadHeaderTimeout field defaulting to 10 seconds and zero or negative values falling back to that default. ReadHeaderTimeout limits header reads without breaking slow responses or large uploads. For disabled or additional timeouts, build your own http.Server with the engine as handler.",
+      "root_cause": "The helpers constructed http.Server without ReadHeaderTimeout, and Go's zero value means no limit.",
+      "score": 0.3377,
+      "source_url": "https://github.com/gin-gonic/gin/pull/4800",
+      "stack": "Systems / Infra",
+      "symptom": "Servers started with the default Run, RunTLS or RunListener helpers let slow clients hold connections open indefinitely while trickling headers, exhausting goroutines and file descriptors.",
+      "title": "Gin Engine.Run creates an http.Server with no header read timeout, enabling slowloris",
+      "verification_check": "Run gin_test.go ReadHeaderTimeout default, custom and zero-fallback tests."
+    },
+    {
+      "id": "sha256:52348bed1b02bca060c51006861c90dc8c20219ab858a7154a553c02620f8c16",
+      "repo": "axios/axios",
+      "resolution": "Before handing options to the library, give every such key that would otherwise be inherited (including host, hostname, port, pathname, search, hash, query, followRedirects, trackRedirects and sensitiveHeaders) an own undefined value, and also cover keys read at response time and on subsequent hops. When passing options to a third party, define every key it reads rather than relying on absence.",
+      "root_cause": "follow-redirects copies the options into a plain object and then reads keys axios did not always set, so those reads fell through the prototype chain. Some keys were re-read on later hops after being deleted, and some were copied from URL objects that do not define them.",
+      "score": 0.2898,
+      "source_url": "https://github.com/axios/axios/pull/11473",
+      "stack": "TypeScript / Node",
+      "symptom": "With a polluted Object.prototype, an inherited host changed where relative redirects went while keeping Authorization and Cookie headers, and an inherited followRedirects false disabled redirect following for every request.",
+      "title": "follow-redirects read unset axios options from Object.prototype, allowing redirect hijack under pollution",
+      "verification_check": "test/unit/core/prototypePollution.js verifies inherited values do not influence redirect handling."
+    }
+  ],
+  "owner": "Aryan Vishwakarma",
+  "passed": 9,
+  "project": "CATIZEN",
+  "total": 9,
+  "version": "1.0.0",
+  "warmup": {
+    "fixes_indexed": 270,
+    "warmup_ms": 52.27
+  }
+}

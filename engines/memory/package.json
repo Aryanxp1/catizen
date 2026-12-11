@@ -13,6 +13,7 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "node --import ./scripts/test-isolated-home.mjs --test \"packages/**/*.test.ts\" \"apps/marketplace/test/*.test.ts\"",
+    "test:core": "node --import ./scripts/test-isolated-home.mjs --test \"packages/protocol/test/*.test.ts\" \"packages/indexer/test/*.test.ts\" \"packages/mcp/test/repair-templates.test.ts\" \"packages/mcp/test/repair-loop.test.ts\"",
     "pack:cli": "npm run build && node packages/cli/pack.mjs",
     "verify": "npm run typecheck && npm run build && npm test && node -e \"console.log('Catizen verification passed')\""
   },
