@@ -202,6 +202,7 @@ This runs the real in-process pipeline and writes machine-readable evidence:
 - `evidence/latest/audit.jsonl` — hash-chained ledger verified with `catizen_ci.store.audit`
 
 The same script runs in GitHub Actions, so the evidence and CI cannot silently drift apart.
+A 3-minute recording script is in [`docs/DEMO.md`](docs/DEMO.md).
 
 ### CLI & HTTP API Reference
 
