@@ -130,6 +130,8 @@ All numbers below are loaded directly from committed evaluation JSON artifacts i
 | **Ops** | 29 held-out Kubernetes fault variants | Cause-Set Coverage | — | **`78%`** (target `75%`) | **Target met** |
 | **Ops** | SIE Ablation (guard off vs on) | Verified Fixes (`SIE off` → `on`) | `0%` (`SIE off`) | **`17%` (`SIE on`)** | **Proves guard is load-bearing** |
 
+Memory aggregates use the mean of the three paired runs (control A vs memory B), which matches the totals shown. The committed artifact also retains median-based comparisons; `GET /api/showcase` derives the displayed values from the artifact at request time and reports the basis in `memory_basis`.
+
 ---
 
 ## Three Real End-to-End Cases + Unsafe Action Blocked
