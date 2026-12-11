@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from catizen.config import OWNER, PROJECT_NAME, VERSION, CatizenConfig
+from catizen.demo import run_demo
 from catizen.pipeline import CatizenEngine
 from catizen.server import serve
 
@@ -146,6 +147,15 @@ def build_parser() -> argparse.ArgumentParser:
     s_gate.add_argument("--target", default="")
     s_gate.add_argument("--change", default="")
 
+    s_demo = sub.add_parser(
+        "demo",
+        help="Live colour demo: memory, Dual Gate, SIE inference and the Codex loop",
+    )
+    s_demo.add_argument("--fast", action="store_true", help="Core pipeline only (skip SIE + Codex), a few seconds")
+    s_demo.add_argument("--no-sie", action="store_true", help="Skip the live SIE inference section")
+    s_demo.add_argument("--no-reason", action="store_true", help="Skip the Codex reasoning loop section")
+    s_demo.add_argument("--no-color", action="store_true", help="Disable ANSI colour output")
+
     s_serve = sub.add_parser("serve", help="Start the CATIZEN Unified Dashboard & HTTP API")
     s_serve.add_argument("--host", default=None, help="Bind host (defaults to HOST env, 0.0.0.0 on Render, or 127.0.0.1)")
     s_serve.add_argument("--port", type=int, default=None, help="Bind port (defaults to PORT env or 8900)")
@@ -210,6 +220,13 @@ def main(argv: Sequence[str] | None = None) -> int:
             args_json=ns.args,
             target=ns.target,
             change=ns.change,
+        )
+    if ns.command == "demo":
+        return run_demo(
+            engine,
+            sie=not (ns.no_sie or ns.fast),
+            reason=not (ns.no_reason or ns.fast),
+            color=not ns.no_color,
         )
     if ns.command == "serve":
         serve(cfg, host=ns.host, port=ns.port)

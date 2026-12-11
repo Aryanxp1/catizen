@@ -19,6 +19,7 @@ from unittest import mock
 
 from catizen import OWNER, PROJECT_NAME, VERSION, CatizenConfig, CatizenEngine
 from catizen.cli import build_parser
+from catizen.demo import CORAL, Styler, run_demo
 from catizen.pipeline import AgentResult
 from catizen.reasoner import (
     ALLOWED_TOOLS,
@@ -74,6 +75,27 @@ class CatizenEngineTests(unittest.TestCase):
         )
         self.assertTrue(allowed["allowed"])
         self.assertEqual(allowed["decision"], "allow")
+
+    def test_demo_fast_run_passes_core_checks(self) -> None:
+        out = io.StringIO()
+        code = run_demo(self.engine, sie=False, reason=False, color=False, out=out)
+        text = out.getvalue()
+        self.assertEqual(code, 0)
+        self.assertIn("CATIZEN", text)
+        self.assertIn("DUAL GATE", text)
+        self.assertIn("ALLOW", text)
+        self.assertIn("REQUIRE APPROVAL", text)
+        self.assertIn("DENY", text)
+        self.assertIn("ALL CORE CHECKS PASSED", text)
+        self.assertNotIn("\x1b[", text)  # colour disabled -> plain output
+
+    def test_demo_parser_and_styler(self) -> None:
+        ns = build_parser().parse_args(["demo", "--fast", "--no-color"])
+        self.assertEqual(ns.command, "demo")
+        self.assertTrue(ns.fast)
+        self.assertTrue(ns.no_color)
+        self.assertEqual(Styler(False)("plain", CORAL), "plain")
+        self.assertIn("\x1b[", Styler(True)("coral", CORAL))
 
     def test_unified_pipeline_and_hash_chained_audit(self) -> None:
         res = self.engine.analyze(

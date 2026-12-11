@@ -10,6 +10,12 @@ cp .env.example .env        # optional: add SIE / LLM keys
 docker compose up --build
 ```
 
+**Terminal-only alternative:** `python -m catizen demo` runs the whole story
+from the shell — system check, incident pipeline with ranked memory matches,
+the three Dual Gate verdicts, live SIE inference, and a real Codex loop —
+each section a live call with a `✓ PASS` self-check. `--fast` skips SIE/Codex
+and finishes in seconds; `--no-sie` / `--no-reason` / `--no-color` trim parts.
+
 Wait for the health check, then open <http://127.0.0.1:8900>.
 
 ## 0:00–0:25 — Boot and live console
