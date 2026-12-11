@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import io
 import json
 import os
@@ -18,8 +19,8 @@ from pathlib import Path
 from unittest import mock
 
 from catizen import OWNER, PROJECT_NAME, VERSION, CatizenConfig, CatizenEngine
-from catizen.cli import build_parser
-from catizen.demo import CORAL, Styler, run_demo
+from catizen.cli import _welcome_loop, build_parser, main
+from catizen.demo import CORAL, LOGO_LINES, Styler, render_box, run_demo
 from catizen.pipeline import AgentResult
 from catizen.reasoner import (
     ALLOWED_TOOLS,
@@ -96,6 +97,48 @@ class CatizenEngineTests(unittest.TestCase):
         self.assertTrue(ns.no_color)
         self.assertEqual(Styler(False)("plain", CORAL), "plain")
         self.assertIn("\x1b[", Styler(True)("coral", CORAL))
+
+    def test_welcome_screen_noninteractive(self) -> None:
+        out = io.StringIO()
+
+        def fail_input() -> str:
+            raise AssertionError("non-interactive welcome must not read input")
+
+        code = _welcome_loop(self.engine, self.cfg, out=out, input_fn=fail_input, interactive=False, color=False)
+        text = out.getvalue()
+        self.assertEqual(code, 0)
+        self.assertIn("CATIZEN", text)
+        self.assertIn("/\\", text)  # ASCII hexagon logo
+        self.assertIn("WHAT WOULD YOU LIKE TO DO?", text)
+        self.assertIn("Full live demo", text)
+        self.assertIn("╭", text)
+        self.assertIn(str(self.engine.memory.fix_count), text)
+
+    def test_welcome_menu_fast_demo_then_exit(self) -> None:
+        out = io.StringIO()
+        answers = iter(["2", "6"])
+        code = _welcome_loop(
+            self.engine, self.cfg, out=out, input_fn=lambda: next(answers), interactive=True, color=False
+        )
+        text = out.getvalue()
+        self.assertEqual(code, 0)
+        self.assertEqual(text.count("WHAT WOULD YOU LIKE TO DO?"), 2)  # shown again after the demo
+        self.assertIn("ALL CORE CHECKS PASSED", text)
+
+    def test_short_command_aliases(self) -> None:
+        self.assertEqual(build_parser().parse_args(["d", "--fast"]).command, "d")
+        self.assertEqual(build_parser().parse_args(["s"]).command, "s")
+        self.assertEqual(build_parser().parse_args(["dr"]).command, "dr")
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main(["d", "--fast", "--no-color"]), 0)
+
+    def test_render_box_and_logo(self) -> None:
+        self.assertGreaterEqual(len(LOGO_LINES), 6)
+        self.assertTrue(any("/\\" in line for line in LOGO_LINES))
+        boxed = render_box(["hello"], Styler(False), 20)
+        self.assertTrue(boxed[0].startswith("╭"))
+        self.assertTrue(boxed[-1].endswith("╯"))
+        self.assertTrue(all(len(line) == 20 for line in boxed))
 
     def test_unified_pipeline_and_hash_chained_audit(self) -> None:
         res = self.engine.analyze(

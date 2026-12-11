@@ -106,7 +106,7 @@ This section maps every **Track 2: Agentic Engineering** criterion directly to v
 | **Impact** | **10** | Measured improvements across real OSS repos & held-out runs: **-24.2%** wall time & **-23.9%** tokens (`Memory`), triage macro-F1 **0.591 → 0.820** & Recall@5 **40.0% → 93.3%** (`CI`), **0%** false "fixed" claims vs **7%** baseline & **-43.8%** cost/incident (`Ops`). | [`engines/ci/docs/eval_results.json`](engines/ci/docs/eval_results.json), [`engines/ops/catizen_console/console/scoreboard.json`](engines/ops/catizen_console/console/scoreboard.json), [`engines/memory/fixtures/evaluation/savings/codex-upgraded-results.json`](engines/memory/fixtures/evaluation/savings/codex-upgraded-results.json) |
 | **Originality** | **10** | Unifies **three** distinct defense-and-repair paradigms into a single **fail-closed Dual Gate** (`CI Gatekeeper AND Ops Guard`), paired with cross-repo Ed25519 lock-signed fix immunity, conformal cause-set coverage (`78%` on held-out), and a sequential SHA-256 audit chain. | [`catizen/bridges.py`](catizen/bridges.py), [`engines/memory/packages/engine/src/lock-signing.ts`](engines/memory/packages/engine/src/lock-signing.ts), [`engines/ops/catizen_common/signing.py`](engines/ops/catizen_common/signing.py), [`engines/ci/src/catizen_ci/store/audit.py`](engines/ci/src/catizen_ci/store/audit.py) |
 | **Working Impl** | **10** | Live deployed web service at **[https://catizen-b4p7.onrender.com/](https://catizen-b4p7.onrender.com/)**, working Python CLI (`python -m catizen`), working TypeScript/Node CLI (`python -m catizen memory`), native in-process bridges for CI & Ops, interactive Judge Showcase, and REST API (`/api/analyze`, `/api/gate`, `/api/reason`, `/api/memory/search`, `/api/audit`, `/api/showcase`). | [`catizen/server.py`](catizen/server.py), [`catizen/cli.py`](catizen/cli.py), [`render.yaml`](render.yaml), [`Dockerfile`](Dockerfile) |
-| **Engineering / Testing** | **10** | **633 automated tests** verified across subsystems: unified integration/API/reasoner suite (`tests/test_catizen_engine.py`: 27/27), Ops Guard suite (`engines/ops/guard/tests/`: **534/534**), CI engine suite (**55/55**), Memory typecheck/build plus core protocol, indexer, repair-template and repair-loop tests (**17/17**), plus `tsc --noEmit` & `tsc -p tsconfig.build.json` (`0` errors), a green GitHub Actions workflow, and a container smoke job that boots the image and probes `/api/health`. | [`tests/test_catizen_engine.py`](tests/test_catizen_engine.py), [`engines/ops/guard/tests/`](engines/ops/guard/tests/), [`engines/ci/tests/`](engines/ci/tests/), [`engines/memory/packages/engine/test/`](engines/memory/packages/engine/test/), [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+| **Engineering / Testing** | **10** | **637 automated tests** verified across subsystems: unified integration/API/reasoner suite (`tests/test_catizen_engine.py`: 31/31), Ops Guard suite (`engines/ops/guard/tests/`: **534/534**), CI engine suite (**55/55**), Memory typecheck/build plus core protocol, indexer, repair-template and repair-loop tests (**17/17**), plus `tsc --noEmit` & `tsc -p tsconfig.build.json` (`0` errors), a green GitHub Actions workflow, and a container smoke job that boots the image and probes `/api/health`. | [`tests/test_catizen_engine.py`](tests/test_catizen_engine.py), [`engines/ops/guard/tests/`](engines/ops/guard/tests/), [`engines/ci/tests/`](engines/ci/tests/), [`engines/memory/packages/engine/test/`](engines/memory/packages/engine/test/), [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 | **Docs / Demo** | **5** | Complete documentation ([`README.md`](README.md), [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md)), custom SVG architecture diagrams (`assets/`), real captured UI screenshots (`assets/screenshots/`), interactive 4-case Judge Showcase (`#showcase`), and auto-playing 8-slide PPT deck (`#deck`). | [`README.md`](README.md), [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md), [`catizen/ui/index.html`](catizen/ui/index.html), [`assets/`](assets/) |
 | **Dev Activity** | **5** | **120 clean, conventional commits** (`feat`, `test`, `docs`, `chore`) across `2026-12-04` to `2026-12-11` under single verified author `Aryan Vishwakarma`. | Git commit history on `main` (`git log`) |
 
@@ -209,6 +209,12 @@ A 3-minute recording script is in [`docs/DEMO.md`](docs/DEMO.md).
 ### CLI & HTTP API Reference
 
 ```bash
+# Shortest way in (repo root): bare `catizen` opens the welcome screen with a menu;
+# `d` = demo, `s` = serve, `dr` = doctor, `r` = reason
+.\catizen.cmd            # welcome screen (Windows; ./catizen.sh on macOS/Linux)
+.\catizen.cmd demo       # full live demo: memory + Dual Gate + live SIE + Codex loop
+.\catizen.cmd d --fast   # core pipeline only, a few seconds
+
 python -m catizen info
 python -m catizen doctor
 python -m catizen search "axios negative timeout" --top-k 5
@@ -258,7 +264,7 @@ Malformed query or body input returns a JSON `400`, oversized bodies return a JS
 ## Verification & Test Commands
 
 ```bash
-# Unified engine, Dual Gate, UI, Render config, API hardening, reasoner, CLI & live-demo tests (27/27 passed)
+# Unified engine, Dual Gate, UI, Render config, API hardening, reasoner, CLI, welcome-screen & live-demo tests (31/31 passed)
 .venv/Scripts/python.exe -m pytest tests -q
 
 # CI subsystem tests (55/55 passed)

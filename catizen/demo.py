@@ -14,10 +14,12 @@ from __future__ import annotations
 
 import contextlib
 import os
+import re
 import shutil
 import sys
 import threading
 import time
+from collections.abc import Iterator
 from pathlib import Path
 from typing import IO, Any
 
@@ -164,25 +166,173 @@ def _sie_key_present(root: Path) -> bool:
     return False
 
 
+_ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
+
+
+def _visible_len(text: str) -> int:
+    return len(_ANSI_RE.sub("", text))
+
+
+def _fit(text: str, width: int) -> str:
+    """Truncate a possibly-styled string to a visible width (ANSI-aware)."""
+    if _visible_len(text) <= width:
+        return text
+    out: list[str] = []
+    visible = 0
+    index = 0
+    while index < len(text) and visible < width - 1:
+        match = _ANSI_RE.match(text, index)
+        if match:
+            out.append(match.group())
+            index = match.end()
+            continue
+        out.append(text[index])
+        visible += 1
+        index += 1
+    out.append("…")
+    return "".join(out)
+
+
+def _box_width(out: IO[str]) -> int:
+    columns = shutil.get_terminal_size(fallback=(88, 24)).columns
+    return min(max(columns, 64), 100)
+
+
+def render_box(
+    lines: list[str],
+    styler: Styler,
+    width: int,
+    *,
+    title: str | None = None,
+) -> list[str]:
+    """Render lines inside a rounded box of the given total width."""
+    inner = max(8, width - 4)  # borders + one space of padding each side
+    border = lambda ch: styler(ch, CORAL, dim=True)  # noqa: E731
+    if title:
+        head = f"╭─ {title} "
+        fill = max(0, width - _visible_len(head) - 1)
+        top = border("╭─ ") + styler(title, ROSE, bold=True) + border(" " + "─" * fill + "╮")
+    else:
+        top = border("╭" + "─" * (width - 2) + "╮")
+    body = [
+        border("│ ") + _fit(line, inner) + " " * (inner - _visible_len(_fit(line, inner))) + border(" │")
+        for line in lines
+    ]
+    bottom = border("╰" + "─" * (width - 2) + "╯")
+    return [top, *body, bottom]
+
+
+# Hexagon-in-hexagon mark (nested pointy hexagons, echoing the CATIZEN logo).
+LOGO_LINES = [
+    r"   /\   ",
+    r"  /  \  ",
+    r" / /\ \ ",
+    "/ /  \\ \\",
+    "\\ \\  / /",
+    r" \ \/ / ",
+    r"  \  /  ",
+    r"   \/   ",
+]
+
+NAV_OPTIONS = [
+    ("Full live demo", "catizen demo"),
+    ("Fast demo — core pipeline only", "catizen demo --fast"),
+    ("Start dashboard + API", "catizen serve"),
+    ("System doctor", "catizen doctor"),
+    ("Codex reasoning loop", "catizen reason"),
+    ("Exit", ""),
+]
+
+
+def _lerp(start: tuple[int, int, int], end: tuple[int, int, int], fraction: float) -> tuple[int, int, int]:
+    return tuple(round(start[i] + (end[i] - start[i]) * fraction) for i in range(3))  # type: ignore[return-value]
+
+
+def welcome_lines(engine: CatizenEngine, styler: Styler, width: int) -> list[str]:
+    """Content lines for the CATIZEN welcome screen (rendered inside a box by the caller)."""
+    info = [
+        styler.gradient("CATIZEN", CORAL, PINK) + styler(f"  v{VERSION}", DIM),
+        styler("Unified Agentic Engineering", INK, bold=True),
+        styler("Memory · CI · Ops · SIE Inference · Codex Loop", DIM),
+        styler(f"by {OWNER}", DIM),
+        styler("Track 2: Agentic Engineering", DIM),
+        styler("fail-closed · gate-approved · audit-trailed", ROSE, bold=True),
+        "",
+        styler("every option below is a real call — nothing is mocked", DIM),
+    ]
+    lines: list[str] = []
+    for index, info_line in enumerate(info):
+        logo = LOGO_LINES[index] if index < len(LOGO_LINES) else ""
+        rgb = _lerp(CORAL, RED, index / max(1, len(info) - 1))
+        lines.append(f"{styler(logo, rgb, bold=True)}  {info_line}")
+    lines.append("")
+    lines.append(styler("─" * 40, CORAL, dim=True))
+    lines.append("")
+    lines.append(styler("› ", CORAL, bold=True) + styler("WHAT WOULD YOU LIKE TO DO?", INK, bold=True))
+    for number, (label, hint) in enumerate(NAV_OPTIONS, start=1):
+        marker = styler("▶", CORAL, bold=True) if number == 1 else "·"
+        lines.append(
+            f"  {marker} {styler(f'[{number}]', ROSE, bold=True)} {label.ljust(34)} {styler(hint, DIM)}"
+        )
+    lines.append("")
+    lines.append(styler("Shortcuts:  catizen d = demo · catizen s = serve · catizen dr = doctor", DIM))
+    lines.append(styler("bare `catizen` opens this screen · `catizen demo --fast` finishes in seconds", DIM))
+    try:
+        fixes = engine.memory.fix_count
+    except Exception:
+        fixes = 0
+    sie = _sie_key_present(engine.cfg.root)
+    codex = codex_path() is not None
+    lines.append("")
+    lines.append(
+        styler(f"SIE key {'present ✓' if sie else 'not set'}", GREEN if sie else DIM)
+        + styler("   ·   ", DIM)
+        + styler(f"Codex CLI {'found ✓' if codex else 'not installed'}", GREEN if codex else DIM)
+        + styler("   ·   ", DIM)
+        + styler(f"{fixes} fixes indexed", DIM)
+    )
+    return lines
+
+
 class _Demo:
     def __init__(self, engine: CatizenEngine, styler: Styler, out: IO[str]) -> None:
         self.engine = engine
         self.s = styler
         self.out = out
+        self.width = _box_width(out)
+        self._buffer: list[str] | None = None
+        self._boxes_seen = 0
         self.checks: list[tuple[str, str, bool]] = []  # (name, PASS|FAIL|SKIP, is_core)
 
     # -- printing helpers ------------------------------------------------------
     def line(self, text: str = "") -> None:
-        self.out.write(text + "\n")
+        if self._buffer is not None:
+            self._buffer.append(text)
+        else:
+            self.out.write(text + "\n")
+
+    @contextlib.contextmanager
+    def _boxed(self) -> Iterator[None]:
+        """Buffer everything printed inside, then flush it as one rounded box."""
+        buffer: list[str] = []
+        previous, self._buffer = self._buffer, buffer
+        try:
+            yield
+        finally:
+            self._buffer = previous
+            if self._boxes_seen:
+                self.out.write("\n")
+            self._boxes_seen += 1
+            for rendered in render_box(buffer, self.s, self.width):
+                self.out.write(rendered + "\n")
 
     def rule(self) -> None:
-        self.line(self.s.gradient("─" * 72, CORAL, PINK))
+        self.line(self.s.gradient("─" * max(10, self.width - 8), CORAL, PINK))
 
     def row(self, label: str, value: Any, *, pad: int = 14) -> None:
         self.line(f"  {self.s(label.ljust(pad), DIM)} {value}")
 
     def section(self, number: int, title: str, blurb: str) -> None:
-        self.line()
         self.line(self.s(f"[{number}] ", CORAL, bold=True) + self.s(title, INK, bold=True))
         self.line(f"    {self.s(blurb, DIM)}")
 
@@ -197,6 +347,10 @@ class _Demo:
         self.checks.append((name, status, core))
 
     def banner(self) -> None:
+        with self._boxed():
+            self._banner_body()
+
+    def _banner_body(self) -> None:
         wordmark = self.s.gradient("█ CATIZEN", CORAL, PINK)
         self.line()
         self.line(f"{wordmark}  {self.s(f'v{VERSION}', DIM)}")
@@ -208,6 +362,10 @@ class _Demo:
 
     # -- sections ---------------------------------------------------------------
     def system_section(self) -> None:
+        with self._boxed():
+            self._system_body()
+
+    def _system_body(self) -> None:
         self.section(1, "SYSTEM", "engines warm, runtimes located, credentials detected (values never printed)")
         warm = self.engine.warmup()
         status = self.engine.status()["engines"]
@@ -225,6 +383,10 @@ class _Demo:
                    detail=f"{warm['fixes_indexed']} fixes in {warm['warmup_ms']:.0f} ms")
 
     def incident_section(self) -> None:
+        with self._boxed():
+            self._incident_body()
+
+    def _incident_body(self) -> None:
         self.section(2, "INCIDENT PIPELINE", "one real log line through redaction → triage → routing → memory search")
         self.line(f"  {self.s('incident ›', DIM)} {self.s(_truncate(INCIDENT, 100), INK)}")
         result = self.engine.analyze(INCIDENT, top_k=3, write_audit=False)
@@ -255,6 +417,10 @@ class _Demo:
         self.line(f"  {self.s('pipeline', DIM):<14} {self.s(f'{result.elapsed_ms:.0f} ms', DIM)} · run {result.run_id}")
 
     def gate_section(self) -> None:
+        with self._boxed():
+            self._gate_body()
+
+    def _gate_body(self) -> None:
         self.section(3, "DUAL GATE", "CI Gatekeeper AND Ops Guard must both pass — the model never decides alone")
         cases: list[tuple[str, str, dict[str, Any], str, str, str]] = [
             ("safe read executes", "read_file", {"path": "README.md"}, "read README.md", "allow",
@@ -294,6 +460,10 @@ class _Demo:
                        detail=f"expected {expected}, got {decision}")
 
     def sie_section(self, enabled: bool) -> None:
+        with self._boxed():
+            self._sie_body(enabled)
+
+    def _sie_body(self, enabled: bool) -> None:
         self.section(4, "SIE LIVE INFERENCE", "Superlinked Serverless — embeddings + extraction through the CI wrapper")
         if not enabled:
             self.check("live SIE inference", "SKIP", core=False, detail="disabled (--fast / --no-sie)")
@@ -337,6 +507,10 @@ class _Demo:
                     client.close()
 
     def reason_section(self, enabled: bool) -> None:
+        with self._boxed():
+            self._reason_body(enabled)
+
+    def _reason_body(self, enabled: bool) -> None:
         self.section(5, "CODEX REASONING LOOP", "the model only proposes — the Dual Gate decides what executes")
         if not enabled:
             self.check("Codex reasoning loop", "SKIP", core=False, detail="disabled (--fast / --no-reason)")
@@ -388,8 +562,10 @@ class _Demo:
                    detail=f"{len(result.steps)} step(s), every tool call gated")
 
     def summary_section(self, elapsed_s: float) -> int:
-        self.line()
-        self.rule()
+        with self._boxed():
+            return self._summary_body(elapsed_s)
+
+    def _summary_body(self, elapsed_s: float) -> int:
         self.line(self.s.gradient("RESULT", CORAL, PINK) + self.s(f"  —  {elapsed_s:.1f}s end-to-end", DIM))
         passed = sum(1 for _, status, _ in self.checks if status == "PASS")
         failed = sum(1 for _, status, _ in self.checks if status == "FAIL")
@@ -452,4 +628,12 @@ def run_demo(
     return demo.summary_section(time.perf_counter() - started)
 
 
-__all__ = ["run_demo", "Styler"]
+__all__ = [
+    "CORAL",
+    "LOGO_LINES",
+    "NAV_OPTIONS",
+    "Styler",
+    "render_box",
+    "run_demo",
+    "welcome_lines",
+]
