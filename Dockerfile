@@ -17,6 +17,13 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 RUN npm ci --prefix engines/memory && npm run build --prefix engines/memory
 
+# Run as an unprivileged user. The named volume is initialized from this directory,
+# so the container keeps write access to the audit ledger.
+RUN useradd --create-home --uid 10001 catizen \
+    && mkdir -p /app/.catizen \
+    && chown -R catizen:catizen /app
+USER catizen
+
 ENV HOST=0.0.0.0
 ENV PORT=8900
 EXPOSE 8900

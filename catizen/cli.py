@@ -89,6 +89,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="catizen",
         description=f"{PROJECT_NAME} v{VERSION} — Unified Agentic Engineering Engine by {OWNER}",
     )
+    p.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     sub = p.add_subparsers(dest="command", required=True)
 
     sub.add_parser("info", help="Show CATIZEN ownership and combined subsystem metadata")

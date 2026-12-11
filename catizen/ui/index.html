@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="CATIZEN unifies verified fix memory, CI triage and fail-closed ops guardrails in one agentic engineering engine by Aryan Vishwakarma." />
   <title>CATIZEN — Autonomous Engineering Engine | Aryan Vishwakarma</title>
   <style>
     :root {
@@ -165,7 +166,7 @@
     .theme-btn:hover { border-color: var(--ember); transform: translateY(-1px); }
     .nav-cta {
       background: var(--ember);
-      color: #ffffff;
+      color: #141418;
       text-decoration: none;
       font-family: var(--mono);
       font-size: 11px;
@@ -285,7 +286,7 @@
       transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
     .btn:hover { transform: translateY(-1px); }
-    .btn-ember { background: var(--ember); color: #ffffff; }
+    .btn-ember { background: var(--ember); color: #141418; }
     .btn-ember:hover { background: var(--ember-hover); }
     .btn-outline-light {
       background: rgba(15, 7, 6, 0.45);
@@ -1017,7 +1018,7 @@
       gap: 14px;
       margin-top: 16px;
     }
-    .mem-card h4 { margin: 8px 0 6px; font-size: 15px; line-height: 1.35; }
+    .mem-card h4, .mem-card h3.mem-title { margin: 8px 0 6px; font-size: 15px; line-height: 1.35; }
     .mem-detail { font-size: 12.5px; color: var(--muted); margin: 5px 0; }
     .mem-detail strong { color: var(--text); }
 
@@ -1130,7 +1131,7 @@
       width: 100%;
       padding: 11px;
       background: var(--ember);
-      color: #ffffff;
+      color: #141418;
       border: 0;
       font-family: var(--mono);
       font-size: 11.5px;
@@ -1178,7 +1179,7 @@
       <a href="#docs">Docs</a>
     </div>
     <div class="nav-right">
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme">
+      <button class="theme-btn" id="theme-toggle" type="button" title="Toggle theme">
         <span id="theme-icon">☀</span>
         <span class="theme-label" id="theme-label">Light</span>
       </button>
@@ -2111,7 +2112,7 @@ npm --prefix engines/memory run typecheck && npm --prefix engines/memory run bui
             <span class="mono">${esc(m.repo)}</span>
             <span class="status-pill">${esc(m.stack)} · ${Math.round(m.score * 100)}%</span>
           </div>
-          <h4>${esc(m.title)}</h4>
+          <h3 class="mem-title">${esc(m.title)}</h3>
           <div class="mem-detail"><strong>Root cause:</strong> ${esc(m.root_cause)}</div>
           <div class="mem-detail"><strong>Resolution:</strong> ${esc(m.resolution)}</div>
           <div class="mem-detail"><strong>Check:</strong> <span class="mono">${esc(m.verification_check)}</span></div>

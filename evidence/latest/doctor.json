@@ -25,7 +25,7 @@
     }
   },
   "git_branch": "main",
-  "git_commit": "0cdd797",
+  "git_commit": "b7afa0f",
   "node": "C:\\Program Files\\nodejs\\node.EXE",
   "owner": "Aryan Vishwakarma",
   "platform": "Windows-11-10.0.26300-SP0",
@@ -34,6 +34,6 @@
   "version": "1.0.0",
   "warmup": {
     "fixes_indexed": 270,
-    "warmup_ms": 50.35
+    "warmup_ms": 68.47
   }
 }

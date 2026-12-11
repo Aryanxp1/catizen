@@ -2,17 +2,21 @@
 
 from __future__ import annotations
 
+import io
 import json
 import os
+import socket
 import tempfile
 import threading
 import unittest
+import urllib.error
 import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
 
 from catizen import OWNER, PROJECT_NAME, VERSION, CatizenConfig, CatizenEngine
+from catizen.cli import build_parser
 from catizen.server import make_handler
 
 
@@ -154,6 +158,136 @@ class CatizenEngineTests(unittest.TestCase):
         finally:
             server.shutdown()
             server.server_close()
+
+
+class CatizenHttpHardeningTests(unittest.TestCase):
+    """Malformed input must return a JSON error, never drop the connection."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls._tmp = tempfile.TemporaryDirectory()
+        cls.cfg = CatizenConfig.load(Path(cls._tmp.name))
+        cls.engine = CatizenEngine(cls.cfg)
+        cls.engine.warmup()
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(cls.engine))
+        cls.port = cls.server.server_address[1]
+        cls._thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls._thread.start()
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls._tmp.cleanup()
+
+    def _request(self, method: str, path: str, payload: object | None = None) -> tuple[int, dict, dict]:
+        data = json.dumps(payload).encode("utf-8") if payload is not None else None
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}{path}",
+            data=data,
+            headers={"Content-Type": "application/json"},
+            method=method,
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                return resp.status, dict(resp.headers), json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            return exc.code, dict(exc.headers), json.loads(exc.read().decode("utf-8"))
+
+    def _assert_error(self, method: str, path: str, payload: object | None, code: int) -> dict:
+        status, headers, body = self._request(method, path, payload)
+        self.assertEqual(status, code)
+        self.assertIn("application/json", headers.get("Content-Type", ""))
+        self.assertIn("error", body)
+        return body
+
+    def test_invalid_numeric_parameters_return_400(self) -> None:
+        self._assert_error("GET", "/api/audit?limit=abc", None, 400)
+        self._assert_error("GET", "/api/memory/search?q=x&top_k=abc", None, 400)
+        self._assert_error("POST", "/api/analyze", {"text": "x", "top_k": "abc"}, 400)
+
+    def test_invalid_container_types_return_400(self) -> None:
+        self._assert_error("POST", "/api/gate", {"tool_name": "shell", "arguments": []}, 400)
+        self._assert_error("POST", "/api/analyze", {"text": "x", "proposed_args": []}, 400)
+        self._assert_error("POST", "/api/analyze", {"text": "x", "proposed_tool": 7}, 400)
+
+    def test_unexpected_engine_error_returns_json_500(self) -> None:
+        with mock.patch.object(self.engine, "search_memory", side_effect=RuntimeError("boom")):
+            self._assert_error("GET", "/api/memory/search?q=crash", None, 500)
+
+    def test_oversized_body_returns_413(self) -> None:
+        with socket.create_connection(("127.0.0.1", self.port), timeout=10) as sock:
+            sock.sendall(
+                b"POST /api/analyze HTTP/1.0\r\n"
+                b"Content-Type: application/json\r\n"
+                b"Content-Length: 2000000\r\n\r\n"
+            )
+            response = b""
+            while True:
+                chunk = sock.recv(4096)
+                if not chunk:
+                    break
+                response += chunk
+        self.assertIn(b"413", response)
+        self.assertIn(b"request body exceeds", response)
+
+    def test_unknown_routes_return_404_json(self) -> None:
+        self._assert_error("GET", "/nope", None, 404)
+        self._assert_error("POST", "/nope", {}, 404)
+
+    def test_security_headers_and_server_banner(self) -> None:
+        status, headers, body = self._request("GET", "/api/health")
+        self.assertEqual(status, 200)
+        self.assertEqual(body["project"], PROJECT_NAME)
+        self.assertEqual(headers.get("X-Content-Type-Options"), "nosniff")
+        self.assertEqual(headers.get("X-Frame-Options"), "SAMEORIGIN")
+        self.assertEqual(headers.get("Cache-Control"), "no-store")
+        self.assertEqual(headers.get("Server"), "CATIZEN")
+
+    def test_subscribe_validation_rejects_bad_input(self) -> None:
+        self._assert_error("POST", "/api/subscribe", {"email": "not-an-email"}, 400)
+        self._assert_error(
+            "POST",
+            "/api/subscribe",
+            {"email": "valid@example.com", "name": "x" * 121},
+            400,
+        )
+
+    def test_showcase_memory_metrics_are_derived_from_artifact(self) -> None:
+        status, _, body = self._request("GET", "/api/showcase")
+        self.assertEqual(status, 200)
+        artifact = json.loads(
+            (self.cfg.memory_root / "fixtures" / "evaluation" / "savings" / "codex-upgraded-results.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        by_arm = artifact["aggregate"]["byArm"]
+        wall = round(
+            (by_arm["A"]["wallMs"]["mean"] - by_arm["B"]["wallMs"]["mean"])
+            / by_arm["A"]["wallMs"]["mean"]
+            * 100,
+            1,
+        )
+        tokens = round(
+            (by_arm["A"]["totalTokens"]["mean"] - by_arm["B"]["totalTokens"]["mean"])
+            / by_arm["A"]["totalTokens"]["mean"]
+            * 100,
+            1,
+        )
+        self.assertEqual(body["measured"]["memory_wall_savings_pct"], wall)
+        self.assertEqual(body["measured"]["memory_token_savings_pct"], tokens)
+        self.assertEqual(body["measured"]["memory_cases"], artifact["meta"]["caseCount"])
+
+
+class CatizenCliTests(unittest.TestCase):
+    def test_version_flag(self) -> None:
+        with (
+            self.assertRaises(SystemExit) as ctx,
+            mock.patch("sys.stdout", new_callable=io.StringIO) as out,
+        ):
+            build_parser().parse_args(["--version"])
+        self.assertEqual(ctx.exception.code, 0)
+        self.assertIn(f"catizen {VERSION}", out.getvalue())
 
 
 if __name__ == "__main__":

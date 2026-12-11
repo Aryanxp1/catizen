@@ -85,6 +85,34 @@ jobs:
       - name: Core tests
         run: npm run test:core
 
+  docker:
+    name: Container smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate compose file
+        run: docker compose config --quiet
+
+      - name: Build image
+        run: docker build -t catizen:ci .
+
+      - name: Boot and probe
+        run: |
+          set -euo pipefail
+          docker run -d --name catizen-ci -p 8900:8900 catizen:ci
+          trap 'docker rm -f catizen-ci >/dev/null 2>&1 || true' EXIT
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8900/api/health > /tmp/health.json; then
+              break
+            fi
+            sleep 2
+          done
+          grep -q '"status": "ok"' /tmp/health.json
+          curl -fsS http://127.0.0.1:8900/ | grep -q "CATIZEN"
+          docker exec catizen-ci python -m catizen memory --version
+          docker exec catizen-ci test -w /app/.catizen
+
   secrets:
     name: Secret scan
     runs-on: ubuntu-latest
