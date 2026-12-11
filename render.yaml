@@ -15,6 +15,6 @@ services:
       - key: CATIZEN_OWNER
         value: "Aryan Vishwakarma"
       - key: SIE_API_KEY
-        fromSecret: SIE_API_KEY
+        sync: false
       - key: CATIZEN_ENABLE_REASON
         value: "1"
