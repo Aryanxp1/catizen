@@ -17,8 +17,8 @@
     "secrets_and_pii_redacted": true
   },
   "failed": 0,
-  "generated_at": "2026-12-11T16:37:29.214303+00:00",
-  "git_commit": "d4bb075",
+  "generated_at": "2026-12-11T17:08:05.704791+00:00",
+  "git_commit": "f97295e",
   "memory_matches": [
     {
       "id": "sha256:cb8f638d3d740b54318200cea5e70f5dd957a8546aca6871b23b0ca21a3ae5d0",
@@ -64,6 +64,6 @@
   "version": "1.0.0",
   "warmup": {
     "fixes_indexed": 270,
-    "warmup_ms": 77.11
+    "warmup_ms": 172.26
   }
 }
