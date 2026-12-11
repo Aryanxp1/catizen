@@ -109,7 +109,8 @@ jobs:
             sleep 2
           done
           grep -q '"status": "ok"' /tmp/health.json
-          curl -fsS http://127.0.0.1:8900/ | grep -q "CATIZEN"
+          curl -fsS http://127.0.0.1:8900/ -o /tmp/index.html
+          grep -q "CATIZEN" /tmp/index.html
           docker exec catizen-ci python -m catizen memory --version
           docker exec catizen-ci test -w /app/.catizen
 
