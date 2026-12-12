@@ -209,11 +209,11 @@ A 3-minute recording script is in [`docs/DEMO.md`](docs/DEMO.md).
 ### CLI & HTTP API Reference
 
 ```bash
-# Shortest way in (repo root): bare `catizen` opens the welcome screen with a menu;
-# `d` = demo, `s` = serve, `dr` = doctor, `r` = reason
-.\catizen.cmd            # welcome screen (Windows; ./catizen.sh on macOS/Linux)
+# Shortest way in (repo root): bare `catizen` opens the interactive shell (type `/` for a dropdown of commands);
+# `d` = demo, `f` = fast demo, `s` = serve, `dr` = doctor, `r` = reason
+.\catizen.cmd            # interactive shell (Windows; ./catizen.sh on macOS/Linux)
 .\catizen.cmd demo       # full live demo: memory + Dual Gate + live SIE + Codex loop
-.\catizen.cmd d --fast   # core pipeline only, a few seconds
+.\catizen.cmd f          # core pipeline only, a few seconds
 
 python -m catizen info
 python -m catizen doctor
@@ -264,7 +264,7 @@ Malformed query or body input returns a JSON `400`, oversized bodies return a JS
 ## Verification & Test Commands
 
 ```bash
-# Unified engine, Dual Gate, UI, Render config, API hardening, reasoner, CLI, welcome-screen & live-demo tests (31/31 passed)
+# Unified engine, Dual Gate, UI, Render config, API hardening, reasoner, CLI, interactive-shell & live-demo tests (32/32 passed)
 .venv/Scripts/python.exe -m pytest tests -q
 
 # CI subsystem tests (55/55 passed)

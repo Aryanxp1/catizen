@@ -1,5 +1,5 @@
 @echo off
-rem CATIZEN launcher (Windows):  catizen demo | catizen d --fast | catizen (welcome screen)
+rem CATIZEN launcher (Windows):  catizen demo | catizen d --fast | catizen (interactive shell, type / for commands)
 setlocal
 set "ROOT=%~dp0"
 set "PY=%ROOT%.venv\Scripts\python.exe"

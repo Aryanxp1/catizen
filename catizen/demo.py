@@ -222,78 +222,6 @@ def render_box(
     return [top, *body, bottom]
 
 
-# Hexagon-in-hexagon mark (nested pointy hexagons, echoing the CATIZEN logo).
-LOGO_LINES = [
-    r"   /\   ",
-    r"  /  \  ",
-    r" / /\ \ ",
-    "/ /  \\ \\",
-    "\\ \\  / /",
-    r" \ \/ / ",
-    r"  \  /  ",
-    r"   \/   ",
-]
-
-NAV_OPTIONS = [
-    ("Full live demo", "catizen demo"),
-    ("Fast demo — core pipeline only", "catizen demo --fast"),
-    ("Start dashboard + API", "catizen serve"),
-    ("System doctor", "catizen doctor"),
-    ("Codex reasoning loop", "catizen reason"),
-    ("Exit", ""),
-]
-
-
-def _lerp(start: tuple[int, int, int], end: tuple[int, int, int], fraction: float) -> tuple[int, int, int]:
-    return tuple(round(start[i] + (end[i] - start[i]) * fraction) for i in range(3))  # type: ignore[return-value]
-
-
-def welcome_lines(engine: CatizenEngine, styler: Styler, width: int) -> list[str]:
-    """Content lines for the CATIZEN welcome screen (rendered inside a box by the caller)."""
-    info = [
-        styler.gradient("CATIZEN", CORAL, PINK) + styler(f"  v{VERSION}", DIM),
-        styler("Unified Agentic Engineering", INK, bold=True),
-        styler("Memory · CI · Ops · SIE Inference · Codex Loop", DIM),
-        styler(f"by {OWNER}", DIM),
-        styler("Track 2: Agentic Engineering", DIM),
-        styler("fail-closed · gate-approved · audit-trailed", ROSE, bold=True),
-        "",
-        styler("every option below is a real call — nothing is mocked", DIM),
-    ]
-    lines: list[str] = []
-    for index, info_line in enumerate(info):
-        logo = LOGO_LINES[index] if index < len(LOGO_LINES) else ""
-        rgb = _lerp(CORAL, RED, index / max(1, len(info) - 1))
-        lines.append(f"{styler(logo, rgb, bold=True)}  {info_line}")
-    lines.append("")
-    lines.append(styler("─" * 40, CORAL, dim=True))
-    lines.append("")
-    lines.append(styler("› ", CORAL, bold=True) + styler("WHAT WOULD YOU LIKE TO DO?", INK, bold=True))
-    for number, (label, hint) in enumerate(NAV_OPTIONS, start=1):
-        marker = styler("▶", CORAL, bold=True) if number == 1 else "·"
-        lines.append(
-            f"  {marker} {styler(f'[{number}]', ROSE, bold=True)} {label.ljust(34)} {styler(hint, DIM)}"
-        )
-    lines.append("")
-    lines.append(styler("Shortcuts:  catizen d = demo · catizen s = serve · catizen dr = doctor", DIM))
-    lines.append(styler("bare `catizen` opens this screen · `catizen demo --fast` finishes in seconds", DIM))
-    try:
-        fixes = engine.memory.fix_count
-    except Exception:
-        fixes = 0
-    sie = _sie_key_present(engine.cfg.root)
-    codex = codex_path() is not None
-    lines.append("")
-    lines.append(
-        styler(f"SIE key {'present ✓' if sie else 'not set'}", GREEN if sie else DIM)
-        + styler("   ·   ", DIM)
-        + styler(f"Codex CLI {'found ✓' if codex else 'not installed'}", GREEN if codex else DIM)
-        + styler("   ·   ", DIM)
-        + styler(f"{fixes} fixes indexed", DIM)
-    )
-    return lines
-
-
 class _Demo:
     def __init__(self, engine: CatizenEngine, styler: Styler, out: IO[str]) -> None:
         self.engine = engine
@@ -606,8 +534,12 @@ def run_demo(
     reason: bool = True,
     color: bool = True,
     out: IO[str] | None = None,
+    banner: bool = True,
 ) -> int:
-    """Run the live demo against `engine`; return 0 when all core checks pass."""
+    """Run the live demo against `engine`; return 0 when all core checks pass.
+
+    `banner=False` skips the title box (the interactive shell already shows its header).
+    """
     stream = out if out is not None else sys.stdout
     reconfigure = getattr(stream, "reconfigure", None)
     if callable(reconfigure):
@@ -619,7 +551,8 @@ def run_demo(
         _enable_windows_vt()
     demo = _Demo(engine, styler, stream)
     started = time.perf_counter()
-    demo.banner()
+    if banner:
+        demo.banner()
     demo.system_section()
     demo.incident_section()
     demo.gate_section()
@@ -630,10 +563,7 @@ def run_demo(
 
 __all__ = [
     "CORAL",
-    "LOGO_LINES",
-    "NAV_OPTIONS",
     "Styler",
     "render_box",
     "run_demo",
-    "welcome_lines",
 ]

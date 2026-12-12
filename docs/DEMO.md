@@ -10,11 +10,15 @@ cp .env.example .env        # optional: add SIE / LLM keys
 docker compose up --build
 ```
 
-**Terminal-only alternative:** `python -m catizen demo` runs the whole story
-from the shell — system check, incident pipeline with ranked memory matches,
-the three Dual Gate verdicts, live SIE inference, and a real Codex loop —
-each section a live call with a `✓ PASS` self-check. `--fast` skips SIE/Codex
-and finishes in seconds; `--no-sie` / `--no-reason` / `--no-color` trim parts.
+**Terminal-only alternative:** `.\catizen.cmd demo` (or `python -m catizen demo`)
+runs the whole story from the shell — system check, incident pipeline with
+ranked memory matches, the three Dual Gate verdicts, live SIE inference, and a
+real Codex loop — each section a live call with a `✓ PASS` self-check.
+`.\catizen.cmd f` (fast demo) skips SIE/Codex and finishes in seconds;
+`--no-sie` / `--no-reason` / `--no-color` trim parts. Bare `.\catizen.cmd`
+opens the interactive shell: type `/` for a dropdown of commands (`/demo`,
+`/fast`, `/search`, `/analyze`, `/reason`, `/doctor`, `/serve`, `/help`, `/exit`),
+with each result drawn in a box below the header.
 
 Wait for the health check, then open <http://127.0.0.1:8900>.
 

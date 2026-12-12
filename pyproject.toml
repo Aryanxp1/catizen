@@ -18,6 +18,7 @@ dependencies = [
   "httpx",
   "jsonschema",
   "kubernetes",
+  "prompt_toolkit>=3.0.43",
   "pydantic>=2",
   "pyyaml",
   "requests",

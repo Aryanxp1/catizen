@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import contextlib
 import json
-import os
 import shutil
 import sys
 from collections.abc import Sequence
@@ -13,9 +12,9 @@ from pathlib import Path
 from typing import Any
 
 from catizen.config import OWNER, PROJECT_NAME, VERSION, CatizenConfig
-from catizen.demo import INCIDENT, Styler, _box_width, render_box, run_demo, welcome_lines
+from catizen.demo import run_demo
 from catizen.pipeline import CatizenEngine
-from catizen.server import serve
+from catizen.shell import run_shell
 
 
 def _cmd_info(engine: CatizenEngine) -> int:
@@ -122,73 +121,11 @@ def _stream_is_tty(stream: object) -> bool:
     return False
 
 
-def _ask(out: object, input_fn: object, prompt: str) -> str:
-    out.write(prompt)  # type: ignore[attr-defined]
-    out.flush()  # type: ignore[attr-defined]
-    return str(input_fn())  # type: ignore[operator]
-
-
-def _welcome_loop(engine: CatizenEngine, cfg: CatizenConfig, *, out, input_fn, interactive: bool, color: bool) -> int:
-    """CATIZEN welcome screen: boxed logo + numbered menu (like Claude Code's start screen).
-
-    Non-interactive when stdin is not a TTY: prints the screen once and exits.
-    """
-    reconfigure = getattr(out, "reconfigure", None)
-    if callable(reconfigure):
-        with contextlib.suppress(OSError, ValueError):
-            reconfigure(encoding="utf-8", errors="replace")
-    styler = Styler(bool(color and os.environ.get("NO_COLOR") is None and _stream_is_tty(out)))
-    if styler.enabled:
-        from catizen.demo import _enable_windows_vt
-
-        _enable_windows_vt()
-    width = _box_width(out)
-
-    def _serve() -> int:
-        with contextlib.suppress(KeyboardInterrupt):
-            serve(cfg, host=None, port=None)
-        return 0
-
-    def _reason_from_prompt() -> int:
-        text = _ask(out, input_fn, "  incident text (blank = OOMKilled demo incident): ").strip() or INCIDENT
-        return _cmd_reason(engine, text=text, file_path=None, top_k=3, steps=2, timeout=120, no_audit=False)
-
-    actions = {
-        1: lambda: run_demo(engine, sie=True, reason=True, color=styler.enabled, out=out),
-        2: lambda: run_demo(engine, sie=False, reason=False, color=styler.enabled, out=out),
-        3: _serve,
-        4: lambda: _cmd_doctor(engine),
-        5: _reason_from_prompt,
-    }
-    while True:
-        for rendered in render_box(welcome_lines(engine, styler, width), styler, width):
-            out.write(rendered + "\n")
-        if not interactive:
-            return 0
-        try:
-            choice = _ask(out, input_fn, "  Select option [1-6] (Enter = full demo): ").strip()
-        except (EOFError, KeyboardInterrupt):
-            out.write("\n")
-            return 0
-        if not choice:
-            choice = "1"
-        if choice == "6":
-            return 0
-        action = actions.get(int(choice)) if choice.isdigit() else None
-        if action is None:
-            out.write("  Please enter a number between 1 and 6.\n\n")
-            continue
-        out.write("\n")
-        with contextlib.suppress(KeyboardInterrupt):
-            action()
-        out.write("\n")
-
-
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="catizen",
         description=f"{PROJECT_NAME} v{VERSION} — Unified Agentic Engineering Engine by {OWNER}",
-        epilog="Shortcuts: catizen d = demo · s = serve · dr = doctor · r = reason · bare `catizen` opens the welcome screen",
+        epilog="Shortcuts: catizen d = demo | f = fast demo | s = serve | dr = doctor | r = reason | bare `catizen` opens the interactive shell (type / for commands)",
     )
     p.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     sub = p.add_subparsers(dest="command", required=False)
@@ -231,6 +168,12 @@ def build_parser() -> argparse.ArgumentParser:
     s_demo.add_argument("--no-reason", action="store_true", help="Skip the Codex reasoning loop section")
     s_demo.add_argument("--no-color", action="store_true", help="Disable ANSI colour output")
 
+    sub.add_parser(
+        "fast",
+        aliases=["f"],
+        help="Core live demo only: memory, triage, Dual Gate (a few seconds)",
+    )
+
     s_serve = sub.add_parser("serve", aliases=["s"], help="Start the CATIZEN Unified Dashboard & HTTP API")
     s_serve.add_argument("--host", default=None, help="Bind host (defaults to HOST env, 0.0.0.0 on Render, or 127.0.0.1)")
     s_serve.add_argument("--port", type=int, default=None, help="Bind port (defaults to PORT env or 8900)")
@@ -263,15 +206,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     cfg = CatizenConfig.load()
     engine = CatizenEngine(cfg)
 
-    ns.command = {"d": "demo", "s": "serve", "dr": "doctor", "r": "reason"}.get(ns.command, ns.command)
+    ns.command = {"d": "demo", "s": "serve", "dr": "doctor", "r": "reason", "f": "fast"}.get(
+        ns.command, ns.command
+    )
     if not ns.command:
-        return _welcome_loop(
+        return run_shell(
             engine,
             cfg,
-            out=sys.stdout,
-            input_fn=input,
-            interactive=_stream_is_tty(sys.stdin),
-            color=True,
+            interactive=_stream_is_tty(sys.stdin) and _stream_is_tty(sys.stdout),
         )
     if ns.command == "info":
         return _cmd_info(engine)
@@ -313,7 +255,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             reason=not (ns.no_reason or ns.fast),
             color=not ns.no_color,
         )
+    if ns.command == "fast":
+        return run_demo(engine, sie=False, reason=False, color=True)
     if ns.command == "serve":
+        from catizen.server import serve
+
         serve(cfg, host=ns.host, port=ns.port)
         return 0
     return 1

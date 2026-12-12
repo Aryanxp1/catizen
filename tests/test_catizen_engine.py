@@ -19,8 +19,8 @@ from pathlib import Path
 from unittest import mock
 
 from catizen import OWNER, PROJECT_NAME, VERSION, CatizenConfig, CatizenEngine
-from catizen.cli import _welcome_loop, build_parser, main
-from catizen.demo import CORAL, LOGO_LINES, Styler, render_box, run_demo
+from catizen.cli import build_parser, main
+from catizen.demo import CORAL, Styler, render_box, run_demo
 from catizen.pipeline import AgentResult
 from catizen.reasoner import (
     ALLOWED_TOOLS,
@@ -31,6 +31,7 @@ from catizen.reasoner import (
     run_codex,
 )
 from catizen.server import make_handler
+from catizen.shell import COMMANDS, LOGO_LINES, build_completer, resolve_command, run_shell
 
 
 class CatizenEngineTests(unittest.TestCase):
@@ -104,29 +105,50 @@ class CatizenEngineTests(unittest.TestCase):
         def fail_input() -> str:
             raise AssertionError("non-interactive welcome must not read input")
 
-        code = _welcome_loop(self.engine, self.cfg, out=out, input_fn=fail_input, interactive=False, color=False)
+        code = run_shell(self.engine, self.cfg, out=out, input_fn=fail_input, interactive=False, color=False)
         text = out.getvalue()
         self.assertEqual(code, 0)
         self.assertIn("CATIZEN", text)
         self.assertIn("/\\", text)  # ASCII hexagon logo
-        self.assertIn("WHAT WOULD YOU LIKE TO DO?", text)
-        self.assertIn("Full live demo", text)
         self.assertIn("╭", text)
+        self.assertIn("/demo", text)  # command list is printed when there is no dropdown
         self.assertIn(str(self.engine.memory.fix_count), text)
 
-    def test_welcome_menu_fast_demo_then_exit(self) -> None:
+    def test_shell_header_drawn_once_and_slash_commands(self) -> None:
         out = io.StringIO()
-        answers = iter(["2", "6"])
-        code = _welcome_loop(
+        answers = iter(["/fast", "/", "/nope", "exit"])
+        code = run_shell(
             self.engine, self.cfg, out=out, input_fn=lambda: next(answers), interactive=True, color=False
         )
         text = out.getvalue()
         self.assertEqual(code, 0)
-        self.assertEqual(text.count("WHAT WOULD YOU LIKE TO DO?"), 2)  # shown again after the demo
+        self.assertEqual(text.count("Unified Agentic Engineering"), 1)  # header is not redrawn after commands
         self.assertIn("ALL CORE CHECKS PASSED", text)
+        self.assertIn("COMMANDS", text)  # bare "/" lists the commands
+        self.assertIn("Unknown command /nope", text)
+
+    def test_command_resolution_and_completer(self) -> None:
+        self.assertEqual(resolve_command("/d").name, "demo")  # alias
+        self.assertEqual(resolve_command("/doc").name, "doctor")  # unique prefix
+        self.assertIsNone(resolve_command("/zzz"))
+        self.assertIsNone(resolve_command("do", allow_prefix=False))
+        try:
+            from prompt_toolkit.document import Document
+        except ImportError:
+            self.skipTest("prompt_toolkit not installed")
+        completer = build_completer()
+
+        def names(text: str) -> list[str]:
+            return [c.text.strip() for c in completer.get_completions(Document(text), None)]
+
+        self.assertEqual(names("/"), [f"/{c.name}" for c in COMMANDS])  # "/" opens the full menu
+        self.assertEqual(names("/de"), ["/demo"])
+        self.assertEqual(names("/search foo"), [])  # no menu once arguments start
+        self.assertEqual(names("demo"), [])
 
     def test_short_command_aliases(self) -> None:
         self.assertEqual(build_parser().parse_args(["d", "--fast"]).command, "d")
+        self.assertEqual(build_parser().parse_args(["f"]).command, "f")
         self.assertEqual(build_parser().parse_args(["s"]).command, "s")
         self.assertEqual(build_parser().parse_args(["dr"]).command, "dr")
         with contextlib.redirect_stdout(io.StringIO()):
